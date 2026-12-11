@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""文章页 / 目录页后处理（book-teardown）。
+"""文章页 / 目录页后处理（easybook）。
 
 把 skill 模板生成的裸 HTML 补成站点标准形态，共 7 项：
   1. 顶栏 brand-dot -> 书形图标（+ sprite 追加 i-github / i-book）
@@ -45,6 +45,7 @@ sys.path.insert(0, str(TOOLS))
 import seo as S  # noqa: E402
 
 S.ROOT = ROOT
+SKIP_DIRS = {"docs", "assets", "tools"}
 
 DESC_MASTER = ("书籍深度解读合集：每本书一个系列，先拆解全书结构与知识地图，"
                "再逐篇回答一个核心问题，区分观点、事实与争议。")
@@ -52,7 +53,7 @@ DESC_MASTER = ("书籍深度解读合集：每本书一个系列，先拆解全�
 BRAND_OLD = '        <span class="brand-dot" aria-hidden="true"></span>\n'
 BRAND_NEW = ('        <svg class="icon" viewBox="0 0 24 24" width="18" height="18" '
              'style="color:var(--accent)" aria-hidden="true"><use href="#i-book"/></svg>\n')
-GITHUB_BTN = ('        <a class="icon-btn" href="https://github.com/davidzhanghui/book-teardown" '
+GITHUB_BTN = ('        <a class="icon-btn" href="https://github.com/davidzhanghui/easybook" '
               'target="_blank" rel="noopener" title="GitHub 仓库" aria-label="GitHub 仓库">\n'
               '          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">'
               '<use href="#i-github"/></svg>\n'
@@ -315,6 +316,7 @@ def sync_catalog(root):
     book_dirs = [d for d in sorted(root.iterdir())
                  if d.is_dir() and (d / "index.html").exists()
                  and not d.name.startswith(("_", "."))
+                 and d.name not in SKIP_DIRS
                  and article_count(d) > 0]
     conf = load_cat_conf()
     names = {d.name for d in book_dirs}
@@ -382,10 +384,6 @@ def sync_catalog(root):
 
 def sync_readme(root):
     """README：重建「收录书籍」分类表并同步计数（书目顺序取自 index.html）。"""
-    rm = root / "README.md"
-    if not rm.exists():
-        return
-    s = rm.read_text(encoding="utf-8")
     ms = (root / "index.html").read_text(encoding="utf-8")
     rows = []
     nb, arts = 0, 0
@@ -400,11 +398,22 @@ def sync_readme(root):
     if not rows:
         return
     table = "| 分类 | 书目 |\n|---|---|\n" + "\n".join(rows)
-    s = re.sub(r'\| 分类 \| 书目 \|.*?(?=\n## |\Z)', table + "\n", s, flags=re.S)
-    s = re.sub(r'（\d+ 个系列 · \d+ 篇解读）', f'（{nb} 个系列 · {arts} 篇解读）', s)
-    s = re.sub(r'共 \d+ 个书籍目录', f'共 {nb} 个书籍目录', s)
-    s = re.sub(r'收录书籍（\d+ 本）', f'收录书籍（{nb} 本）', s)
-    rm.write_text(s, encoding="utf-8")
+
+    rm_zh = root / "README_ZH.md"
+    rm_en = root / "README.md"
+    zh_target = rm_zh if rm_zh.exists() else (rm_en if rm_en.exists() else None)
+    if zh_target:
+        s = zh_target.read_text(encoding="utf-8")
+        s = re.sub(r'\| 分类 \| 书目 \|.*?(?=\n## |\Z)', table + "\n", s, flags=re.S)
+        s = re.sub(r'（\d+ 个系列 · \d+ 篇解读）', f'（{nb} 个系列 · {arts} 篇解读）', s)
+        s = re.sub(r'共 \d+ 个书籍目录', f'共 {nb} 个书籍目录', s)
+        s = re.sub(r'收录书籍（\d+ 本）', f'收录书籍（{nb} 本）', s)
+        zh_target.write_text(s, encoding="utf-8")
+    if rm_zh.exists() and rm_en.exists():
+        se = rm_en.read_text(encoding="utf-8")
+        se = re.sub(r'\(\d+ Series · \d+ Articles\)', f'({nb} Series · {arts} Articles)', se)
+        se = re.sub(r'Cataloged Books \(\d+ Books\)', f'Cataloged Books ({nb} Books)', se)
+        rm_en.write_text(se, encoding="utf-8")
     print(f"readme: 收录书籍表 {nb} 本已同步")
 
 
@@ -468,7 +477,8 @@ def _process_book(book, check_only, stats, root):
 def all_book_dirs(root):
     return [d.name for d in sorted(root.iterdir())
             if d.is_dir() and (d / "index.html").exists()
-            and not d.name.startswith(("_", "."))]
+            and not d.name.startswith(("_", "."))
+            and d.name not in SKIP_DIRS]
 
 
 def main():

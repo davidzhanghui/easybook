@@ -1,76 +1,149 @@
-# Book Teardown · 拆书
+<div align="center">
+  <img src="docs/assets/app-icon.svg" width="84" height="84" alt="EasyBook 轻书" />
+  <h1>EasyBook · 轻书</h1>
+  <p><strong>42 Classics · 777 Deep Question-Driven Book Teardowns in Zero-Build Static HTML</strong></p>
+  <p>
+    <strong>English</strong> &nbsp;·&nbsp;
+    <a href="README_ZH.md">简体中文</a> &nbsp;·&nbsp;
+    <a href="https://davidzhanghui.github.io/easybook/">Landing Page (with 45s Promo Film)</a> &nbsp;·&nbsp;
+    <a href="https://book-teardown.vercel.app/">Live Reader (42 Books)</a> &nbsp;·&nbsp;
+    <a href="https://davidzhanghui.github.io/easy-series/">Easy Series</a>
+  </p>
+  <p>
+    <img src="https://img.shields.io/badge/Books-42-D97757?style=flat-square" alt="42 Books" />
+    <img src="https://img.shields.io/badge/Essays-777-3d5c47?style=flat-square" alt="777 Essays" />
+    <img src="https://img.shields.io/badge/Themes-12%20Palettes-33506e?style=flat-square" alt="12 Themes" />
+    <img src="https://img.shields.io/badge/License-MIT-4A4A45?style=flat-square" alt="MIT License" />
+  </p>
+</div>
 
-一个开源的书籍深度解读项目：每本书一个解读系列，每篇文章只回答**一个核心问题**。非虚构拆解观点与知识地图，文学作品细读人物、主题与写法，并明确区分**事实、作者观点与不同解释**。
+---
 
-## 特性
+## Why EasyBook?
 
-- **问题导向**：每篇解读的文件名即核心问题，一篇只讲透一件事
-- **分层拆解**：观点 / 事实 / 争议明确分层，不混淆作者立场与客观描述
-- **自包含静态页面**：所有 HTML 内置样式与脚本，明暗主题 + 多套配色，侧边 TOC，Mermaid 图，无需构建
-- **SEO 就绪**：canonical / Open Graph / Twitter Card / JSON-LD / sitemap 一应俱全
+Most book summaries collapse a complex work into vague bullet points—blurring what the book actually says, what the author argues, and where critics disagree.
 
-## 在线阅读
+**EasyBook (轻书)** takes a structured, zero-bloat approach:
 
-- **Vercel**：[https://book-teardown.vercel.app](https://book-teardown.vercel.app)
-- **本地**：直接打开根目录的 `index.html`，或起一个静态服务：
+- **One Question Per Essay**: Every filename is the exact question it answers (`01｜...`). Read any piece standalone in 5 minutes without slogging through filler.
+- **Explicit Separation of Layers**: Non-fiction teardowns separate **Textual Facts**, **Author Thesis**, and **Debates / Counter-arguments**; literary studies examine plot, character choices, rhetoric, and competing interpretations.
+- **Zero-Build, Self-Contained Static Pages**: All **862 HTML pages** bundle inline styles, 12 curated reading palettes, sidebar TOC scroll-spy, print CSS, and an interactive Mermaid zoom toolbar—open `index.html` locally or host anywhere with zero build step.
+
+---
+
+## Screenshots & 45s Product Film
+
+> **Interactive Landing Page & 45s Promo Film**: Visit **[davidzhanghui.github.io/easybook](https://davidzhanghui.github.io/easybook/)** to browse all 42 books live, test all 12 eye-care themes interactively, and watch the 1080p promo film ([`docs/assets/easybook-promo.mp4`](docs/assets/easybook-promo.mp4)).
+
+<p align="center">
+  <img src="docs/screenshots/catalog-light.png" width="48%" alt="EasyBook Light Catalog" />
+  &nbsp;
+  <img src="docs/screenshots/catalog-themes.png" width="48%" alt="EasyBook 12 Themes Selector" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/book-series.png" width="48%" alt="Book Series Card Grid" />
+  &nbsp;
+  <img src="docs/screenshots/article-detail.png" width="48%" alt="Essay Reader & Mermaid Toolbar" />
+</p>
+
+---
+
+## Key Features
+
+- **42 Books · 777 Essays Across 7 Domains**: Covers AI & Intelligence, Big History, Life & Evolution, Economics & Society, Psychology & Thinking, Literary & Political Allegory, and Software Engineering.
+- **Structured `00｜Series Guide`**: Every book starts with a full introduction, core question matrix, Mermaid knowledge map, recommended reading order, and per-essay star ratings.
+- **12 Built-In Reading Palettes**: 8 warm paper light palettes (*Warm Light*, *Moss*, *Claret*, *Indigo*, *Umber*, *Mulberry*, *Graphite*, *Teal*) and 4 low-glare dark palettes (*Dark*, *Midnight*, *Dusk*, *Forest*), persisted in `localStorage`.
+- **Interactive Mermaid Knowledge Maps (`tools/mmd_tools.html`)**: Toggle between rendered SVG diagrams and Mermaid source, copy code, download `.svg`/`.mmd`, or open a pan-and-zoom lightbox synced to the active theme.
+- **Markdown + HTML Dual Storage**: Both editable `.md` manuscripts and standalone `.html` reader pages live side by side in each book folder.
+- **Automated Post-Processing & SEO (`tools/`)**: Injects canonical links, Open Graph/Twitter cards, Schema.org JSON-LD graphs, dynamic `sitemap.xml`, `robots.txt`, `404.html`, and auto-syncs the catalog grid.
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+  MD["Markdown Manuscripts (*.md)<br/>00 Guide + Question Essays"] -->|"HTML Export"| RAW["Bare HTML Pages"]
+  CONF["tools/books.json<br/>Domain & Card Metadata"] --> POST["tools/postprocess.py<br/>Brand Icon · Nav · Footer"]
+  MMD["tools/mmd_tools.html<br/>Chart/Code/Download/Zoom"] --> POST
+  RAW --> POST
+  POST -->|"Sync Cards & Counts"| INDEX["Root index.html<br/>(42 Series · 777 Essays)"]
+  POST --> SEO["tools/seo.py<br/>JSON-LD · OG Cover · Sitemap"]
+  SEO --> SITE["Static Output (862 URLs)<br/>book-teardown.vercel.app"]
+```
+
+---
+
+## Cataloged Books (42 Books)
+
+| Domain | Books |
+| :--- | :--- |
+| **AI & Intelligence (4)** | `AI文明史·前史` · `智人之上` · `智能简史` · `芯片战争` |
+| **Big History (5)** | `人类简史` · `未来简史` · `今日简史` · `枪炮病菌与钢铁` · `大灭绝时代` |
+| **Life & Evolution (10)** | `人体简史` · `基因传` · `复杂生命的起源` · `王立铭进化论讲义` · `生命是什么` · `生命进化的跃升` · `癌症传` · `细胞传` · `自私的基因` · `遗传的革命` |
+| **Economics & Society (13)** | `原则` · `国家为什么会失败` · `大国大城` · `置身事内` · `薛兆丰经济学讲义` · `贫穷的本质` · `随机漫步的傻瓜` · `黑天鹅` · `反脆弱` · `非对称风险` · `巴黎，资本之都的诞生` · `世界的逻辑` · `马克思与《资本论》` |
+| **Psychology & Thinking (5)** | `亲密关系` · `影响力` · `权力的48条法则` · `思考，快与慢` · `被讨厌的勇气` |
+| **Literature & Allegory (4)** | `一九八四` · `动物农庄` · `双城记` · `远大前程` |
+| **Software Engineering (1)** | `重构-改善既有代码的设计` |
+
+---
+
+## Project Structure
+
+```text
+easybook/
+├── index.html                  # Master book directory (42 Series · 777 Articles)
+├── assets/                     # Site SVG icon, favicons & generated OG cover
+├── docs/                       # Product showcase landing page, 1080p film & covers (GitHub Pages)
+├── tools/
+│   ├── books.json              # Book categories & curated summary blurbs
+│   ├── mmd_tools.html          # Mermaid toolbar & pan/zoom viewer injection
+│   ├── postprocess.py          # Site wrapper, card catalog & README sync
+│   └── seo.py                  # Meta tags, JSON-LD, sitemap.xml, robots.txt & 404 generator
+├── <Book Name>/                # 42 book directories (e.g., 人类简史/, 黑天鹅/, 一九八四/)
+│   ├── index.html              # Series card index page
+│   ├── 00｜系列拆解与目录.md/.html
+│   └── 01｜*.md / *.html       # Standalone question-driven essays
+├── README.md                   # English documentation
+├── README_ZH.md                # Simplified Chinese documentation
+├── wrangler.jsonc              # Cloudflare Workers Assets config (./docs showcase)
+└── LICENSE                     # MIT License
+```
+
+---
+
+## Quick Start
+
+### 1. Read Locally (Zero Dependencies)
 
 ```bash
-open index.html                 # macOS 直接打开总目录
-python3 -m http.server 8000     # 或访问 http://localhost:8000
+git clone https://github.com/davidzhanghui/easybook.git
+cd easybook
+
+# Open directly or launch a local static server
+python3 -m http.server 8000
 ```
 
-## 目录结构
-
-```
-book-teardown/
-├── index.html                    # 总目录（42 个系列 · 777 篇解读）
-├── 人类简史/
-│   ├── index.html                # 该系列的卡片目录页
-│   ├── 00｜系列拆解与目录.md/.html # 导读：简介 / 知识地图 / 阅读顺序
-│   ├── 01｜xxx.md                # 解读原稿（Markdown）
-│   └── 01｜xxx.html              # 排版后的阅读页
-├── assets/                       # 图标 / OG 封面
-├── tools/                        # 后处理与 SEO 脚本
-│   ├── postprocess.py            # 裸 HTML -> 站点标准形态 + 目录/README 同步
-│   ├── seo.py                    # meta/OG/JSON-LD 注入 + sitemap/robots/404 生成
-│   └── books.json                # 书目分类与卡片文案映射
-└── …                             # 共 42 个书籍目录
-```
-
-## 收录书籍（42 本）
-
-| 分类           | 书目                                                                                                                                                                                               |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AI 与智能      | AI文明史·前史 · 智人之上 · 智能简史 · 芯片战争                                                                                                                                                 |
-| 人类大历史     | 人类简史 · 未来简史 · 今日简史 · 枪炮病菌与钢铁 · 大灭绝时代                                                                                                                                   |
-| 生命与进化     | 人体简史 · 基因传 · 复杂生命的起源 · 王立铭进化论讲义 · 生命是什么 · 生命进化的跃升 · 癌症传 · 细胞传 · 自私的基因 · 遗传的革命                                                           |
-| 经济与社会     | 原则 · 国家为什么会失败 · 大国大城 · 置身事内 · 薛兆丰经济学讲义 · 贫穷的本质 · 随机漫步的傻瓜 · 黑天鹅 · 反脆弱 · 非对称风险 · 巴黎，资本之都的诞生 · 世界的逻辑 · 马克思与《资本论》 |
-| 心理与思维     | 亲密关系 · 影响力 · 权力的48条法则 · 思考，快与慢 · 被讨厌的勇气                                                                                                                               |
-| 文学与政治寓言 | 一九八四 · 动物农庄 · 双城记 · 远大前程                                                                                                                                                         |
-| 工程与技术     | 重构-改善既有代码的设计                                                                                                                                                                            |
-
-## 写作规范
-
-- `00｜系列拆解与目录`：全书简介、核心问题分层表、知识地图（Mermaid）、全系列目录与推荐星级、阅读顺序。
-- 每篇解读只回答**一个核心问题**（文件名即问题），正文区分观点 / 事实 / 争议。
-- Markdown 原稿与 HTML 成品同名并存，改稿后重新生成 HTML 即可。
-
-## 开发
-
-工具脚本依赖 Python 3 与 Pillow：
+### 2. Regenerate Navigation, Mermaid Tools & SEO (After Adding/Editing Books)
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install pillow
 
-# 新增/更新一本书后，补齐站点标准元素并同步目录与 README
-python3 tools/postprocess.py 黑天鹅          # 指定书目，不指定则全部
-python3 tools/postprocess.py --check        # 只检查缺项，不写盘
+# Wrap new HTML files and sync master index.html + README tables
+python3 tools/postprocess.py
+python3 tools/postprocess.py --check
 
-# 重新注入 SEO 并生成 sitemap.xml / robots.txt / 404.html / og-cover.png
-BASE_URL=https://your-domain.com python3 tools/seo.py
+# Rebuild canonical/OG/JSON-LD, sitemap.xml, robots.txt, and 404.html
+BASE_URL=https://book-teardown.vercel.app python3 tools/seo.py
 ```
+
+---
 
 ## License
 
-本项目以 [MIT License](https://opensource.org/licenses/MIT) 发布，包括 `tools/` 下的脚本与全部解读文章。书中引用与讨论的原著版权归原出版方及作者所有。
+Released under the [MIT License](LICENSE) for all scripts in `tools/`, showcase assets, and original study essays. All referenced works remain the copyright of their respective authors and publishers.
+
+---
+
+Part of **[Easy Series · 轻系列](https://davidzhanghui.github.io/easy-series/)**.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SEO 批量处理脚本（book-teardown）
+"""SEO 批量处理脚本（easybook）
 
 功能：
 1. 为全站 HTML 注入 description / canonical / Open Graph / Twitter Card / JSON-LD
@@ -22,8 +22,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE_URL = os.environ.get("BASE_URL", "https://book-teardown.vercel.app").rstrip("/")
-SITE_NAME = "Book Teardown · 拆书"
+SITE_NAME = "轻书 · EasyBook"
 OG_IMAGE = "assets/og-cover.png"
+SKIP_DIRS = {"docs", "assets", "tools"}
 MARK_S = "<!-- SEO-INJECT:START -->"
 MARK_E = "<!-- SEO-INJECT:END -->"
 DESC_LEN = 150
@@ -91,7 +92,7 @@ def article_files(book_dir: Path):
 
 def ld_article(rel, title, desc, book, date, siblings):
     crumbs = [
-        {"@type": "ListItem", "position": 1, "name": "拆书", "item": BASE_URL + "/"},
+        {"@type": "ListItem", "position": 1, "name": "轻书", "item": BASE_URL + "/"},
         {"@type": "ListItem", "position": 2, "name": book,
          "item": url_for(rel.parent / "index.html")},
         {"@type": "ListItem", "position": 3, "name": title, "item": url_for(rel)},
@@ -119,7 +120,7 @@ def ld_article(rel, title, desc, book, date, siblings):
 
 def ld_book_index(rel, book, desc, date, articles):
     crumbs = [
-        {"@type": "ListItem", "position": 1, "name": "拆书", "item": BASE_URL + "/"},
+        {"@type": "ListItem", "position": 1, "name": "轻书", "item": BASE_URL + "/"},
         {"@type": "ListItem", "position": 2, "name": book, "item": url_for(rel)},
     ]
     items = [{"@type": "ListItem", "position": i + 1,
@@ -228,11 +229,11 @@ def gen_og_image():
     f_big = _load_font(92, index=1)
     f_sm = _load_font(40)
     dr.ellipse([72, 84, 100, 112], fill="#D97757")
-    dr.text((120, 78), "BOOK TEARDOWN", font=f_sm, fill="#A85533")
-    dr.text((72, 220), "拆书", font=f_big, fill="#1A1A1A")
-    dr.text((72, 360), "一本书 · 一个系列 · 每篇只回答一个问题",
+    dr.text((120, 78), "EASYBOOK · 轻书", font=f_sm, fill="#A85533")
+    dr.text((72, 220), "轻书 · 深度拆书", font=f_big, fill="#1A1A1A")
+    dr.text((72, 360), "一本书 · 一个系列 · 每篇只回答一个核心问题",
             font=f_sm, fill="#4A4A45")
-    dr.text((72, 430), "观点 / 事实 / 争议 分层拆解", font=f_sm, fill="#6B6B66")
+    dr.text((72, 430), "42 本经典 · 观点 / 事实 / 争议 分层拆解", font=f_sm, fill="#6B6B66")
     img.save(out, "PNG", optimize=True)
     print(f"og image -> {out.relative_to(ROOT)}")
 
@@ -267,7 +268,7 @@ def gen_404():
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
-  <title>页面不存在 · 拆书</title>
+  <title>页面不存在 · 轻书 EasyBook</title>
   <style>
     body {{ margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
       background:#FAFAF7; color:#1A1A1A;
@@ -294,8 +295,11 @@ def gen_404():
 # ---------------------------------------------------------------- 主流程
 
 def main():
-    book_dirs = sorted(d for d in ROOT.iterdir()
-                       if d.is_dir() and (d / "index.html").exists())
+    book_dirs = sorted(
+        d for d in ROOT.iterdir()
+        if d.is_dir() and not d.name.startswith((".", "_"))
+        and d.name not in SKIP_DIRS and (d / "index.html").exists()
+    )
     entries = []
     n_art = 0
 
