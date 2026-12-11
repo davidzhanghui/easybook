@@ -5,9 +5,8 @@
   <p>
     <strong>English</strong> &nbsp;·&nbsp;
     <a href="README_ZH.md">简体中文</a> &nbsp;·&nbsp;
-    <a href="https://davidzhanghui.github.io/easybook/">Landing Page (with 45s Promo Film)</a> &nbsp;·&nbsp;
-    <a href="https://easybook.zkf15138.workers.dev/">Live Reader (42 Books)</a> &nbsp;·&nbsp;
-    <a href="https://davidzhanghui.github.io/easy-series/">Easy Series</a>
+    <a href="https://easybook.zkf15138.workers.dev/">Homepage &amp; Reader (42 Books · 45s Film)</a> &nbsp;·&nbsp;
+    <a href="https://easy-series.zkf15138.workers.dev/">Easy Series</a>
   </p>
   <p>
     <img src="https://img.shields.io/badge/Books-42-D97757?style=flat-square" alt="42 Books" />
@@ -33,7 +32,7 @@ Most book summaries collapse a complex work into vague bullet points—blurring 
 
 ## Screenshots & 45s Product Film
 
-> **Interactive Landing Page & 45s Promo Film**: Visit **[davidzhanghui.github.io/easybook](https://davidzhanghui.github.io/easybook/)** to browse all 42 books live, test all 12 eye-care themes interactively, and watch the 1080p promo film ([`docs/assets/easybook-promo.mp4`](docs/assets/easybook-promo.mp4)).
+> **Unified Homepage & 45s Promo Film**: Visit **[easybook.zkf15138.workers.dev](https://easybook.zkf15138.workers.dev/)** to search all 42 books live, switch between 12 eye-care themes, and watch the 1080p promo film ([`docs/assets/easybook-promo.mp4`](docs/assets/easybook-promo.mp4)).
 
 <p align="center">
   <img src="docs/screenshots/catalog-light.png" width="48%" alt="EasyBook Light Catalog" />
@@ -94,7 +93,7 @@ flowchart LR
 easybook/
 ├── index.html                  # Master book directory (42 Series · 777 Articles)
 ├── assets/                     # Site SVG icon, favicons & generated OG cover
-├── docs/                       # Product showcase landing page, 1080p film & covers (GitHub Pages)
+├── docs/                       # 1080p promo video, screenshots, app icon & social covers
 ├── tools/
 │   ├── books.json              # Book categories & curated summary blurbs
 │   ├── mmd_tools.html          # Mermaid toolbar & pan/zoom viewer injection
@@ -106,7 +105,7 @@ easybook/
 │   └── 01｜*.md / *.html       # Standalone question-driven essays
 ├── README.md                   # English documentation
 ├── README_ZH.md                # Simplified Chinese documentation
-├── wrangler.jsonc              # Cloudflare Workers Assets config (./docs showcase)
+├── wrangler.jsonc              # Cloudflare Workers Assets config (root static library)
 └── LICENSE                     # MIT License
 ```
 
@@ -146,4 +145,4 @@ Released under the [MIT License](LICENSE) for all scripts in `tools/`, showcase 
 
 ---
 
-Part of **[Easy Series · 轻系列](https://davidzhanghui.github.io/easy-series/)**.
+Part of **[Easy Series · 轻系列](https://easy-series.zkf15138.workers.dev/)**.

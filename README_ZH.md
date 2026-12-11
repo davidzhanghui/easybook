@@ -5,9 +5,8 @@
   <p>
     <a href="README.md">English</a> &nbsp;·&nbsp;
     <strong>简体中文</strong> &nbsp;·&nbsp;
-    <a href="https://davidzhanghui.github.io/easybook/">产品落地页（含 45s 宣传片）</a> &nbsp;·&nbsp;
-    <a href="https://easybook.zkf15138.workers.dev/">在线阅读（42 本）</a> &nbsp;·&nbsp;
-    <a href="https://davidzhanghui.github.io/easy-series/">轻系列主页</a>
+    <a href="https://easybook.zkf15138.workers.dev/">产品主页与在线阅读（42 本 · 含 45s 宣传片）</a> &nbsp;·&nbsp;
+    <a href="https://easy-series.zkf15138.workers.dev/">轻系列主页</a>
   </p>
   <p>
     <img src="https://img.shields.io/badge/收录书籍-42%20本-D97757?style=flat-square" alt="42 本" />
@@ -33,7 +32,7 @@
 
 ## 实机截图与 45 秒宣传片
 
-> **交互体验页与 45 秒产品宣传片**：访问 **[davidzhanghui.github.io/easybook](https://davidzhanghui.github.io/easybook/)** 可在线检索全部 42 本书目、实时试切 12 套护眼纸本主题，并观看 1080p 宣传片（[`docs/assets/easybook-promo.mp4`](docs/assets/easybook-promo.mp4)）。
+> **统一产品主页与 45 秒宣传片**：访问 **[easybook.zkf15138.workers.dev](https://easybook.zkf15138.workers.dev/)** 可直接检索全部 42 本书目、实时切换 12 套纸本护眼主题、进入任意篇目阅读，并观看 1080p 宣传片（[`docs/assets/easybook-promo.mp4`](docs/assets/easybook-promo.mp4)）。
 
 <p align="center">
   <img src="docs/screenshots/catalog-light.png" width="48%" alt="轻书总目录浅色主题" />
@@ -94,7 +93,7 @@ flowchart LR
 easybook/
 ├── index.html                  # 总目录（42 个系列 · 777 篇解读）
 ├── assets/                     # 站点 SVG 图标、Favicon 与自动生成的 OG 封面
-├── docs/                       # 轻书项目落地页、1080p 宣传视频与三比例封面（GitHub Pages）
+├── docs/                       # 1080p 宣传视频、实机截图、图标与三比例封面资源
 ├── tools/                      # 站点自动化后处理与 SEO 脚本
 │   ├── books.json              # 书目分类与卡片简介映射
 │   ├── mmd_tools.html          # Mermaid 图表工具条与放大弹窗注入片段
@@ -106,7 +105,7 @@ easybook/
 │   └── 01｜*.md / *.html       # 独立提问与分层解读文章
 ├── README.md                   # 英文文档
 ├── README_ZH.md                # 简体中文文档（本文件）
-├── wrangler.jsonc              # Cloudflare Workers Static Assets 配置（./docs）
+├── wrangler.jsonc              # Cloudflare Workers Static Assets 配置（根目录全站文库）
 └── LICENSE                     # MIT 开源协议
 ```
 
@@ -148,4 +147,4 @@ BASE_URL=https://easybook.zkf15138.workers.dev python3 tools/seo.py
 
 ---
 
-属于 **[轻系列 · Easy Series](https://davidzhanghui.github.io/easy-series/)**。
+属于 **[轻系列 · Easy Series](https://easy-series.zkf15138.workers.dev/)**。

@@ -1091,6 +1091,155 @@
       .content span.book-card.is-pending .card-q,
       .content span.book-card.is-pending .card-go { color: var(--text-subtle); }
       .content span.book-card.is-pending::after { display: none; }
+
+      /* Merged landing sections & topbar/catalog enhancements */
+      .top-nav-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        height: 34px;
+        padding: 0 11px;
+        border-radius: var(--radius-sm);
+        color: var(--text-muted);
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: color .15s, background-color .15s;
+      }
+      .top-nav-link:hover { color: var(--accent); background: var(--surface-2); }
+      .toc-sep { border: 0; border-top: 1px solid var(--border); margin: 8px 10px; }
+      .catalog-search {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 8px;
+        padding: 9px 14px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        transition: border-color .15s, box-shadow .15s;
+      }
+      .catalog-search:focus-within {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px var(--accent-soft);
+      }
+      .catalog-search input {
+        flex: 1;
+        min-width: 0;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: var(--text);
+        font-size: 14px;
+        font-family: inherit;
+      }
+      .catalog-search input::placeholder { color: var(--text-subtle); }
+      .catalog-search-count {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--text-subtle);
+        white-space: nowrap;
+      }
+      .catalog-empty {
+        display: none;
+        margin: 18px 0;
+        padding: 28px 20px;
+        text-align: center;
+        color: var(--text-muted);
+        border: 1px dashed var(--border-strong);
+        border-radius: var(--radius);
+        background: var(--surface-2);
+      }
+      .lp-section {
+        margin-top: 56px;
+        padding-top: 36px;
+        border-top: 1px solid var(--border);
+      }
+      .lp-eyebrow {
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: .08em;
+        color: var(--accent);
+        text-transform: uppercase;
+        margin-bottom: 6px;
+      }
+      .content .lp-section h2 {
+        margin: 0 0 8px;
+        padding: 0;
+        border: none;
+        font-size: 23px;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .lp-sub { color: var(--text-muted); margin: 0 0 20px; max-width: 72ch; font-size: 14.5px; }
+      .lp-video-frame {
+        border-radius: var(--radius);
+        overflow: hidden;
+        border: 1px solid var(--border);
+        background: #141413;
+        box-shadow: var(--shadow);
+        aspect-ratio: 16 / 9;
+      }
+      .lp-video-frame video { width: 100%; height: 100%; display: block; object-fit: cover; }
+      .lp-feat-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .lp-feat-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 20px;
+      }
+      .lp-feat-card h3 {
+        margin: 0 0 8px;
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .lp-feat-card p { margin: 0; font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
+      .lp-qs-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 22px;
+      }
+      .lp-qs-box pre { margin: 0 0 16px; }
+      .lp-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+      .content a.lp-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 16px;
+        border-radius: var(--radius-sm);
+        font-size: 13.5px;
+        font-weight: 600;
+        text-decoration: none;
+        border-bottom: none;
+        border: 1px solid var(--border-strong);
+        background: var(--surface-2);
+        color: var(--text);
+        transition: border-color .15s, background-color .15s;
+      }
+      .content a.lp-btn:hover { border-color: var(--accent); color: var(--accent); border-bottom: 1px solid var(--accent); }
+      .content a.lp-btn.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--on-accent);
+      }
+      .content a.lp-btn.primary:hover {
+        background: var(--accent-hover);
+        border-color: var(--accent-hover);
+        color: var(--on-accent);
+        border-bottom: 1px solid var(--accent-hover);
+      }
+      @media (max-width: 680px) {
+        .top-nav-link { display: none; }
+        .lp-feat-grid { grid-template-columns: 1fr; }
+      }
     </style>
     <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -1150,10 +1299,13 @@
         <button class="icon-btn toc-mobile-trigger" id="toc-toggle" onclick="openToc()" aria-label="目录" title="目录">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg>
         </button>
-        <svg class="icon" viewBox="0 0 24 24" width="18" height="18" style="color:var(--accent)" aria-hidden="true"><use href="#i-book"/></svg>
+        <img src="docs/assets/app-icon.svg" alt="" width="22" height="22" style="border-radius:6px;flex:none;" />
         <span>轻书 EasyBook · 总目录</span>
       </div>
       <div class="topbar-actions">
+        <a class="top-nav-link" href="#film">45s 宣传片</a>
+        <a class="top-nav-link" href="#about">核心特色</a>
+        <a class="top-nav-link" href="https://easy-series.zkf15138.workers.dev/" target="_blank" rel="noopener">轻系列 ↗</a>
         <a class="icon-btn" href="https://github.com/davidzhanghui/easybook" target="_blank" rel="noopener" title="GitHub 仓库" aria-label="GitHub 仓库">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github"/></svg>
         </a>
@@ -1205,6 +1357,10 @@
         <a href="#g5" class="lvl-2">心理与思维（5）</a>
         <a href="#g6" class="lvl-2">文学与政治寓言（4）</a>
         <a href="#g7" class="lvl-2">工程与技术（1）</a>
+        <hr class="toc-sep" />
+        <a href="#film" class="lvl-2">45 秒宣传片</a>
+        <a href="#about" class="lvl-2">核心特色</a>
+        <a href="#quickstart" class="lvl-2">本地运行与开源</a>
       </nav>
     </aside>
 
@@ -1230,6 +1386,11 @@
       </header>
 
 <p class="index-lead">共 42 个系列 · 777 篇解读（含系列总结，不含导读与内部素材），点击卡片进入对应书籍目录。</p>
+<div class="catalog-search">
+  <input id="catalog-search" type="search" placeholder="搜索书名或简介（如：人类简史、黑天鹅、重构、1984）…" autocomplete="off" aria-label="搜索书籍目录" />
+  <span class="catalog-search-count" id="catalog-search-count">42 / 42</span>
+</div>
+<div class="catalog-empty" id="catalog-empty">没有找到匹配的书目，试试输入其他书名或关键词。</div>
 <div class="part-head"><span class="part-no">第一部分</span><h2 id="g1">AI 与智能</h2></div>
 <div class="card-grid">
 <a class="book-card" href="AI文明史·前史/index.html">
@@ -1504,9 +1665,58 @@
 </a>
 </div>
 
+      <section id="film" class="lp-section">
+        <div class="lp-eyebrow">PRODUCT FILM · 45S</div>
+        <h2>45 秒产品宣传片</h2>
+        <p class="lp-sub">一本书一个系列，每篇只回答一个核心问题：42 本经典共 777 篇深度解读、12 套纸本护眼配色与 Mermaid 知识地图的完整呈现。</p>
+        <div class="lp-video-frame">
+          <video controls playsinline preload="metadata" poster="docs/assets/promo-poster.png">
+            <source src="docs/assets/easybook-promo.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </section>
+
+      <section id="about" class="lp-section">
+        <div class="lp-eyebrow">WHY EASYBOOK · 核心特色</div>
+        <h2>为什么做轻书？</h2>
+        <p class="lp-sub">不把整本书揉成一团含糊的金句，而是把文本事实、作者论证与学界争议清楚分开，方便随时检索、复盘与引用。</p>
+        <div class="lp-feat-grid">
+          <div class="lp-feat-card">
+            <h3>问题驱动深度拆解</h3>
+            <p>每篇文章的文件名就是它回答的核心问题，单篇 5 分钟即可读透一个具体机制；非虚构区分事实与观点，文学作品细读人物与写法。</p>
+          </div>
+          <div class="lp-feat-card">
+            <h3>12 套纸本护眼主题</h3>
+            <p>内置暖阳、墨绿、酒红、藏蓝等 8 套浅色纸张与暗夜、夜读、暮蓝、深林 4 套低眩光深色模式，点击右上角调色盘实时切换并跨全站同步。</p>
+          </div>
+          <div class="lp-feat-card">
+            <h3>内置 Mermaid 知识地图</h3>
+            <p>每本书的 00 号导读和重点章节均配备论证关系图谱，支持一键切换源码、导出 SVG / .mmd 及滚轮缩放查看大图。</p>
+          </div>
+          <div class="lp-feat-card">
+            <h3>零构建静态存档</h3>
+            <p>全站 862 个自包含 HTML 页面自带样式与交互脚本，Markdown 原稿同库并存，无登录墙、无后台追踪，可随时克隆离线保存。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="quickstart" class="lp-section">
+        <div class="lp-eyebrow">OPEN SOURCE · 本地运行</div>
+        <h2>本地运行与开源</h2>
+        <p class="lp-sub">采用 MIT 协议开源（原著观点与文本版权归原作者与出版方所有），无需安装任何构建工具即可本地起服阅读。</p>
+        <div class="lp-qs-box">
+          <pre><code>git clone https://github.com/davidzhanghui/easybook.git
+cd easybook && python3 -m http.server 8000</code></pre>
+          <div class="lp-actions">
+            <a class="lp-btn primary" href="https://github.com/davidzhanghui/easybook" target="_blank" rel="noopener">GitHub 仓库</a>
+            <a class="lp-btn" href="https://easy-series.zkf15138.workers.dev/" target="_blank" rel="noopener">探索轻系列全部 6 款作品 →</a>
+          </div>
+        </div>
+      </section>
+
       <footer class="doc-footer">
         <span><a href="#top">↑ 回到顶部</a></span>
-        <span>Book Teardown · 总目录</span>
+        <span>轻书 · EasyBook · MIT License · <a href="https://easy-series.zkf15138.workers.dev/" target="_blank" rel="noopener">轻系列 Easy Series</a></span>
       </footer>
     </main>
   </div>
@@ -1682,6 +1892,38 @@
       onScroll();
     }
 
+    // ---------- Catalog Search ----------
+    function setupCatalogSearch() {
+      const input = document.getElementById("catalog-search");
+      const countEl = document.getElementById("catalog-search-count");
+      const emptyEl = document.getElementById("catalog-empty");
+      if (!input) return;
+      const cards = Array.from(document.querySelectorAll(".card-grid .book-card"));
+      const grids = Array.from(document.querySelectorAll(".card-grid"));
+      const total = cards.length;
+      const applyFilter = () => {
+        const kw = input.value.trim().toLowerCase();
+        let shown = 0;
+        cards.forEach(card => {
+          const text = card.textContent.toLowerCase();
+          const match = !kw || text.includes(kw);
+          card.style.display = match ? "" : "none";
+          if (match) shown += 1;
+        });
+        grids.forEach(grid => {
+          const visible = Array.from(grid.querySelectorAll(".book-card")).some(c => c.style.display !== "none");
+          grid.style.display = visible ? "" : "none";
+          const head = grid.previousElementSibling;
+          if (head && head.classList.contains("part-head")) {
+            head.style.display = visible ? "" : "none";
+          }
+        });
+        if (countEl) countEl.textContent = shown + " / " + total;
+        if (emptyEl) emptyEl.style.display = shown === 0 ? "block" : "none";
+      };
+      input.addEventListener("input", applyFilter);
+    }
+
     // ---------- Boot ----------
     document.addEventListener("DOMContentLoaded", () => {
       markThemeItem();
@@ -1690,6 +1932,7 @@
       renderMermaid();
       setupTocSpy();
       setupScrollProgress();
+      setupCatalogSearch();
     });
   </script>
 </body>
