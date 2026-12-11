@@ -6,7 +6,7 @@
     <strong>English</strong> &nbsp;·&nbsp;
     <a href="README_ZH.md">简体中文</a> &nbsp;·&nbsp;
     <a href="https://davidzhanghui.github.io/easybook/">Landing Page (with 45s Promo Film)</a> &nbsp;·&nbsp;
-    <a href="https://book-teardown.vercel.app/">Live Reader (42 Books)</a> &nbsp;·&nbsp;
+    <a href="https://easybook.zkf15138.workers.dev/">Live Reader (42 Books)</a> &nbsp;·&nbsp;
     <a href="https://davidzhanghui.github.io/easy-series/">Easy Series</a>
   </p>
   <p>
@@ -69,7 +69,7 @@ flowchart LR
   RAW --> POST
   POST -->|"Sync Cards & Counts"| INDEX["Root index.html<br/>(42 Series · 777 Essays)"]
   POST --> SEO["tools/seo.py<br/>JSON-LD · OG Cover · Sitemap"]
-  SEO --> SITE["Static Output (862 URLs)<br/>book-teardown.vercel.app"]
+  SEO --> SITE["Static Output (862 URLs)<br/>easybook.zkf15138.workers.dev"]
 ```
 
 ---
@@ -135,7 +135,7 @@ python3 tools/postprocess.py
 python3 tools/postprocess.py --check
 
 # Rebuild canonical/OG/JSON-LD, sitemap.xml, robots.txt, and 404.html
-BASE_URL=https://book-teardown.vercel.app python3 tools/seo.py
+BASE_URL=https://easybook.zkf15138.workers.dev python3 tools/seo.py
 ```
 
 ---

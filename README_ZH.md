@@ -6,7 +6,7 @@
     <a href="README.md">English</a> &nbsp;·&nbsp;
     <strong>简体中文</strong> &nbsp;·&nbsp;
     <a href="https://davidzhanghui.github.io/easybook/">产品落地页（含 45s 宣传片）</a> &nbsp;·&nbsp;
-    <a href="https://book-teardown.vercel.app/">在线阅读（42 本）</a> &nbsp;·&nbsp;
+    <a href="https://easybook.zkf15138.workers.dev/">在线阅读（42 本）</a> &nbsp;·&nbsp;
     <a href="https://davidzhanghui.github.io/easy-series/">轻系列主页</a>
   </p>
   <p>
@@ -69,7 +69,7 @@ flowchart LR
   RAW --> POST
   POST -->|"重排 42 本卡片与计数"| INDEX["根目录 index.html<br/>（42 个系列 · 777 篇解读）"]
   POST --> SEO["tools/seo.py<br/>JSON-LD · OG 封面 · sitemap.xml"]
-  SEO --> SITE["纯静态站点（862 URLs）<br/>book-teardown.vercel.app"]
+  SEO --> SITE["纯静态站点（862 URLs）<br/>easybook.zkf15138.workers.dev"]
 ```
 
 ---
@@ -137,7 +137,7 @@ python3 tools/postprocess.py 黑天鹅          # 指定书目，不指定则处
 python3 tools/postprocess.py --check        # 只检查缺项，不写盘
 
 # 重新注入 SEO 并生成 sitemap.xml / robots.txt / 404.html / assets/og-cover.png
-BASE_URL=https://book-teardown.vercel.app python3 tools/seo.py
+BASE_URL=https://easybook.zkf15138.workers.dev python3 tools/seo.py
 ```
 
 ---

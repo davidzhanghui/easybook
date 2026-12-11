@@ -3,4 +3,4 @@ Allow: /
 Disallow: /*.md$
 Disallow: /tools/
 
-Sitemap: https://book-teardown.vercel.app/sitemap.xml
+Sitemap: https://easybook.zkf15138.workers.dev/sitemap.xml

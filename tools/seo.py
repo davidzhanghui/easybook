@@ -21,7 +21,7 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE_URL = os.environ.get("BASE_URL", "https://book-teardown.vercel.app").rstrip("/")
+BASE_URL = os.environ.get("BASE_URL", "https://easybook.zkf15138.workers.dev").rstrip("/")
 SITE_NAME = "轻书 · EasyBook"
 OG_IMAGE = "assets/og-cover.png"
 SKIP_DIRS = {"docs", "assets", "tools"}
