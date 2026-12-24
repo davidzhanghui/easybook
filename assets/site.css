@@ -1752,11 +1752,137 @@ mark.doc-find.current {
    ============================================================ */
 @media print {
   .topbar, .toc, .toc-backdrop, .doc-find-wrap, .icon-btn, .copy-btn, .anchor,
-  .scroll-progress, .eb-pager, .eb-series-bar, .eb-cmdk,
+  .scroll-progress, .eb-pager, .eb-series-bar, .eb-cmdk, .edition, .series-actions,
   .eb-search-trigger, .catalog-controls { display: none !important; }
   .layout { grid-template-columns: 1fr; padding: 0; max-width: 100%; }
   body { background: #fff; color: #000; }
   a { color: #000; }
   .content pre, .callout, .compare-card, .step, .diagram { break-inside: avoid; }
   .doc-footer { break-before: avoid; }
+}
+
+/* Library shelf and reading pages share the paper and ink of the selected theme. */
+@media screen {
+  .content .doc-title, .content .part-head h2, .book-card .card-title,
+  .content > h2 { font-family: var(--font-serif); font-weight: 700; }
+  .toc-nav a { min-height: 39px; font-size: 14px; }
+  .toc-nav a:hover { background: var(--surface-2); }
+  .library .toc-nav a span { margin-left:auto; color:var(--text-subtle); font: 12px var(--font-mono); }
+  .library .home-header { border: 0; padding: 0; margin-bottom:16px; }
+  .library .home-head-row { gap: 4px 14px; }
+  .library .catalog-search { padding: 12px 14px; border-radius:8px; }
+  .library .catalog-search input { font-size:16px; }
+  .library .cat-chips { gap: 4px 8px; }
+  .library .cat-chip { font-size:13px; min-height:34px; padding:4px 10px; border:0; background:transparent; border-radius:5px; }
+  .library .cat-chip:hover { background:var(--surface-2); }
+  .library .cat-chip.on { background:var(--text); color:var(--bg); box-shadow:none; }
+  .library .part-head { margin: 24px 0 0; padding: 0 0 10px; align-items:center; }
+  .library .part-head .part-no { border:0; border-radius:0; padding:0; background:none; font-size:12px; }
+  .library .part-head h2 { font-size:22px; }
+  .library .card-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 32px; margin:0; }
+  .library a.book-card {
+    display:grid; grid-template-columns:auto 1fr auto; grid-template-rows:auto 1fr auto;
+    gap:6px 14px; border:0; border-bottom:1px solid var(--border); border-radius:0;
+    background:transparent; padding:20px 0; box-shadow:none;
+  }
+  .library a.book-card:hover .card-title { color:var(--accent-strong); text-decoration:underline; text-underline-offset:4px; }
+  .edition {
+    position:relative; grid-area:1 / 1 / 4 / 2; width:90px; aspect-ratio: .7;
+    color:#fff1cf; overflow:hidden; border-radius:2px 5px 5px 2px;
+    background-image:linear-gradient(90deg,#0003,transparent 4%,#0003 6%,#fff2 7%,transparent 9%);
+    box-shadow:inset 0 0 0 1px #0001, 1px 2px 0 var(--surface-3), 2px 4px 6px #24180921;
+  }
+  .edition svg { position:absolute; width:100%; top:2%; }
+  .edition::after {
+    content:"EB / " attr(data-number); white-space:pre; position:absolute; left:14%; right:9%; bottom:7%;
+    padding-top:5%; border-top:1px solid; font: 10px var(--font-mono); letter-spacing: .05em;
+  }
+  .library .card-title { grid-area:1 / 2 / 2 / 4; font-size:19px; margin:0 0 0 -.45em; }
+  .library .card-q { grid-area:2 / 2 / 3 / 4; margin:0; font-size:14px; line-height:1.6; align-self:start; }
+  .library .card-top { grid-area:3 / 2; margin:0; justify-content:start; }
+  .library .card-num { display:none; }
+  .library .card-go { grid-area:3 / 3; }
+  .library .article-search-results { padding:0; margin:26px 0; background:none; border:0; box-shadow:none; }
+  .library .asr-list { gap:0; border-top:1px solid var(--border); }
+  .library .content .asr-item { border:0; border-radius:0; border-bottom:1px solid var(--border); background:none; padding:14px 0; }
+  .library .asr-item:hover .asr-title { color:var(--accent-strong); }
+  .library .asr-title { font-size:16px; }
+  .library .asr-book { padding:0; background:none; border:0; }
+}
+@media screen and (min-width:901px) {
+  .layout { grid-template-columns: 220px minmax(0,1fr); gap:48px; padding-top:32px; }
+  .toc { border-right:1px solid var(--border); padding-right:18px; }
+}
+@media screen and (max-width:1080px) and (min-width:901px), screen and (max-width:740px) {
+  .library .card-grid { grid-template-columns:1fr; }
+}
+@media screen and (max-width:740px) {
+  .library .home-stats { flex-wrap:wrap; gap:2px 6px; font-size:12px; }
+  .library .home-header .doc-subtitle { font-size:13px; }
+  .library .catalog-search { padding:10px; gap:6px; }
+  .library .catalog-search-count { font-size:11px; }
+  .library .cat-chips { gap:2px; flex-wrap:nowrap; overflow-x:auto; }
+  .library .cat-chip { min-height:38px; }
+  .library .part-head { margin-top:16px; padding-bottom:6px; }
+  .library a.book-card { padding:16px 0; gap:5px 11px; }
+  .edition { width:76px; }
+  .edition::after { font-size:9px; }
+  .library .card-title { font-size:17px; }
+  .library .card-q { font-size:13px; }
+}
+@media screen {
+  .reader .layout { max-width:1152px; }
+  .reader .content { max-width:744px; width:100%; margin-inline:auto; }
+  .reader .doc-header { padding-bottom:24px; margin-bottom:28px; }
+  .reader .doc-header .back-home, .reader .doc-eyebrow {
+    border:0; padding:0; border-radius:0; background:none; font-size:13px; margin-bottom:16px;
+  }
+  .reader .doc-header .back-home:hover { text-decoration:underline; }
+  .reader .doc-eyebrow { color:var(--text-subtle); }
+  .reader .doc-header .back-home + .doc-eyebrow { border-left:1px solid var(--border-strong); padding-left:14px; vertical-align:baseline; }
+  .reader .doc-header .back-home { min-height:28px; }
+  .reader .doc-title { line-height:1.42; margin-bottom:12px; }
+  .reader .doc-subtitle { font-size:16px; }
+  .reader .content > p { max-width:none; font-size:17px; line-height:1.95; margin-bottom:1.25em; }
+  .reader .content > h2 { font-size:24px; }
+  .reader .content > h2:first-of-type { margin-top:28px; }
+  .series-actions { display:flex; align-items:center; gap:10px 20px; flex-wrap:wrap; margin-top:20px; font-size:14px; }
+  .series-actions a.index-cta { margin:0; min-height:44px; }
+  .eb-series-bar { scroll-margin-top:calc(var(--topbar-h) + 20px); }
+  .reader .card-grid { grid-template-columns:1fr; gap:0; margin-top:0; }
+  .reader a.book-card {
+    padding:18px 0; border:0; border-radius:0; border-bottom:1px solid var(--border);
+    display:grid; grid-template-columns:64px 1fr; gap:5px 14px;
+    background:none; box-shadow:none;
+  }
+  .reader .card-top { flex-direction:column; grid-row:1 / span 3; justify-content:start; gap:2px; }
+  .reader .card-num { font: 700 24px Georgia,serif; }
+  .reader .card-title { font-size:18px; margin:0; }
+  .reader a.book-card:hover .card-title { color:var(--accent-strong); }
+  .reader .card-q { margin:0; display:block; font-size:14px; }
+  .reader .card-go { grid-column:2; }
+  .reader .part-no { display:none; }
+  .library .lp-section h2 { font-family:var(--font-serif); }
+  .nf-wrap .nf-card { background:none; box-shadow:none; border:0; padding:12px 0; }
+  .nf-wrap .nf-code { font: bold 76px Georgia,serif; }
+  .nf-search { display:flex; gap:8px; margin:0 auto 24px; max-width:360px; }
+  .nf-search input { flex:1; min-width:0; font:inherit; padding:10px; color:var(--text); background:var(--surface); border:1px solid var(--border-strong); border-radius:var(--radius-sm); }
+  .nf-wrap .nf-actions .nf-btn { padding:0 6px; background:none; border:none; }
+}
+@media screen and (max-width:600px) {
+  .reader .doc-title { font-size:24px; }
+  .reader .doc-header { padding-bottom:18px; margin-bottom:20px; }
+  .reader .doc-meta { gap:6px 12px; font-size:12px; }
+  .reader .doc-subtitle { font-size:15px; }
+  .reader .content > p { font-size:16px; line-height:1.88; }
+  .reader .content > h2 { font-size:21px; }
+  .reader a.book-card { grid-template-columns:50px 1fr; gap:5px 8px; }
+  .reader .card-title { font-size:17px; }
+  .reader .card-top .stars { font-size:11px; }
+  .series-actions { gap:8px 14px; font-size:13px; }
+}
+@media screen and (max-width:360px) {
+  .library .brand img { display:none; }
+  .library .catalog-search { flex-wrap:wrap; }
+  .library .catalog-search-count { max-width:96px; white-space:normal; }
 }

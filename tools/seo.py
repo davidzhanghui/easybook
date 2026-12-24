@@ -290,6 +290,7 @@ def gen_404():
     (function(){try{var t=localStorage.getItem('md2html-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();
   </script>
   <title>页面不存在 · 轻书 EasyBook</title>
+  <script>if (location.protocol !== 'file:') document.head.appendChild(document.createElement('base')).href = '/'</script>
   <link rel="stylesheet" href="assets/site.css">
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -303,8 +304,8 @@ def gen_404():
     .nf-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
     .nf-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 18px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text); font-family: inherit; }
     .nf-btn:hover { border-color: var(--accent-strong); color: var(--accent-strong); }
-    .nf-btn.primary { background: var(--accent-btn); border-color: var(--accent-btn); color: var(--on-accent); }
-    .nf-btn.primary:hover { background: var(--accent-btn-hover); border-color: var(--accent-btn-hover); color: var(--on-accent); }
+    .nf-btn.nf-submit { background: var(--accent-btn); border-color: var(--accent-btn); color: var(--on-accent); }
+    .nf-btn.nf-submit:hover { background: var(--accent-btn-hover); border-color: var(--accent-btn-hover); color: var(--on-accent); }
   </style>
 </head>
 <body>
@@ -312,7 +313,11 @@ def gen_404():
     <div class="nf-card">
       <p class="nf-eyebrow">EASYBOOK · 轻书</p>
       <h1 class="nf-code">404</h1>
-      <p class="nf-desc">这篇解读不存在，或已被移动到新的书目地址。</p>
+      <p class="nf-desc">找不到这篇解读，试试用书名或关键词查找。</p>
+      <form class="nf-search" action="./index.html">
+        <input type="search" name="q" aria-label="搜索书籍与解读" placeholder="书名或解读问题" required>
+        <button class="nf-btn nf-submit">搜索</button>
+      </form>
       <div class="nf-actions">
         <a class="nf-btn primary" href="./index.html">返回书籍总目录</a>
         <button type="button" class="nf-btn" onclick="history.length > 1 ? history.back() : (location.href='./index.html')">返回上一页</button>
