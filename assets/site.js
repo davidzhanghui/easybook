@@ -22,6 +22,11 @@
     if (!pat) return safe;
     return safe.replace(new RegExp("(" + pat + ")", "gi"), "<mark>$1</mark>");
   }
+  // The suggested concept is indexed under the title about induction.
+  window.easybookTerms = function (kw) {
+    return kw.trim() === "火鸡问题" ? ["火鸡", "归纳"] : kw.split(/\s+/).filter(Boolean);
+  };
+
   function isRootPage() {
     return !!document.getElementById("catalog-search");
   }
@@ -427,6 +432,7 @@
   function enhanceSubpageUI(ctx) {
     if (ctx.kind === "root") return;
 
+    document.body.classList.add("reader", "reader-" + ctx.kind);
     // 1. Upgrade Topbar Brand into Clickable Breadcrumb
     const brand = document.querySelector(".topbar .brand");
     if (brand && !brand.querySelector(".brand-crumb")) {
@@ -476,6 +482,11 @@
         eyebrow.textContent =
           ctx.kind === "series" ? "系列目录" : ctx.kind === "guide" ? "系列导读" : "深度解读";
       }
+    }
+
+    if (eyebrow && ctx.kind === "article") {
+      const ordinal = ctx.file.match(/^(\d+)｜/);
+      if (ordinal) eyebrow.textContent = "第 " + Number(ordinal[1]) + " 篇";
     }
 
     // 3. Clean up raw .md filenames in doc-meta & footer
@@ -598,6 +609,19 @@
     empty.innerHTML = '<div>本书目录中没有匹配的篇目。</div><button type="button" id="series-clear-btn">清除筛选</button>';
 
     anchorEl.insertAdjacentElement("afterend", bar);
+    const header = document.querySelector(".doc-header");
+    if (header && anchorEl.matches("a.index-cta")) {
+      const actions = document.createElement("div");
+      actions.className = "series-actions";
+      const jump = document.createElement("a");
+      bar.id = "series-contents";
+      jump.href = "#series-contents";
+      jump.textContent = "查看篇目（" + cards.length + "）↓";
+      anchorEl.title = anchorEl.textContent;
+      anchorEl.textContent = "从第一篇开始阅读 →";
+      actions.append(anchorEl, jump);
+      header.append(actions);
+    }
     bar.insertAdjacentElement("afterend", empty);
 
     const input = bar.querySelector("#series-search");
@@ -679,7 +703,7 @@
       '<div class="eb-cmdk-panel">' +
         '<div class="eb-cmdk-head">' +
           '<svg class="icon" viewBox="0 0 24 24" width="17" height="17" stroke-width="2" style="color:var(--text-subtle)" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>' +
-          '<input type="search" class="eb-cmdk-input" id="eb-cmdk-input" placeholder="搜索全部 42 本书与 210 篇深度解读（如：火鸡问题、熵增、重构）…" autocomplete="off" aria-label="输入搜索关键词" />' +
+          '<input type="search" class="eb-cmdk-input" id="eb-cmdk-input" placeholder="搜索全站书名或解读问题" autocomplete="off" aria-label="输入搜索关键词" />' +
           '<button type="button" class="eb-cmdk-close" id="eb-cmdk-close" aria-label="关闭搜索">✕</button>' +
         "</div>" +
         '<div class="eb-cmdk-body" id="eb-cmdk-body">' +
@@ -701,10 +725,10 @@
 
     function renderResults(raw) {
       const kw = raw.trim().toLowerCase();
-      const terms = kw ? kw.split(/\s+/).filter(Boolean) : [];
+      const terms = window.easybookTerms(kw);
       activeIdx = -1;
       if (!terms.length) {
-        body.innerHTML = '<div class="eb-cmdk-empty">输入书名、概念或问题关键词（如：黑天鹅、火鸡问题、认知革命、重构）。</div>';
+        body.innerHTML = '<div class="eb-cmdk-empty">输入书名、概念或问题关键词（如：黑天鹅、火鸡问题、熵增、重构）。</div>';
         return;
       }
       if (!cachedData) {
