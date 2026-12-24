@@ -1,44 +1,121 @@
-/* EasyBook Mermaid toolbar & lightbox styles */
-    /* mermaid 图工具栏：图表/代码切换、复制、下载、放大 */
-    .mmd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
-      margin: -8px 0 12px; font-size: 13px; }
-    .mmd-tabs { display: inline-flex; padding: 2px; border-radius: 8px;
-      background: var(--surface-2); border: 1px solid var(--border); }
-    .mmd-bar button, .mmd-ov-bar button { font: inherit; color: var(--text-subtle);
-      background: transparent; border: 0; border-radius: 6px; padding: 3px 10px;
-      cursor: pointer; line-height: 1.5; white-space: nowrap; }
-    .mmd-bar button:hover, .mmd-ov-bar button:hover { color: var(--accent-strong); }
-    .mmd-tabs button.on { background: var(--surface); color: var(--text);
-      box-shadow: var(--shadow-sm); font-weight: 600; }
-    .mmd-bar .mmd-gap { flex: 1; }
-    .mmd-bar button[disabled] { opacity: .4; cursor: not-allowed; }
-    .mmd-src { margin: 0; padding: 14px 16px; overflow: auto; text-align: left;
-      font: 12.5px/1.65 var(--font-mono); background: var(--surface-2);
-      border: 1px solid var(--border); border-radius: 8px; white-space: pre; }
-    .mmd-src[hidden] { display: none; }
-    .mermaid[data-processed] { cursor: zoom-in; }
-    /* 放大视图：滚轮缩放、拖动平移 */
-    .mmd-ov { position: fixed; inset: 0; z-index: 9999; display: none;
-      background: rgba(22, 20, 16, 0.9); }
-    .mmd-ov.open { display: block; }
-    .mmd-ov-view { position: absolute; inset: 0; overflow: hidden; cursor: grab;
-      touch-action: none; user-select: none; }
-    .mmd-ov-view.drag { cursor: grabbing; }
-    .mmd-ov-stage { position: absolute; left: 0; top: 0; width: 100%; height: 100%;
-      transform-origin: 0 0; }
-    .mmd-ov-stage svg { width: 100%; height: 100%; pointer-events: none;
-      background: var(--surface); }
-    .mmd-ov-bar { position: absolute; top: 14px; right: 14px; display: flex; gap: 2px;
-      align-items: center; padding: 4px; border-radius: 10px; font-size: 13px;
-      background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
-    .mmd-ov-bar .pct { min-width: 46px; text-align: center; color: var(--text-subtle);
-      font-variant-numeric: tabular-nums; }
-    @media (max-width: 640px) {
-      .mmd-bar { gap: 4px; }
-      .mmd-bar button { padding: 4px 8px; }
-      .mmd-ov-bar { top: auto; bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-        right: 50%; transform: translateX(50%); }
-      .mmd-ov-bar button { padding: 8px 10px; }
-    }
-    @media print { .mmd-bar, .mmd-ov { display: none !important; } }
-  
+/* EasyBook Mermaid toolbar & lightbox styles (v2) */
+.mmd-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: -2px 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.mmd-tabs {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.mmd-bar button,
+.mmd-ov-bar button {
+  font: inherit;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  min-height: 30px;
+  padding: 4px 10px;
+  cursor: pointer;
+  line-height: 1.4;
+  white-space: nowrap;
+  transition: color 0.14s, background-color 0.14s, border-color 0.14s;
+}
+.mmd-bar button:hover,
+.mmd-ov-bar button:hover {
+  color: var(--accent-strong);
+  background: var(--surface-2);
+}
+.mmd-tabs button.on {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
+  font-weight: 600;
+}
+.mmd-bar .mmd-gap { flex: 1; }
+.mmd-bar button[disabled] { opacity: .45; cursor: not-allowed; }
+.mmd-src {
+  margin: 0;
+  padding: 14px 16px;
+  overflow: auto;
+  text-align: left;
+  font: 12.5px/1.65 var(--font-mono);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  white-space: pre;
+}
+.mmd-src[hidden] { display: none; }
+.mermaid[data-processed] { cursor: zoom-in; }
+
+/* Lightbox: wheel zoom & pointer drag */
+.mmd-ov {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  background: rgba(18, 16, 13, 0.9);
+}
+.mmd-ov.open { display: block; }
+.mmd-ov-view {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.mmd-ov-view.drag { cursor: grabbing; }
+.mmd-ov-stage {
+  position: absolute;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  transform-origin: 0 0;
+}
+.mmd-ov-stage svg {
+  width: 100%; height: 100%;
+  pointer-events: none;
+  background: var(--surface);
+}
+.mmd-ov-bar {
+  position: absolute;
+  top: 14px; right: 14px;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  padding: 4px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+}
+.mmd-ov-bar .pct {
+  min-width: 48px;
+  text-align: center;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+@media (max-width: 640px) {
+  .mmd-bar { gap: 4px; }
+  .mmd-bar button { padding: 4px 8px; }
+  .mmd-ov-bar {
+    top: auto;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    right: 50%;
+    transform: translateX(50%);
+  }
+  .mmd-ov-bar button { min-height: 36px; padding: 6px 10px; }
+}
+@media print { .mmd-bar, .mmd-ov { display: none !important; } }
