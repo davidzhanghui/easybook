@@ -117,7 +117,7 @@
         </button>
       </div>
       <div class="doc-find-wrap" role="search">
-        <input id="doc-find-input" type="search" placeholder="搜索正文… ( / )" autocomplete="off" aria-label="搜索正文… ( / )">
+        <input id="doc-find-input" type="search" placeholder="搜索本篇正文…" autocomplete="off" aria-label="搜索正文… ( / )">
         <span class="doc-find-count" id="doc-find-count"></span>
         <button type="button" class="doc-find-btn" id="doc-find-prev" title="↑">↑</button>
         <button type="button" class="doc-find-btn" id="doc-find-next" title="↓">↓</button>
@@ -187,9 +187,11 @@
 <p>对这个棘手的现实困境，《重构》着墨极少。福勒书里的案例干净清爽，几乎从一开始就具备良好的可测试性，这让他在真实泥潭面前的说服力打了一点折扣。</p>
 <p>幸好五年后，2004 年迈克尔·费瑟斯（Michael Feathers）写出了那本著名的续篇式神作《修改代码的艺术》（Working Effectively with Legacy Code），专门来解福勒留下的这道题。费瑟斯提出了「接缝」（Seam）与「特征测试」（Characterization Test）两把手术刀：面对一团说不清原本规则的老代码，先别争论它「应该」算什么，用黑盒输入把系统<strong>现在实际怎么表现的</strong>（连同它那些古怪的 bug）原封不动录下来作为基线测试；再借助编译器或极小的低风险机械手法切开一道接缝，把数据库和外部接口隔离开，先把钢丝底下垫上一层薄垫子，哪怕粗糙，再一步步往里推。</p>
 <p>把这两本书叠在一起读，拼图才算严丝合缝。测试安全网从来不是天上掉下来的礼物，也不是写代码前的一场仪式。它是一代代工程手艺人为了对抗自身记忆的不可靠、对抗软件复杂度的自然腐烂，用一点额外的冗余和耐心，替未来那个要在深夜修改这段代码的倒霉蛋留下来的一盏灯。</p>
-<nav class="article-pager" aria-label="篇章导航">
-  <a class="pager-card pager-prev" href="02｜代码坏味道：老木匠的鼻子与系统熵增.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">代码坏味道：老木匠的鼻子与系统熵增</span></a>
-  <a class="pager-card pager-next" href="04｜设计的边界：何时动手，何时忍住不碰.html"><span class="pager-dir">下一篇 →</span><span class="pager-title">设计的边界：何时动手，何时忍住不碰</span></a>
+<nav class="eb-pager" aria-label="上下篇导航">
+  <div class="eb-pager-grid">
+    <a class="eb-pager-card is-prev" href="02｜代码坏味道：老木匠的鼻子与系统熵增.html"><span class="eb-pager-dir">← 上一篇</span><span class="eb-pager-title">代码坏味道：老木匠的鼻子与系统熵增</span></a>
+    <a class="eb-pager-card is-next" href="04｜设计的边界：何时动手，何时忍住不碰.html"><span class="eb-pager-dir">下一篇 →</span><span class="eb-pager-title">设计的边界：何时动手，何时忍住不碰</span></a>
+  </div>
 </nav>
 
 <!-- CONTENT_END -->

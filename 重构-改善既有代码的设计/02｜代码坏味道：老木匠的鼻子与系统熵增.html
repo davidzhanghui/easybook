@@ -117,7 +117,7 @@
         </button>
       </div>
       <div class="doc-find-wrap" role="search">
-        <input id="doc-find-input" type="search" placeholder="搜索正文… ( / )" autocomplete="off" aria-label="搜索正文… ( / )">
+        <input id="doc-find-input" type="search" placeholder="搜索本篇正文…" autocomplete="off" aria-label="搜索正文… ( / )">
         <span class="doc-find-count" id="doc-find-count"></span>
         <button type="button" class="doc-find-btn" id="doc-find-prev" title="↑">↑</button>
         <button type="button" class="doc-find-btn" id="doc-find-next" title="↓">↓</button>
@@ -179,9 +179,11 @@
 <p>1967 年，梅尔文·康威（Melvin Conway）提出那个著名的定律：系统设计必然复制其所在组织的沟通结构。你看到账务模块和订单模块之间充斥着「过长的中间人」「重复的数据校验」和「散弹式修改」，顺藤摸瓜一查，多半是因为账务组和订单组分属两个不同总监，季度绩效彼此独立，谁都不愿意把核心字段的控制权交到对方手里，于是大家在各自边界里把同一份逻辑抄了三遍，再套一层防君子不防小人的适配器。</p>
 <p>面对这种由山头主义长出来的坏味道，你把《重构》背得滚瓜烂熟也没用。你在代码里把两个重复类合并了，下周两个团队的排期冲突就会逼着大家把它重新拆回两份。这也许是本书最温柔也最天真的地方——它默认面对代码库的那群人拥有共同的目标与畅通的信任，而在真实的公司政治里，很多代码之所以发臭，恰恰因为它是各方势力妥协出来的停火协议。</p>
 <p>即便如此，培养一双老木匠的鼻子依然珍贵。老木匠摸一块木料，不用敲碎它，指腹划过去就知道哪儿有暗裂、哪儿进了潮。读坏味道清单，图的不该是评审会上多几条挑刺的弹药，图的是在你敲下某个「先凑合一下吧」的妥协时，心里能清楚地听见那一声轻微的警报。知道自己在欠债，和稀里糊涂地把烂泥当成手艺，中间隔着一整个职业生涯的距离。</p>
-<nav class="article-pager" aria-label="篇章导航">
-  <a class="pager-card pager-prev" href="01｜两顶帽子与成年人的勇猛.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">两顶帽子与成年人的勇猛</span></a>
-  <a class="pager-card pager-next" href="03｜没有测试的重构，只是蒙眼走钢丝.html"><span class="pager-dir">下一篇 →</span><span class="pager-title">没有测试的重构，只是蒙眼走钢丝</span></a>
+<nav class="eb-pager" aria-label="上下篇导航">
+  <div class="eb-pager-grid">
+    <a class="eb-pager-card is-prev" href="01｜两顶帽子与成年人的勇猛.html"><span class="eb-pager-dir">← 上一篇</span><span class="eb-pager-title">两顶帽子与成年人的勇猛</span></a>
+    <a class="eb-pager-card is-next" href="03｜没有测试的重构，只是蒙眼走钢丝.html"><span class="eb-pager-dir">下一篇 →</span><span class="eb-pager-title">没有测试的重构，只是蒙眼走钢丝</span></a>
+  </div>
 </nav>
 
 <!-- CONTENT_END -->

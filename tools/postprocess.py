@@ -417,6 +417,7 @@ def sync_catalog(root):
     s = re.sub(r'共 \d+ 篇解读', f'共 {arts} 篇解读', s)
     s = re.sub(r'共 \d+ 个系列 · \d+ 篇解读', f'共 {nb} 个系列 · {arts} 篇解读', s)
     s = re.sub(r'全部 \d+ 篇解读问题', f'全部 {arts} 篇解读问题', s)
+    s = re.sub(r'\d+ 本经典共 \d+ 篇深度解读', f'{nb} 本经典共 {arts} 篇深度解读', s)
     s = re.sub(
         r'(<span class="catalog-search-count" id="catalog-search-count">)\d+\s*/\s*\d+(</span>)',
         rf'\g<1>{nb} / {nb}\2',

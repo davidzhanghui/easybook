@@ -110,32 +110,34 @@ def build_pager_html(articles_meta, idx):
     cards = []
     if prev_item:
         cards.append(
-            f'<a class="pager-card pager-prev" href="{ihtml.escape(prev_item["html_name"])}">'
-            f'<span class="pager-dir">← 上一篇</span>'
-            f'<span class="pager-title">{ihtml.escape(prev_item["title"])}</span></a>'
+            f'<a class="eb-pager-card is-prev" href="{ihtml.escape(prev_item["html_name"])}">'
+            f'<span class="eb-pager-dir">← 上一篇</span>'
+            f'<span class="eb-pager-title">{ihtml.escape(prev_item["title"])}</span></a>'
         )
     else:
         cards.append(
-            '<a class="pager-card pager-prev" href="index.html">'
-            '<span class="pager-dir">← 返回目录</span>'
-            '<span class="pager-title">回到本系列导读页</span></a>'
+            '<a class="eb-pager-card is-prev" href="index.html">'
+            '<span class="eb-pager-dir">← 返回目录</span>'
+            '<span class="eb-pager-title">回到本系列导读页</span></a>'
         )
     if next_item:
         cards.append(
-            f'<a class="pager-card pager-next" href="{ihtml.escape(next_item["html_name"])}">'
-            f'<span class="pager-dir">下一篇 →</span>'
-            f'<span class="pager-title">{ihtml.escape(next_item["title"])}</span></a>'
+            f'<a class="eb-pager-card is-next" href="{ihtml.escape(next_item["html_name"])}">'
+            f'<span class="eb-pager-dir">下一篇 →</span>'
+            f'<span class="eb-pager-title">{ihtml.escape(next_item["title"])}</span></a>'
         )
     else:
         cards.append(
-            '<a class="pager-card pager-next" href="index.html">'
-            '<span class="pager-dir">全系列终 →</span>'
-            '<span class="pager-title">返回本系列导读页</span></a>'
+            '<a class="eb-pager-card is-next" href="index.html">'
+            '<span class="eb-pager-dir">本系列已读完 →</span>'
+            '<span class="eb-pager-title">返回本系列导读页</span></a>'
         )
-    return '\n<nav class="article-pager" aria-label="篇章导航">\n  ' + "\n  ".join(cards) + "\n</nav>\n"
+    return '\n<nav class="eb-pager" aria-label="上下篇导航">\n  <div class="eb-pager-grid">\n    ' + "\n    ".join(cards) + "\n  </div>\n</nav>\n"
 
 
 def build_book_index_cards(articles_meta):
+    first_href = ihtml.escape(articles_meta[0]["html_name"])
+    first_title = ihtml.escape(articles_meta[0]["title"])
     cards = []
     for i, item in enumerate(articles_meta, 1):
         cards.append(
@@ -148,7 +150,9 @@ def build_book_index_cards(articles_meta):
             f'</a>'
         )
     return (
-        '\n<div class="part-head"><span class="part-no">全系列篇目</span>'
+        f'\n<p class="index-lead">本系列共 {len(articles_meta)} 篇深度专论，可按顺序通读，也可直奔你最关切的切口。</p>\n'
+        f'<a class="index-cta" href="{first_href}">从第一篇开始阅读：{first_title} →</a>\n'
+        '<div class="part-head"><span class="part-no">全系列篇目</span>'
         '<h2 id="book-articles">本系列文章</h2></div>\n'
         '<div class="card-grid">\n' + "\n".join(cards) + "\n</div>\n"
     )
@@ -194,6 +198,7 @@ def render_book(engine, template_str: str, book_dir: Path, cat_name: str):
             minutes=item["mins"],
             no_toc=False,
         )
+        html_out = html_out.replace('placeholder="搜索正文… ( / )"', 'placeholder="搜索本篇正文…"')
         out_path = item["md_path"].with_suffix(".html")
         out_path.write_text(html_out, encoding="utf-8")
         errs = engine.check_html(out_path)
@@ -234,6 +239,7 @@ def render_book(engine, template_str: str, book_dir: Path, cat_name: str):
         minutes=g_mins,
         no_toc=False,
     )
+    idx_html = idx_html.replace('placeholder="搜索正文… ( / )"', 'placeholder="搜索本页正文…"')
     idx_out = book_dir / "index.html"
     idx_out.write_text(idx_html, encoding="utf-8")
     errs = engine.check_html(idx_out)

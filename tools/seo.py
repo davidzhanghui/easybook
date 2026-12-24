@@ -279,31 +279,46 @@ def gen_robots():
 
 
 def gen_404():
-    (ROOT / "404.html").write_text(f"""<!DOCTYPE html>
-<html lang="zh-CN">
+    (ROOT / "404.html").write_text("""<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <meta name="robots" content="noindex">
+  <script>
+    (function(){try{var t=localStorage.getItem('md2html-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();
+  </script>
   <title>页面不存在 · 轻书 EasyBook</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <style>
-    body {{ margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
-      background:#FAFAF7; color:#1A1A1A;
-      font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Noto Sans CJK SC',sans-serif; }}
-    .box {{ text-align:center; padding:40px; }}
-    .code {{ font-size:72px; font-weight:700; color:#D97757; margin:0; }}
-    p {{ color:#6B6B66; }}
-    a {{ display:inline-block; margin-top:16px; padding:12px 24px; background:#D97757;
-      color:#fff; text-decoration:none; border-radius:8px; font-weight:600; }}
-    a:hover {{ background:#C56843; }}
+    .nf-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+    .nf-card { width: min(460px, 100%); padding: 36px 32px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow); text-align: center; }
+    .nf-eyebrow { font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--accent-strong); margin: 0 0 8px; }
+    .nf-code { font-family: var(--font-mono); font-size: 64px; font-weight: 700; line-height: 1.05; color: var(--text); margin: 0 0 12px; font-variant-numeric: tabular-nums; }
+    .nf-desc { margin: 0 0 24px; font-size: 14.5px; color: var(--text-muted); line-height: 1.65; }
+    .nf-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+    .nf-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 18px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text); font-family: inherit; }
+    .nf-btn:hover { border-color: var(--accent-strong); color: var(--accent-strong); }
+    .nf-btn.primary { background: var(--accent-btn); border-color: var(--accent-btn); color: var(--on-accent); }
+    .nf-btn.primary:hover { background: var(--accent-btn-hover); border-color: var(--accent-btn-hover); color: var(--on-accent); }
   </style>
 </head>
 <body>
-  <div class="box">
-    <p class="code">404</p>
-    <p>这篇解读不存在，或已被移动。</p>
-    <a href="{BASE_URL}/">返回书籍总目录</a>
-  </div>
+  <main class="nf-wrap">
+    <div class="nf-card">
+      <p class="nf-eyebrow">EASYBOOK · 轻书</p>
+      <h1 class="nf-code">404</h1>
+      <p class="nf-desc">这篇解读不存在，或已被移动到新的书目地址。</p>
+      <div class="nf-actions">
+        <a class="nf-btn primary" href="./index.html">返回书籍总目录</a>
+        <button type="button" class="nf-btn" onclick="history.length > 1 ? history.back() : (location.href='./index.html')">返回上一页</button>
+      </div>
+    </div>
+  </main>
 </body>
 </html>
 """, encoding="utf-8")

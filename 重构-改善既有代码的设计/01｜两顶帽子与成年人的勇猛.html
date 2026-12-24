@@ -117,7 +117,7 @@
         </button>
       </div>
       <div class="doc-find-wrap" role="search">
-        <input id="doc-find-input" type="search" placeholder="搜索正文… ( / )" autocomplete="off" aria-label="搜索正文… ( / )">
+        <input id="doc-find-input" type="search" placeholder="搜索本篇正文…" autocomplete="off" aria-label="搜索正文… ( / )">
         <span class="doc-find-count" id="doc-find-count"></span>
         <button type="button" class="doc-find-btn" id="doc-find-prev" title="↑">↑</button>
         <button type="button" class="doc-find-btn" id="doc-find-next" title="↓">↓</button>
@@ -184,9 +184,11 @@
 <p>又或者像二十年前的某些桌面老软件，核心数据结构在设计之初就被深度绑定在单线程全局状态里，整张依赖网盘根错节，连下刀切出一块独立模块的接缝都找不到。这时候，福勒的「小步保行为变换」往往推进得极其缓慢，每拆一步都要背负沉重的兼容胶水，最终可能反过来把团队耗死在半道上。</p>
 <p>面对这类结构性代差，真正老练的架构师不会迷信「绝不重写」，也不会冲动地「全盘推倒」。他们通常走的是福勒自己后来在博客里提炼的「绞杀者模式」（Strangler Fig）：在老系统外围架起新路由，把最痛、最独立的业务切片先用新架构重做，用灰度流量一点一点切走老系统的地盘，等老系统自然萎缩成空壳再体面拔电源。它既承认局部微调的极限，又守住了「绝不在黑暗中蒙眼跑三年」的底线。</p>
 <p>年轻时我总觉得，删光一个仓库、新建一个干净的 <code>main.ts</code>，那种从零开始的爽快感才叫有魄力。后来见过太多「新版做了十八个月，旧版依然在偷偷养活全公司」的烂尾楼，才慢慢懂了什么是成年人的勇猛。掀桌子谁都会，只需要一时血气上涌；在满屋子客人还在正常点菜吃饭的晚高峰里，不声不响地把漏水的暗管一根根换完，收工时连桌上的汤碗都没晃洒一滴——这才是手艺人能拿出来压箱底的本事。</p>
-<nav class="article-pager" aria-label="篇章导航">
-  <a class="pager-card pager-prev" href="index.html"><span class="pager-dir">← 返回目录</span><span class="pager-title">回到本系列导读页</span></a>
-  <a class="pager-card pager-next" href="02｜代码坏味道：老木匠的鼻子与系统熵增.html"><span class="pager-dir">下一篇 →</span><span class="pager-title">代码坏味道：老木匠的鼻子与系统熵增</span></a>
+<nav class="eb-pager" aria-label="上下篇导航">
+  <div class="eb-pager-grid">
+    <a class="eb-pager-card is-prev" href="index.html"><span class="eb-pager-dir">← 返回目录</span><span class="eb-pager-title">回到本系列导读页</span></a>
+    <a class="eb-pager-card is-next" href="02｜代码坏味道：老木匠的鼻子与系统熵增.html"><span class="eb-pager-dir">下一篇 →</span><span class="eb-pager-title">代码坏味道：老木匠的鼻子与系统熵增</span></a>
+  </div>
 </nav>
 
 <!-- CONTENT_END -->
