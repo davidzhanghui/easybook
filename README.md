@@ -26,7 +26,7 @@ Most book summaries collapse a complex work into vague bullet points—blurring 
 
 - **One Question Per Essay**: Every filename is the exact question it answers (`01｜...`). Read any piece standalone in 5 minutes without slogging through filler.
 - **Explicit Separation of Layers**: Non-fiction teardowns separate **Textual Facts**, **Author Thesis**, and **Debates / Counter-arguments**; literary studies examine plot, character choices, rhetoric, and competing interpretations.
-- **Zero-Build, Self-Contained Static Pages**: All **862 HTML pages** bundle inline styles, 12 curated reading palettes, sidebar TOC scroll-spy, print CSS, and an interactive Mermaid zoom toolbar—open `index.html` locally or host anywhere with zero build step.
+- **Zero-Build Static Pages with Shared Assets**: All **862 HTML pages** share lightweight stylesheets, reader scripts, Mermaid toolbar assets, and a cross-book search index under `assets/`—no blocking Google Fonts requests, 12 curated reading palettes, sidebar TOC scroll-spy, print CSS, and full offline `file://` support.
 
 ---
 
@@ -54,7 +54,7 @@ Most book summaries collapse a complex work into vague bullet points—blurring 
 - **12 Built-In Reading Palettes**: 8 warm paper light palettes (*Warm Light*, *Moss*, *Claret*, *Indigo*, *Umber*, *Mulberry*, *Graphite*, *Teal*) and 4 low-glare dark palettes (*Dark*, *Midnight*, *Dusk*, *Forest*), persisted in `localStorage`.
 - **Interactive Mermaid Knowledge Maps (`tools/mmd_tools.html`)**: Toggle between rendered SVG diagrams and Mermaid source, copy code, download `.svg`/`.mmd`, or open a pan-and-zoom lightbox synced to the active theme.
 - **Markdown + HTML Dual Storage**: Both editable `.md` manuscripts and standalone `.html` reader pages live side by side in each book folder.
-- **Automated Post-Processing & SEO (`tools/`)**: Injects canonical links, Open Graph/Twitter cards, Schema.org JSON-LD graphs, dynamic `sitemap.xml`, `robots.txt`, `404.html`, and auto-syncs the catalog grid.
+- **Automated Post-Processing, Search Index & CI (`tools/`)**: Externalizes shared CSS/JS, builds `assets/search-index.js` for instant cross-book essay search, injects canonical/Open Graph/Twitter/JSON-LD metadata, generates a dynamic OG cover, `sitemap.xml`, `robots.txt`, `404.html`, syncs both README tables, and validates every page via GitHub Actions.
 
 ---
 
@@ -91,8 +91,8 @@ flowchart LR
 
 ```text
 easybook/
-├── index.html                  # Master book directory (42 Series · 777 Articles)
-├── assets/                     # Site SVG icon, favicons & generated OG cover
+├── index.html                  # Master book directory (42 Series · 777 Essays)
+├── assets/                     # Shared CSS/JS, Mermaid tools, search index, SVG icons & dynamic OG cover
 ├── docs/                       # 1080p promo video, screenshots, app icon & social covers
 ├── tools/
 │   ├── books.json              # Book categories & curated summary blurbs

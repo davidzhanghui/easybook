@@ -1,0 +1,33 @@
+name: Site Check
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify all HTML pages, shared assets, search index, and sitemap
+        run: python3 tools/postprocess.py --check
+
+      - name: Validate search-index.js payload
+        run: |
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          txt = Path("assets/search-index.js").read_text(encoding="utf-8").strip()
+          m = re.match(r"^window\.EASYBOOK_SEARCH_INDEX\s*=\s*(\{.*\})\s*;?$", txt, re.S)
+          assert m, "Invalid search-index.js wrapper"
+          data = json.loads(m.group(1))
+          assert data.get("books") and data.get("items"), "Empty search index"
+          print(f"search-index OK: {len(data['books'])} books, {len(data['items'])} items")
+          PY

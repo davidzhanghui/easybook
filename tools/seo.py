@@ -217,8 +217,25 @@ def _load_font(size, index=0):
     return ImageFont.load_default()
 
 
-def gen_og_image():
+def _count_library(root: Path):
+    book_dirs = sorted(
+        d for d in root.iterdir()
+        if d.is_dir() and not d.name.startswith((".", "_"))
+        and d.name not in SKIP_DIRS and (d / "index.html").exists()
+    )
+    essay_count = sum(
+        len([p for p in d.glob("*.md") if not p.name.startswith(("00", "_", "."))])
+        for d in book_dirs
+    )
+    return len(book_dirs), essay_count
+
+
+def gen_og_image(book_count=None, article_count=None):
     from PIL import Image, ImageDraw
+    if book_count is None or article_count is None:
+        auto_books, auto_articles = _count_library(ROOT)
+        book_count = auto_books if book_count is None else book_count
+        article_count = auto_articles if article_count is None else article_count
     out = ROOT / OG_IMAGE
     out.parent.mkdir(exist_ok=True)
     W, H = 1200, 630
@@ -233,9 +250,9 @@ def gen_og_image():
     dr.text((72, 220), "轻书 · 深度拆书", font=f_big, fill="#1A1A1A")
     dr.text((72, 360), "一本书 · 一个系列 · 每篇只回答一个核心问题",
             font=f_sm, fill="#4A4A45")
-    dr.text((72, 430), "42 本经典 · 观点 / 事实 / 争议 分层拆解", font=f_sm, fill="#6B6B66")
+    dr.text((72, 430), f"{book_count} 本经典 · {article_count} 篇深度拆解", font=f_sm, fill="#6B6B66")
     img.save(out, "PNG", optimize=True)
-    print(f"og image -> {out.relative_to(ROOT)}")
+    print(f"og image -> {out.relative_to(ROOT)} ({book_count} 本经典 · {article_count} 篇深度拆解)")
 
 
 # ---------------------------------------------------------------- 站点文件
@@ -341,11 +358,15 @@ def main():
             entries.append((rel, date, "0.6"))
             n_art += 1
 
-    gen_og_image()
+    total_essays = sum(
+        len([p for p in d.glob("*.md") if not p.name.startswith(("00", "_", "."))])
+        for d in book_dirs
+    )
+    gen_og_image(len(book_dirs), total_essays)
     gen_sitemap(entries)
     gen_robots()
     gen_404()
-    print(f"books={len(book_dirs)} articles={n_art} urls={len(entries)}")
+    print(f"books={len(book_dirs)} essays={total_essays} html_articles={n_art} urls={len(entries)}")
     print(f"BASE_URL={BASE_URL}")
 
 
