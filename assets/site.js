@@ -707,7 +707,7 @@
           '<button type="button" class="eb-cmdk-close" id="eb-cmdk-close" aria-label="关闭搜索">✕</button>' +
         "</div>" +
         '<div class="eb-cmdk-body" id="eb-cmdk-body">' +
-          '<div class="eb-cmdk-empty">输入关键词即可跨 42 本经典即时检索。</div>' +
+          '<div class="eb-cmdk-empty">输入关键词即可跨 44 本经典即时检索。</div>' +
         "</div>" +
         '<div class="eb-cmdk-foot">' +
           "<span>↑↓ 选择</span><span>Enter 打开</span><span>Esc 关闭</span>" +
