@@ -1,7 +1,7 @@
 <div align="center">
   <img src="docs/assets/app-icon.svg" width="84" height="84" alt="轻书 EasyBook" />
   <h1>轻书 · EasyBook</h1>
-  <p><strong>一本书一个系列，每篇只回答一个核心问题（42 个系列 · 777 篇解读）</strong></p>
+  <p><strong>一本书一个系列，每篇只回答一个核心问题（42 个系列 · 210 篇解读）</strong></p>
   <p>
     <a href="README.md">English</a> &nbsp;·&nbsp;
     <strong>简体中文</strong> &nbsp;·&nbsp;
@@ -10,7 +10,7 @@
   </p>
   <p>
     <img src="https://img.shields.io/badge/收录书籍-42%20本-D97757?style=flat-square" alt="42 本" />
-    <img src="https://img.shields.io/badge/深度解读-777%20篇-3d5c47?style=flat-square" alt="777 篇" />
+    <img src="https://img.shields.io/badge/深度解读-210%20篇-3d5c47?style=flat-square" alt="210 篇" />
     <img src="https://img.shields.io/badge/护眼配色-12%20套主题-33506e?style=flat-square" alt="12 套主题" />
     <img src="https://img.shields.io/badge/协议-MIT-4A4A45?style=flat-square" alt="MIT License" />
   </p>
@@ -26,7 +26,7 @@
 
 - **问题导向，一题一篇**：每篇文章的文件名就是一个核心问题（如 `01｜为什么偏偏是智人统治了地球`），单篇 5 分钟即可读透一个核心机制。
 - **事实、观点与争议明确分层**：非虚构作品拆解「文本事实 / 作者观点 / 学界争议」，文学作品细读「情节 / 人物选择 / 冲突主题 / 叙事写法与多元解释」。
-- **轻量共享静态网页**：全站 **862 个 HTML 页面**共享 `assets/` 下的主题样式、阅读脚本、Mermaid 工具栏与跨书检索索引，无 Google Fonts 外链阻塞，支持 12 套纸本护眼主题、侧栏目录跟踪、Mermaid 知识图谱与打印排版，双击 `index.html` 即可零依赖离线阅读。
+- **轻量共享静态网页**：全站 **253 个 HTML 页面**共享 `assets/` 下的主题样式、阅读脚本、Mermaid 工具栏与跨书检索索引，无 Google Fonts 外链阻塞，支持 12 套纸本护眼主题、侧栏目录跟踪、Mermaid 知识图谱与打印排版，双击 `index.html` 即可零依赖离线阅读。
 
 ---
 
@@ -49,7 +49,7 @@
 
 ## 核心特性
 
-- **横跨七大领域 42 本经典（777 篇精读）**：覆盖 AI 与智能、人类大历史、生命与进化、经济与社会、心理与思维、文学与政治寓言、软件工程。
+- **横跨七大领域 42 本经典（210 篇精读）**：覆盖 AI 与智能、人类大历史、生命与进化、经济与社会、心理与思维、文学与政治寓言、软件工程。
 - **固定 `00｜系列拆解与目录` 导读**：每本书先建立全书核心问题表、Mermaid 知识地图、推荐星级与循序渐进阅读顺序。
 - **12 套纸本护眼配色**：内置暖阳、墨绿、酒红、藏蓝、赭石、紫檀、松烟、孔雀 8 套浅色纸张与暗夜、夜读、暮蓝、深林 4 套深色夜间模式，偏好自动保存在本地。
 - **Mermaid 图表交互工具栏（`tools/mmd_tools.html`）**：支持「图表 / 代码」一键切换、复制源码、导出 SVG / `.mmd`，点击放大支持滚轮缩放与拖拽平移，并随当前阅读主题自动换色。
@@ -66,9 +66,9 @@ flowchart LR
   CONF["tools/books.json<br/>领域分类与卡片摘要"] --> POST["tools/postprocess.py<br/>顶栏图标 · 返回胶囊 · 同步目录"]
   MMD["tools/mmd_tools.html<br/>图表/源码/下载/放大弹窗"] --> POST
   RAW --> POST
-  POST -->|"重排 42 本卡片与计数"| INDEX["根目录 index.html<br/>（42 个系列 · 777 篇解读）"]
+  POST -->|"重排 42 本卡片与计数"| INDEX["根目录 index.html<br/>（42 个系列 · 210 篇解读）"]
   POST --> SEO["tools/seo.py<br/>JSON-LD · OG 封面 · sitemap.xml"]
-  SEO --> SITE["纯静态站点（862 URLs）<br/>easybook.zkf15138.workers.dev"]
+  SEO --> SITE["纯静态站点（253 URLs）<br/>easybook.zkf15138.workers.dev"]
 ```
 
 ---
@@ -91,7 +91,7 @@ flowchart LR
 
 ```text
 easybook/
-├── index.html                  # 总目录（42 个系列 · 777 篇解读）
+├── index.html                  # 总目录（42 个系列 · 210 篇解读）
 ├── assets/                     # 共享样式/脚本、Mermaid 工具、检索索引、SVG 图标与动态 OG 封面
 ├── docs/                       # 1080p 宣传视频、实机截图、图标与三比例封面资源
 ├── tools/                      # 站点自动化后处理与 SEO 脚本

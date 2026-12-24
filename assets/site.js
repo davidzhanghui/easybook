@@ -168,6 +168,121 @@
       onScroll();
     }
 
+    // ---------- In-doc Search ----------
+    function setupDocSearch() {
+      const input = document.getElementById("doc-find-input");
+      const countEl = document.getElementById("doc-find-count");
+      const prevBtn = document.getElementById("doc-find-prev");
+      const nextBtn = document.getElementById("doc-find-next");
+      const root = document.querySelector(".content");
+      if (!input || !root) return;
+
+      let marks = [];
+      let idx = -1;
+
+      function clearMarks() {
+        root.querySelectorAll("mark.doc-find").forEach(m => {
+          const parent = m.parentNode;
+          if (!parent) return;
+          parent.replaceChild(document.createTextNode(m.textContent), m);
+          parent.normalize();
+        });
+        marks = [];
+        idx = -1;
+        if (countEl) countEl.textContent = "";
+      }
+
+      function focusMark(nextIdx) {
+        if (!marks.length) return;
+        if (idx >= 0 && marks[idx]) marks[idx].classList.remove("current");
+        idx = (nextIdx + marks.length) % marks.length;
+        const el = marks[idx];
+        el.classList.add("current");
+        const det = el.closest("details");
+        if (det) det.open = true;
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (countEl) countEl.textContent = (idx + 1) + "/" + marks.length;
+      }
+
+      function runSearch() {
+        clearMarks();
+        const q = input.value.trim();
+        if (!q) return;
+        const ql = q.toLowerCase();
+        const qlen = q.length;
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            const p = node.parentElement;
+            if (!p) return NodeFilter.FILTER_REJECT;
+            if (p.closest("script, style, pre.mermaid, .mmd-bar, .mmd-ov, .copy-btn, .anchor, mark.doc-find")) {
+              return NodeFilter.FILTER_REJECT;
+            }
+            return node.nodeValue.toLowerCase().includes(ql)
+              ? NodeFilter.FILTER_ACCEPT
+              : NodeFilter.FILTER_REJECT;
+          },
+        });
+        const nodes = [];
+        let n;
+        while ((n = walker.nextNode())) nodes.push(n);
+        nodes.forEach(textNode => {
+          const text = textNode.nodeValue;
+          const lower = text.toLowerCase();
+          let pos = 0;
+          let hit = lower.indexOf(ql, pos);
+          if (hit === -1) return;
+          const frag = document.createDocumentFragment();
+          while (hit !== -1) {
+            if (hit > pos) frag.appendChild(document.createTextNode(text.slice(pos, hit)));
+            const m = document.createElement("mark");
+            m.className = "doc-find";
+            m.textContent = text.slice(hit, hit + qlen);
+            frag.appendChild(m);
+            marks.push(m);
+            pos = hit + qlen;
+            hit = lower.indexOf(ql, pos);
+          }
+          if (pos < text.length) frag.appendChild(document.createTextNode(text.slice(pos)));
+          textNode.parentNode.replaceChild(frag, textNode);
+        });
+        if (marks.length) {
+          focusMark(0);
+        } else if (countEl) {
+          countEl.textContent = "0/0";
+        }
+      }
+
+      input.addEventListener("input", runSearch);
+      input.addEventListener("keydown", e => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          focusMark(idx + (e.shiftKey ? -1 : 1));
+        } else if (e.key === "Escape") {
+          input.value = "";
+          clearMarks();
+          input.blur();
+        }
+      });
+      if (prevBtn) prevBtn.addEventListener("click", () => focusMark(idx - 1));
+      if (nextBtn) nextBtn.addEventListener("click", () => focusMark(idx + 1));
+
+      document.addEventListener("keydown", e => {
+        const tag = (document.activeElement && document.activeElement.tagName) || "";
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          openToc();
+          input.focus();
+          input.select();
+        } else if (e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA") {
+          e.preventDefault();
+          openToc();
+          input.focus();
+          input.select();
+        }
+      });
+    }
+
     // ---------- Boot ----------
     document.addEventListener("DOMContentLoaded", () => {
       markThemeItem();
@@ -176,5 +291,6 @@
       renderMermaid();
       setupTocSpy();
       setupScrollProgress();
+      setupDocSearch();
     });
   

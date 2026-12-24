@@ -1,7 +1,7 @@
 <div align="center">
   <img src="docs/assets/app-icon.svg" width="84" height="84" alt="EasyBook 轻书" />
   <h1>EasyBook · 轻书</h1>
-  <p><strong>42 Classics · 777 Deep Question-Driven Book Teardowns in Zero-Build Static HTML</strong></p>
+  <p><strong>42 Classics · 210 Deep Question-Driven Book Teardowns in Zero-Build Static HTML</strong></p>
   <p>
     <strong>English</strong> &nbsp;·&nbsp;
     <a href="README_ZH.md">简体中文</a> &nbsp;·&nbsp;
@@ -10,7 +10,7 @@
   </p>
   <p>
     <img src="https://img.shields.io/badge/Books-42-D97757?style=flat-square" alt="42 Books" />
-    <img src="https://img.shields.io/badge/Essays-777-3d5c47?style=flat-square" alt="777 Essays" />
+    <img src="https://img.shields.io/badge/Essays-210-3d5c47?style=flat-square" alt="210 Essays" />
     <img src="https://img.shields.io/badge/Themes-12%20Palettes-33506e?style=flat-square" alt="12 Themes" />
     <img src="https://img.shields.io/badge/License-MIT-4A4A45?style=flat-square" alt="MIT License" />
   </p>
@@ -26,7 +26,7 @@ Most book summaries collapse a complex work into vague bullet points—blurring 
 
 - **One Question Per Essay**: Every filename is the exact question it answers (`01｜...`). Read any piece standalone in 5 minutes without slogging through filler.
 - **Explicit Separation of Layers**: Non-fiction teardowns separate **Textual Facts**, **Author Thesis**, and **Debates / Counter-arguments**; literary studies examine plot, character choices, rhetoric, and competing interpretations.
-- **Zero-Build Static Pages with Shared Assets**: All **862 HTML pages** share lightweight stylesheets, reader scripts, Mermaid toolbar assets, and a cross-book search index under `assets/`—no blocking Google Fonts requests, 12 curated reading palettes, sidebar TOC scroll-spy, print CSS, and full offline `file://` support.
+- **Zero-Build Static Pages with Shared Assets**: All **253 HTML pages** share lightweight stylesheets, reader scripts, Mermaid toolbar assets, and a cross-book search index under `assets/`—no blocking Google Fonts requests, 12 curated reading palettes, sidebar TOC scroll-spy, print CSS, and full offline `file://` support.
 
 ---
 
@@ -49,7 +49,7 @@ Most book summaries collapse a complex work into vague bullet points—blurring 
 
 ## Key Features
 
-- **42 Books · 777 Essays Across 7 Domains**: Covers AI & Intelligence, Big History, Life & Evolution, Economics & Society, Psychology & Thinking, Literary & Political Allegory, and Software Engineering.
+- **42 Books · 210 Essays Across 7 Domains**: Covers AI & Intelligence, Big History, Life & Evolution, Economics & Society, Psychology & Thinking, Literary & Political Allegory, and Software Engineering.
 - **Structured `00｜Series Guide`**: Every book starts with a full introduction, core question matrix, Mermaid knowledge map, recommended reading order, and per-essay star ratings.
 - **12 Built-In Reading Palettes**: 8 warm paper light palettes (*Warm Light*, *Moss*, *Claret*, *Indigo*, *Umber*, *Mulberry*, *Graphite*, *Teal*) and 4 low-glare dark palettes (*Dark*, *Midnight*, *Dusk*, *Forest*), persisted in `localStorage`.
 - **Interactive Mermaid Knowledge Maps (`tools/mmd_tools.html`)**: Toggle between rendered SVG diagrams and Mermaid source, copy code, download `.svg`/`.mmd`, or open a pan-and-zoom lightbox synced to the active theme.
@@ -66,9 +66,9 @@ flowchart LR
   CONF["tools/books.json<br/>Domain & Card Metadata"] --> POST["tools/postprocess.py<br/>Brand Icon · Nav · Footer"]
   MMD["tools/mmd_tools.html<br/>Chart/Code/Download/Zoom"] --> POST
   RAW --> POST
-  POST -->|"Sync Cards & Counts"| INDEX["Root index.html<br/>(42 Series · 777 Essays)"]
+  POST -->|"Sync Cards & Counts"| INDEX["Root index.html<br/>(42 Series · 210 Essays)"]
   POST --> SEO["tools/seo.py<br/>JSON-LD · OG Cover · Sitemap"]
-  SEO --> SITE["Static Output (862 URLs)<br/>easybook.zkf15138.workers.dev"]
+  SEO --> SITE["Static Output (253 URLs)<br/>easybook.zkf15138.workers.dev"]
 ```
 
 ---
@@ -91,7 +91,7 @@ flowchart LR
 
 ```text
 easybook/
-├── index.html                  # Master book directory (42 Series · 777 Essays)
+├── index.html                  # Master book directory (42 Series · 210 Essays)
 ├── assets/                     # Shared CSS/JS, Mermaid tools, search index, SVG icons & dynamic OG cover
 ├── docs/                       # 1080p promo video, screenshots, app icon & social covers
 ├── tools/
