@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh" data-theme="light" style="--rec-label: '★ 推荐'">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function(){try{var t=localStorage.getItem('md2html-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();
+  </script>
+  <title>显卡、CUDA与后摩尔时代的算力王座</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<!-- SEO-INJECT:START -->
+  <meta name="description" content="一九九三年四月，圣何塞一家路边丹尼餐厅的角落卡座里，三个三十岁出头的工程师端着凉透的续杯咖啡，决定创办一家三维图形芯片公司。黄仁勋刚离开 LSI Logic，克里斯·马拉科夫斯基和柯蒂斯·普里姆来自太阳微系统。新公司叫英伟达（Nvidia），取自拉丁语里「嫉妒」的词根。">
+  <link rel="canonical" href="https://easybook.zkf15138.workers.dev/%E8%8A%AF%E7%89%87%E6%88%98%E4%BA%89/09%EF%BD%9C%E6%98%BE%E5%8D%A1%E3%80%81CUDA%E4%B8%8E%E5%90%8E%E6%91%A9%E5%B0%94%E6%97%B6%E4%BB%A3%E7%9A%84%E7%AE%97%E5%8A%9B%E7%8E%8B%E5%BA%A7.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="轻书 · EasyBook">
+  <meta property="og:title" content="显卡、CUDA与后摩尔时代的算力王座">
+  <meta property="og:description" content="一九九三年四月，圣何塞一家路边丹尼餐厅的角落卡座里，三个三十岁出头的工程师端着凉透的续杯咖啡，决定创办一家三维图形芯片公司。黄仁勋刚离开 LSI Logic，克里斯·马拉科夫斯基和柯蒂斯·普里姆来自太阳微系统。新公司叫英伟达（Nvidia），取自拉丁语里「嫉妒」的词根。">
+  <meta property="og:url" content="https://easybook.zkf15138.workers.dev/%E8%8A%AF%E7%89%87%E6%88%98%E4%BA%89/09%EF%BD%9C%E6%98%BE%E5%8D%A1%E3%80%81CUDA%E4%B8%8E%E5%90%8E%E6%91%A9%E5%B0%94%E6%97%B6%E4%BB%A3%E7%9A%84%E7%AE%97%E5%8A%9B%E7%8E%8B%E5%BA%A7.html">
+  <meta property="og:image" content="https://easybook.zkf15138.workers.dev/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="显卡、CUDA与后摩尔时代的算力王座">
+  <meta name="twitter:description" content="一九九三年四月，圣何塞一家路边丹尼餐厅的角落卡座里，三个三十岁出头的工程师端着凉透的续杯咖啡，决定创办一家三维图形芯片公司。黄仁勋刚离开 LSI Logic，克里斯·马拉科夫斯基和柯蒂斯·普里姆来自太阳微系统。新公司叫英伟达（Nvidia），取自拉丁语里「嫉妒」的词根。">
+  <meta name="twitter:image" content="https://easybook.zkf15138.workers.dev/assets/og-cover.png">
+  <meta property="article:published_time" content="2026-12-25">
+  <meta property="article:modified_time" content="2026-12-25">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"显卡、CUDA与后摩尔时代的算力王座","description":"一九九三年四月，圣何塞一家路边丹尼餐厅的角落卡座里，三个三十岁出头的工程师端着凉透的续杯咖啡，决定创办一家三维图形芯片公司。黄仁勋刚离开 LSI Logic，克里斯·马拉科夫斯基和柯蒂斯·普里姆来自太阳微系统。新公司叫英伟达（Nvidia），取自拉丁语里「嫉妒」的词根。","inLanguage":"zh-CN","datePublished":"2026-12-25","dateModified":"2026-12-25","author":{"@type":"Organization","name":"轻书 · EasyBook"},"isPartOf":{"@type":"Book","name":"芯片战争"},"mainEntityOfPage":"https://easybook.zkf15138.workers.dev/%E8%8A%AF%E7%89%87%E6%88%98%E4%BA%89/09%EF%BD%9C%E6%98%BE%E5%8D%A1%E3%80%81CUDA%E4%B8%8E%E5%90%8E%E6%91%A9%E5%B0%94%E6%97%B6%E4%BB%A3%E7%9A%84%E7%AE%97%E5%8A%9B%E7%8E%8B%E5%BA%A7.html","image":"https://easybook.zkf15138.workers.dev/assets/og-cover.png","relatedLink":["https://easybook.zkf15138.workers.dev/%E8%8A%AF%E7%89%87%E6%88%98%E4%BA%89/08%EF%BD%9C%E5%AD%98%E5%82%A8%E5%99%A8%E5%91%A8%E6%9C%9F%E5%BE%8B%E4%B8%8E%E6%B1%89%E6%B1%9F%E8%BE%B9%E7%9A%84%E9%80%86%E5%91%A8%E6%9C%9F%E8%B1%AA%E8%B5%8C.html","https://easybook.zkf15138.workers.dev/%E8%8A%AF%E7%89%87%E6%88%98%E4%BA%89/10%EF%BD%9C%E6%B5%A6%E4%B8%9C%E8%8A%A6%E8%8B%87%E8%8D%A1%E7%9A%84%E8%B5%B7%E8%B7%91%E7%BA%BF%E4%B8%8E%E8%8A%AF%E7%89%87%E5%8F%8C%E8%BD%A8%E7%BB%88%E5%B1%80.html"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"轻书","item":"https://easybook.zkf15138.workers.dev/"},{"@type":"ListItem","position":2,"name":"芯片战争","item":"https://easybook.zkf15138.workers.dev/%E8%8A%AF%E7%89%87%E6%88%98%E4%BA%89/"},{"@type":"ListItem","position":3,"name":"显卡、CUDA与后摩尔时代的算力王座","item":"https://easybook.zkf15138.workers.dev/%E8%8A%AF%E7%89%87%E6%88%98%E4%BA%89/09%EF%BD%9C%E6%98%BE%E5%8D%A1%E3%80%81CUDA%E4%B8%8E%E5%90%8E%E6%91%A9%E5%B0%94%E6%97%B6%E4%BB%A3%E7%9A%84%E7%AE%97%E5%8A%9B%E7%8E%8B%E5%BA%A7.html"}]}]}</script>
+<!-- SEO-INJECT:END -->
+</head>
+<body>
+  <!-- Skip link for keyboard users -->
+  <a href="#main" class="skip-link">跳到正文</a>
+
+  <!-- Scroll progress -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- SVG icon sprite (Lucide-style) -->
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+    <symbol id="i-danger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></symbol>
+    <symbol id="i-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+    <symbol id="i-decision" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-tip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14a5 5 0 1 0-6.18 0 4 4 0 0 1 1.59 2h2.99a4 4 0 0 1 1.6-2Z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.68-.44-1.12a1.68 1.68 0 0 1 1.68-1.68h2.09A5.46 5.46 0 0 0 22 10.92C21.97 5.81 17.5 2 12 2z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+</svg>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <button class="icon-btn toc-mobile-trigger" id="toc-toggle" onclick="openToc()" aria-label="目录" title="目录">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+        <svg class="icon" viewBox="0 0 24 24" width="18" height="18" style="color:var(--accent)" aria-hidden="true"><use href="#i-book"/></svg>
+        <span>《芯片战争》</span>
+      </div>
+      <div class="topbar-actions">
+        <a class="icon-btn" href="https://github.com/davidzhanghui/easybook" target="_blank" rel="noopener" title="GitHub 仓库" aria-label="GitHub 仓库">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github"/></svg>
+        </a>
+
+        <button class="icon-btn" onclick="window.print()" title="打印 / 保存 PDF" aria-label="打印 / 保存 PDF">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-printer"/></svg>
+        </button>
+        <div class="theme-wrap">
+          <button class="icon-btn" id="theme-btn" onclick="toggleThemePop(event)" title="切换主题" aria-label="切换主题" aria-haspopup="true">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-palette"/></svg>
+          </button>
+          <div class="theme-pop" id="theme-pop" role="menu" aria-label="切换主题">
+            <p class="theme-group">浅色</p>
+            <button class="theme-item" data-t="light" onclick="setTheme('light')"><i style="background:#D97757"></i>暖阳 · 默认</button>
+            <button class="theme-item" data-t="moss" onclick="setTheme('moss')"><i style="background:#3d5c47"></i>墨绿</button>
+            <button class="theme-item" data-t="claret" onclick="setTheme('claret')"><i style="background:#8b3229"></i>酒红</button>
+            <button class="theme-item" data-t="indigo" onclick="setTheme('indigo')"><i style="background:#33506e"></i>藏蓝</button>
+            <button class="theme-item" data-t="umber" onclick="setTheme('umber')"><i style="background:#8a5a2b"></i>赭石</button>
+            <button class="theme-item" data-t="mulberry" onclick="setTheme('mulberry')"><i style="background:#6b4a72"></i>紫檀</button>
+            <button class="theme-item" data-t="graphite" onclick="setTheme('graphite')"><i style="background:#4a4a46"></i>松烟</button>
+            <button class="theme-item" data-t="teal" onclick="setTheme('teal')"><i style="background:#2f6367"></i>孔雀</button>
+            <p class="theme-group">深色</p>
+            <button class="theme-item" data-t="dark" onclick="setTheme('dark')"><i style="background:#E89572"></i>暗夜 · 默认</button>
+            <button class="theme-item" data-t="midnight" onclick="setTheme('midnight')"><i style="background:#a98a54"></i>夜读</button>
+            <button class="theme-item" data-t="dusk" onclick="setTheme('dusk')"><i style="background:#6f8fc4"></i>暮蓝</button>
+            <button class="theme-item" data-t="forest" onclick="setTheme('forest')"><i style="background:#7fa87f"></i>深林</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TOC drawer backdrop (mobile) -->
+  <div class="toc-backdrop" onclick="closeToc()" aria-hidden="true"></div>
+
+  <div class="layout">
+    <aside class="toc" id="toc" aria-label="目录">
+      <div class="toc-head">
+        <p class="toc-title">目录</p>
+        <button class="toc-close" onclick="closeToc()" aria-label="关闭">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </div>
+      <div class="doc-find-wrap" role="search">
+        <input id="doc-find-input" type="search" placeholder="搜索本篇正文…" autocomplete="off" aria-label="搜索正文… ( / )">
+        <span class="doc-find-count" id="doc-find-count"></span>
+        <button type="button" class="doc-find-btn" id="doc-find-prev" title="↑">↑</button>
+        <button type="button" class="doc-find-btn" id="doc-find-next" title="↓">↓</button>
+      </div>
+      <nav class="toc-nav" id="toc-nav">
+        <a href="#丹尼餐厅里的卡座与三次死里逃生" class="lvl-2">丹尼餐厅里的卡座，与三次死里逃生</a>
+        <a href="#让华尔街愤怒的那段冗余硅片" class="lvl-2">让华尔街愤怒的那段冗余硅片</a>
+        <a href="#竖起来的鱼鳍与拼起来的大脑" class="lvl-2">竖起来的鱼鳍与拼起来的大脑</a>
+        <a href="#越过内存墙后摩尔时代的算力堆栈" class="lvl-2">越过内存墙：后摩尔时代的算力堆栈</a>
+        <a href="#软件王座的另一面谁来打破cuda引力" class="lvl-2">软件王座的另一面：谁来打破CUDA引力</a>
+      </nav>
+    </aside>
+
+    <main class="content" id="main">
+      <header class="doc-header">
+              <a class="back-home" href="index.html">← 返回《芯片战争》系列目录</a>
+
+<span class="doc-eyebrow">《芯片战争》</span>
+        <h1 class="doc-title">显卡、CUDA与后摩尔时代的算力王座</h1>
+        <p class="doc-subtitle">真正铸就英伟达算力王座的，从来不只是显卡上的晶体管数量，而是十余年前顶着财报失血种下的那片软件生态。</p>
+        <div class="doc-meta">
+          <span class="doc-meta-item">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg>
+            09｜显卡、CUDA与后摩尔时代的算力王座.md
+          </span>
+          <span class="doc-meta-item">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg>
+            更新于 2026-12-25
+          </span>
+          <span class="doc-meta-item">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg>
+            ~10 分钟阅读
+          </span>
+        </div>
+      </header>
+
+      <!-- CONTENT_START -->
+<h2 id="丹尼餐厅里的卡座与三次死里逃生">丹尼餐厅里的卡座，与三次死里逃生</h2>
+<p>一九九三年四月，圣何塞一家路边丹尼餐厅的角落卡座里，三个三十岁出头的工程师端着凉透的续杯咖啡，决定创办一家三维图形芯片公司。黄仁勋刚离开 LSI Logic，克里斯·马拉科夫斯基和柯蒂斯·普里姆来自太阳微系统。新公司叫英伟达（Nvidia），取自拉丁语里「嫉妒」的词根。</p>
+<p>头几年，公司离让同行眼红很远，离倒闭很近。</p>
+<p>一九九五年，英伟达推出首款产品 NV1。黄仁勋押了一个致命赌注：当时行业转向用微小三角形拼接三维画面，NV1 却偏偏采用「二次曲面」渲染方案。不久微软发布 Direct3D 标准，只支持三角形。NV1 一夜之间变成生态孤岛，堆积如山。</p>
+<p>紧接着，日本世嘉委托定制的 NV2 芯片也陷入死局。黄仁勋意识到路线彻底错了，飞去日本向世嘉社长坦白请求终止合同，却同时恳求对方付清最后几百万美元尾款续命。令人意外的是，世嘉居然答应了。</p>
+<p>靠着这笔钱，账上现金只够撑几个月的英伟达全员闭关，全面拥抱三角形标准，一九九七年砸出 RIVA 128，四个月狂卖一百万片。一九九九年，GeForce 256 问世，首次打出「图形处理器（GPU）」的名号，将几何变换与光照计算固化进显卡硬件电路。</p>
+<p>如果止步于此，英伟达不过是又一家成功的显卡厂。真正把它送上算力王座的，是七年后那场令华尔街愤怒的豪赌。</p>
+<h2 id="让华尔街愤怒的那段冗余硅片">让华尔街愤怒的那段冗余硅片</h2>
+<p>二〇〇六年，英伟达已经靠着游戏显卡活得颇为滋润，黄仁勋却在公司内部推行了一个令财务总监和股东都血压飙升的决定：发布名为 CUDA 的通用并行计算平台，并且强行要求今后每一块卖出去的显卡——哪怕是普通玩家买回家只用来打《魔兽世界》的消费级显卡——都必须内置支持 CUDA 运算的额外电路。</p>
+<p>这项决定在当时的商业逻辑里简直是自找麻烦。塞进通用计算模块意味着每颗芯片的面积变大、晶圆成本飙升、当期毛利率应声下滑；而全世界真正用显卡来做科学计算的程序员少得可怜。紧接着二〇〇八年金融危机袭来，英伟达股价暴跌，分析师们在财报电话会上毫不客气地拷问黄仁勋：为什么要为了一个看不见回报的幻影，牺牲眼前真金白银的利润？</p>
+<p>黄仁勋看得见一个被 CPU 统治者忽略的物理拐点。传统中央处理器像一位博学的教授，擅长串行处理极其复杂的逻辑判断；而 GPU 从出生那天起，就是为了同时计算屏幕上几百万个像素的颜色而生的——它更像一支由几千名小学生组成的军团，每个个体算术未必多精明，却能在一瞬间并行完成海量的简单矩阵乘加运算。CUDA 的野心，就是给科学家、物理学家、气象研究员和金融工程师递上一把趁手的编程钥匙，让他们不必去啃晦涩的图形学代码，直接用熟悉的 C 语言调动这支庞大的并行军团。</p>
+<p>黄仁勋耐着性子等了整整六年。直到二〇一二年秋天，破局的火种终于在一个并不起眼的学术赛场上被点燃。</p>
+<p>那一年，多伦多大学教授杰弗里·辛顿和他的两名学生——亚历克斯·克里热夫斯基与伊利亚·苏茨克维——参加全球最权威的 ImageNet 图像识别竞赛。他们搭建了一套名为 AlexNet 的深度卷积神经网络，训练机器的硬件既不是价值数千万美元的超级计算机，也不是装满机柜的英特尔服务器，而是两张安静躺在家用机箱里的英伟达 GTX 580 游戏显卡。结果公布，AlexNet 的识别错误率比第二名骤降了十个百分点以上，把传统手工设计特征的计算机视觉路线彻底扫进了历史垃圾堆。</p>
+<p>把这一幕和书架上的《AI文明史·前史》放在一起对读，会生出一种强烈的历史宿命感。在深度学习漫长的寒冬里，数学公式其实早就写在八十年代的论文里了，缺的只是足够廉价、足够暴力的并行算力，让神经网络终于能吞下海量图像数据并完成反向传播。当辛顿团队用两张消费级显卡撕开智能时代的大门时，全世界的研究室在一夜之间蜂拥而至——他们发现，唯有英伟达的显卡插上就能跑通 CUDA，而且全网最成熟的开源工具、代码库和教学案例，全都是围绕 CUDA 生长出来的。</p>
+<p>英伟达在二〇〇六年忍痛塞进每一块显卡里的「冗余硅片」，在六年后化作了一座几乎无人能翻越的软件帝国。</p>
+<h2 id="竖起来的鱼鳍与拼起来的大脑">竖起来的鱼鳍与拼起来的大脑</h2>
+<p>就在 GPU 乘着深度学习浪潮一路狂飙的同时，支撑整个半导体世界运转了半个世纪的物理底座——晶体管微缩——却悄然撞上了一道坚硬的墙。</p>
+<p>传统的平面晶体管就像躺在地上的水管：电流从一端流向另一端，正上方盖着一块叫「栅极」的阀门来控制通断。几十年来，工程师们只要按比例把这条水管越缩越小，芯片就能越跑越快、越省电。可到了二十纳米门槛附近，阀门变薄、通道短到只有几百个原子排列时，量子效应开始捣乱——即便阀门死死关上，电子也会偷偷渗漏过去，芯片还没来得及加速，就已经滚烫得像块烙铁。</p>
+<p>拯救摩尔定律的关键一跃，来自加州大学伯克利分校的华裔教授胡正明和他的团队。他在九十年代末提出了一个极富想象力的三维构想：既然平躺的水管关不紧，为什么不把那条硅通道竖起来，立成一片薄薄的「鱼鳍」，然后让栅极从顶面和左右两侧三面包住它？这种被称为 FinFET（鳍式场效应晶体管）的立体结构，大大增强了对电流的掌控力，把漏电重新压了回去。二〇一一年前后，英特尔率先把这项立体技术推向量产，台积电与三星紧随其后，硬生生替摩尔定律续上了十几年的寿命。</p>
+<p>立体晶体管稳住了微观世界的阵脚，另一场在封装尺度上的思维革命，则挽救了差点被英特尔碾碎的老对手 AMD。</p>
+<p>二〇一四年，拥有麻省理工电气工程博士学位、曾长期在 IBM 钻研芯片制造工艺的苏姿丰接任 AMD 首席执行官时，公司正徘徊在破产边缘，股价跌到只剩两美元出头。摆在面前的是一道死题：英特尔体量比自己大得多，研发预算碾压自己，如果继续照着老办法造一块硕大无比的单一芯片（Monolithic Die），只要晶圆上出现一粒微小的灰尘缺陷，整颗昂贵的处理器就得报废。</p>
+<p>苏姿丰和架构团队选了一条巧妙的非对称路线：既然把所有电路刻在一整块硅片上良率太低、成本太高，不如「拆开拼」——这就是 Chiplet（小芯片）设计理念。他们把最需要极致性能的计算核心做成一颗颗小巧玲珑的裸片，放心交给台积电最先进的制程去生产（面积越小，良率越高）；而把那些不太敏感、也不容易随制程缩小的输入输出控制模块留在相对成熟便宜的工艺上，最后像拼乐高积木一样，用高速互连通道把它们封装在一起。</p>
+<p>靠着 Zen 架构与小芯片策略的凌厉组合，AMD 不仅奇迹般地绝地翻盘，更悄悄改写了整个高端芯片设计的教科书：当「把单颗芯片做得越来越大」撞上良率与光刻机视野尺寸的双重天花板时，芯片设计终于从平面的精雕细琢，迈入了立体拆解与异构拼接的新时代。</p>
+<h2 id="越过内存墙后摩尔时代的算力堆栈">越过内存墙：后摩尔时代的算力堆栈</h2>
+<p>大模型时代的真正噩梦，其实并不只是「算力不够」，而是「喂数据太慢」。</p>
+<p>哪怕一颗顶级的 GPU 里塞进了上千亿颗晶体管，运算单元快得像闪电，如果数据还在慢吞吞地从主板另一头的传统内存条里往回搬运，算力核心大多时候也只能停下来干等。行业里把这个恼人的瓶颈称为「内存墙」——搬运数据所消耗的时间与能量，往往比计算本身还要大得多。</p>
+<p>打破这道墙的两把钥匙，恰好落在了两家东亚巨头的车间里：韩国 SK 海力士率先押注的高带宽内存（HBM），以及台积电深耕十余年的 CoWoS 三维先进封装。HBM 的思路和摩天大楼如出一辙——既然平面铺开走线太长，干脆用「硅通孔（TSV）」技术在极薄的 DRAM 晶圆上打满微米级的垂直金属通道，把多层内存像千层饼一样垂直堆叠起来，让数据带宽成倍暴涨。而台积电的 CoWoS（基板上晶圆上芯片）技术，则负责提供一块刻有极其密集微细线路的「硅中介层」，把硕大的 GPU 计算裸片和周围一圈高耸的 HBM 内存堆栈紧紧贴合在一起，让它们之间的通信距离缩短到毫米甚至微米级别。</p>
+<p>于是，在摩尔定律光刻微缩越来越艰难、成本呈指数飙升的后摩尔时代，真正撑起全球人工智能算力爆炸的，已经不再是单颗芯片的参数竞赛，而是一整条咬合严密的垂直堆栈：</p>
+<figure class="diagram">
+  <pre class="mermaid">
+flowchart TB
+    SW["顶层 · 软件与生态层<br/>CUDA 并行计算框架 / 编译器 / 深度学习库与开发者锁定"]
+    DIE["中层 · 异构计算裸片<br/>GPU 并行架构 + FinFET 立体晶体管（先进制程光刻）"]
+    HBM["并列支撑 · 内存带宽突破<br/>HBM 高带宽内存（SK 海力士主导 · TSV 垂直多层堆叠）"]
+    PKG["底座 · 三维先进封装<br/>台积电 CoWoS 硅中介层（紧耦合互连 · 越过内存墙）"]
+    SW --> DIE
+    DIE <--> HBM
+    DIE --> PKG
+    HBM --> PKG
+</pre>
+  <figcaption class="diagram-caption">示意图</figcaption>
+</figure>
+<p>这张堆栈图解释了为什么今天的 AI 算力竞赛远比人们想象的更难绕开。即使某家公司费尽九牛二虎之力设计出了运算速度媲美顶级的加速芯片，只要少了一层高纯度的 HBM 供给、卡在先进封装产能上，或者缺少能无缝对接全球 AI 研究者的底层软件栈，这颗芯片就很难走出实验室。</p>
+<h2 id="软件王座的另一面谁来打破cuda引力">软件王座的另一面：谁来打破CUDA引力</h2>
+<p>站在今天回望，英伟达的护城河正日益引发另一重追问：高度集中的算力垄断，究竟是创新加速器，还是正在变成一道昂贵的隐形税收？</p>
+<p>全球训练前沿大模型的巨头与创业公司，都在用惊人的毛利率替这套生态买单。客户哪怕极度渴望第二供应商——无论是 AMD 开源的 ROCm，还是云厂商自研的专用芯片——都不得不面对迁移成本与调试黑洞。在以周计的模型竞赛里，晚跑通一次训练任务就可能错失窗口，这种焦虑又将开发者与预算重新锁死在 CUDA 引力场内。</p>
+<p>只是，历史上没有永恒的范式。昔日 Wintel 联盟也曾自以为不可动摇，直到移动互联网换掉了牌桌；当 AI 重心从不计成本的大模型训练逐渐转向敏感于电费与性价比的大规模推理，高层抽象框架与编译工具也在悄悄稀释底层私有接口的垄断力。</p>
+<p>无论如何，显卡与 CUDA 已经改写了半导体的权力地理。昔日利润流向东京的内存、圣克拉拉的 CPU 和新竹的工厂，而今最锋利的塔尖，被一套并行软件生态悄然接管。至于这条护城河能扛住几轮新架构冲击，时间会比财报更快给出答案。</p>
+<nav class="eb-pager" aria-label="上下篇导航">
+  <div class="eb-pager-grid">
+    <a class="eb-pager-card is-prev" href="08｜存储器周期律与汉江边的逆周期豪赌.html"><span class="eb-pager-dir">← 上一篇</span><span class="eb-pager-title">存储器周期律与汉江边的逆周期豪赌</span></a>
+    <a class="eb-pager-card is-next" href="10｜浦东芦苇荡的起跑线与芯片双轨终局.html"><span class="eb-pager-dir">下一篇 →</span><span class="eb-pager-title">浦东芦苇荡的起跑线与芯片双轨终局</span></a>
+  </div>
+</nav>
+
+<!-- CONTENT_END -->
+
+      <footer class="doc-footer">
+        <span><a href="#top">↑ 回到顶部</a></span>
+        <span>来源: 09｜显卡、CUDA与后摩尔时代的算力王座.md</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="../assets/site.js"></script>
+<!-- MMD-ZOOM:START v5 -->
+  <link rel="stylesheet" href="../assets/mmd-tools.css">
+  <script src="../assets/mmd-tools.js"></script>
+<!-- MMD-ZOOM:END -->
+</body>
+</html>

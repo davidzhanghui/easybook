@@ -1,16 +1,16 @@
 <div align="center">
   <img src="docs/assets/app-icon.svg" width="84" height="84" alt="轻书 EasyBook" />
   <h1>轻书 · EasyBook</h1>
-  <p><strong>一本书一个系列，每篇只回答一个核心问题（44 个系列 · 238 篇解读）</strong></p>
+  <p><strong>一本书一个系列，每篇只回答一个核心问题（47 个系列 · 409 篇解读）</strong></p>
   <p>
     <a href="README.md">English</a> &nbsp;·&nbsp;
     <strong>简体中文</strong> &nbsp;·&nbsp;
-    <a href="https://easybook.zkf15138.workers.dev/">产品主页与在线阅读（44 本 · 含 45s 宣传片）</a> &nbsp;·&nbsp;
+    <a href="https://easybook.zkf15138.workers.dev/">产品主页与在线阅读（47 本 · 含 45s 宣传片）</a> &nbsp;·&nbsp;
     <a href="https://easy-series.zkf15138.workers.dev/">轻系列主页</a>
   </p>
   <p>
-    <img src="https://img.shields.io/badge/收录书籍-44%20本-D97757?style=flat-square" alt="44 本" />
-    <img src="https://img.shields.io/badge/深度解读-238%20篇-3d5c47?style=flat-square" alt="238 篇" />
+    <img src="https://img.shields.io/badge/收录书籍-47%20本-D97757?style=flat-square" alt="47 本" />
+    <img src="https://img.shields.io/badge/深度解读-409%20篇-3d5c47?style=flat-square" alt="409 篇" />
     <img src="https://img.shields.io/badge/护眼配色-12%20套主题-33506e?style=flat-square" alt="12 套主题" />
     <img src="https://img.shields.io/badge/协议-MIT-4A4A45?style=flat-square" alt="MIT License" />
   </p>
@@ -26,13 +26,13 @@
 
 - **问题导向，一题一篇**：每篇文章的文件名就是一个核心问题（如 `01｜为什么偏偏是智人统治了地球`），单篇 5 分钟即可读透一个核心机制。
 - **事实、观点与争议明确分层**：非虚构作品拆解「文本事实 / 作者观点 / 学界争议」，文学作品细读「情节 / 人物选择 / 冲突主题 / 叙事写法与多元解释」。
-- **轻量共享静态网页**：全站 **283 个 HTML 页面**共享 `assets/` 下的主题样式、阅读脚本、Mermaid 工具栏与跨书检索索引，无 Google Fonts 外链阻塞，支持 12 套纸本护眼主题、侧栏目录跟踪、Mermaid 知识图谱与打印排版，双击 `index.html` 即可零依赖离线阅读。
+- **轻量共享静态网页**：全站 **457 个 HTML 页面**共享 `assets/` 下的主题样式、阅读脚本、Mermaid 工具栏与跨书检索索引，无 Google Fonts 外链阻塞，支持 12 套纸本护眼主题、侧栏目录跟踪、Mermaid 知识图谱与打印排版，双击 `index.html` 即可零依赖离线阅读。
 
 ---
 
 ## 实机截图与 45 秒宣传片
 
-> **统一产品主页与 45 秒宣传片**：访问 **[easybook.zkf15138.workers.dev](https://easybook.zkf15138.workers.dev/)** 可直接检索全部 44 本书目、实时切换 12 套纸本护眼主题、进入任意篇目阅读，并观看 1080p 宣传片（[`docs/assets/easybook-promo.mp4`](docs/assets/easybook-promo.mp4)）。
+> **统一产品主页与 45 秒宣传片**：访问 **[easybook.zkf15138.workers.dev](https://easybook.zkf15138.workers.dev/)** 可直接检索全部 47 本书目、实时切换 12 套纸本护眼主题、进入任意篇目阅读，并观看 1080p 宣传片（[`docs/assets/easybook-promo.mp4`](docs/assets/easybook-promo.mp4)）。
 
 <p align="center">
   <img src="docs/screenshots/catalog-light.png" width="48%" alt="轻书总目录浅色主题" />
@@ -49,7 +49,7 @@
 
 ## 核心特性
 
-- **横跨七大领域 44 本经典（238 篇精读）**：覆盖 AI 与智能、人类大历史、生命与进化、经济与社会、心理与思维、文学与政治寓言、软件工程。
+- **横跨七大领域 47 本经典（409 篇精读）**：覆盖 AI 与智能、人类大历史、生命与进化、经济与社会、心理与思维、文学与政治寓言、软件工程。
 - **固定 `00｜系列拆解与目录` 导读**：每本书先建立全书核心问题表、Mermaid 知识地图、推荐星级与循序渐进阅读顺序。
 - **12 套纸本护眼配色**：内置暖阳、墨绿、酒红、藏蓝、赭石、紫檀、松烟、孔雀 8 套浅色纸张与暗夜、夜读、暮蓝、深林 4 套深色夜间模式，偏好自动保存在本地。
 - **Mermaid 图表交互工具栏（`tools/mmd_tools.html`）**：支持「图表 / 代码」一键切换、复制源码、导出 SVG / `.mmd`，点击放大支持滚轮缩放与拖拽平移，并随当前阅读主题自动换色。
@@ -66,14 +66,14 @@ flowchart LR
   CONF["tools/books.json<br/>领域分类与卡片摘要"] --> POST["tools/postprocess.py<br/>顶栏图标 · 返回胶囊 · 同步目录"]
   MMD["tools/mmd_tools.html<br/>图表/源码/下载/放大弹窗"] --> POST
   RAW --> POST
-  POST -->|"重排 44 本卡片与计数"| INDEX["根目录 index.html<br/>（44 个系列 · 238 篇解读）"]
+  POST -->|"重排 47 本卡片与计数"| INDEX["根目录 index.html<br/>（47 个系列 · 409 篇解读）"]
   POST --> SEO["tools/seo.py<br/>JSON-LD · OG 封面 · sitemap.xml"]
-  SEO --> SITE["纯静态站点（283 URLs）<br/>easybook.zkf15138.workers.dev"]
+  SEO --> SITE["纯静态站点（457 URLs）<br/>easybook.zkf15138.workers.dev"]
 ```
 
 ---
 
-## 收录书籍（44 本）
+## 收录书籍（47 本）
 
 | 分类 | 书目 |
 |---|---|
@@ -81,8 +81,8 @@ flowchart LR
 | 人类大历史 | 人类简史 · 未来简史 · 今日简史 · 枪炮病菌与钢铁 · 大灭绝时代 |
 | 生命与进化 | 人体简史 · 基因传 · 复杂生命的起源 · 王立铭进化论讲义 · 生命是什么 · 生命进化的跃升 · 癌症传 · 细胞传 · 自私的基因 · 遗传的革命 |
 | 经济与社会 | 原则 · 国家为什么会失败 · 大国大城 · 置身事内 · 薛兆丰经济学讲义 · 贫穷的本质 · 随机漫步的傻瓜 · 黑天鹅 · 反脆弱 · 非对称风险 · 巴黎，资本之都的诞生 · 世界的逻辑 · 马克思与《资本论》 |
-| 心理与思维 | 亲密关系 · 影响力 · 权力的48条法则 · 思考，快与慢 · 被讨厌的勇气 |
-| 文学与政治寓言 | 一九八四 · 动物农庄 · 双城记 · 远大前程 |
+| 心理与思维 | 亲密关系 · 影响力 · 权力的48条法则 · 思考，快与慢 · 被讨厌的勇气 · 信号与噪声 · 教养的迷思 |
+| 文学与政治寓言 | 一九八四 · 动物农庄 · 双城记 · 远大前程 · 卡拉马佐夫兄弟 |
 | 工程与技术 | 重构-改善既有代码的设计 · 点石成金 · 设计心理学 |
 
 ---
@@ -91,7 +91,7 @@ flowchart LR
 
 ```text
 easybook/
-├── index.html                  # 总目录（44 个系列 · 238 篇解读）
+├── index.html                  # 总目录（47 个系列 · 409 篇解读）
 ├── assets/                     # 共享样式/脚本、Mermaid 工具、检索索引、SVG 图标与动态 OG 封面
 ├── docs/                       # 1080p 宣传视频、实机截图、图标与三比例封面资源
 ├── tools/                      # 站点自动化后处理与 SEO 脚本
@@ -99,7 +99,7 @@ easybook/
 │   ├── mmd_tools.html          # Mermaid 图表工具条与放大弹窗注入片段
 │   ├── postprocess.py          # 裸 HTML -> 站点标准形态 + 目录/README 同步
 │   └── seo.py                  # Meta / Open Graph / JSON-LD / sitemap / 404 生成
-├── <书名目录>/                  # 共 44 个书籍目录（如 人类简史/、黑天鹅/、一九八四/）
+├── <书名目录>/                  # 共 47 个书籍目录（如 人类简史/、黑天鹅/、一九八四/）
 │   ├── index.html              # 该书系列卡片目录页
 │   ├── 00｜系列拆解与目录.md/.html
 │   └── 01｜*.md / *.html       # 独立提问与分层解读文章

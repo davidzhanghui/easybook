@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh" data-theme="light" style="--rec-label: '★ 推荐'">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function(){try{var t=localStorage.getItem('md2html-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();
+  </script>
+  <title>沉默的墓地有多拥挤：数据回测、基率忽略与看不见的分母</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<!-- SEO-INJECT:START -->
+  <meta name="description" content="金融教科书与科普读物里，流传着一个叫作「巴尔的摩股市骗局」的经典思想实验。假设某位神秘的分析师想证明自己拥有预知未来的天赋，他并不需要真的会看盘。他只需要在第一周向六万四千名陌生人寄出预测信：一半写着某只股票下周会上涨，另一半写着下周会下跌。到了周末，不管股市怎么走，总有三万两千人亲眼见证他算准了。">
+  <link rel="canonical" href="https://easybook.zkf15138.workers.dev/%E9%9A%8F%E6%9C%BA%E6%BC%AB%E6%AD%A5%E7%9A%84%E5%82%BB%E7%93%9C/06%EF%BD%9C%E6%B2%89%E9%BB%98%E7%9A%84%E5%A2%93%E5%9C%B0%E6%9C%89%E5%A4%9A%E6%8B%A5%E6%8C%A4%EF%BC%9A%E6%95%B0%E6%8D%AE%E5%9B%9E%E6%B5%8B%E3%80%81%E5%9F%BA%E7%8E%87%E5%BF%BD%E7%95%A5%E4%B8%8E%E7%9C%8B%E4%B8%8D%E8%A7%81%E7%9A%84%E5%88%86%E6%AF%8D.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="轻书 · EasyBook">
+  <meta property="og:title" content="沉默的墓地有多拥挤：数据回测、基率忽略与看不见的分母">
+  <meta property="og:description" content="金融教科书与科普读物里，流传着一个叫作「巴尔的摩股市骗局」的经典思想实验。假设某位神秘的分析师想证明自己拥有预知未来的天赋，他并不需要真的会看盘。他只需要在第一周向六万四千名陌生人寄出预测信：一半写着某只股票下周会上涨，另一半写着下周会下跌。到了周末，不管股市怎么走，总有三万两千人亲眼见证他算准了。">
+  <meta property="og:url" content="https://easybook.zkf15138.workers.dev/%E9%9A%8F%E6%9C%BA%E6%BC%AB%E6%AD%A5%E7%9A%84%E5%82%BB%E7%93%9C/06%EF%BD%9C%E6%B2%89%E9%BB%98%E7%9A%84%E5%A2%93%E5%9C%B0%E6%9C%89%E5%A4%9A%E6%8B%A5%E6%8C%A4%EF%BC%9A%E6%95%B0%E6%8D%AE%E5%9B%9E%E6%B5%8B%E3%80%81%E5%9F%BA%E7%8E%87%E5%BF%BD%E7%95%A5%E4%B8%8E%E7%9C%8B%E4%B8%8D%E8%A7%81%E7%9A%84%E5%88%86%E6%AF%8D.html">
+  <meta property="og:image" content="https://easybook.zkf15138.workers.dev/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="沉默的墓地有多拥挤：数据回测、基率忽略与看不见的分母">
+  <meta name="twitter:description" content="金融教科书与科普读物里，流传着一个叫作「巴尔的摩股市骗局」的经典思想实验。假设某位神秘的分析师想证明自己拥有预知未来的天赋，他并不需要真的会看盘。他只需要在第一周向六万四千名陌生人寄出预测信：一半写着某只股票下周会上涨，另一半写着下周会下跌。到了周末，不管股市怎么走，总有三万两千人亲眼见证他算准了。">
+  <meta name="twitter:image" content="https://easybook.zkf15138.workers.dev/assets/og-cover.png">
+  <meta property="article:published_time" content="2026-12-25">
+  <meta property="article:modified_time" content="2026-12-25">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"沉默的墓地有多拥挤：数据回测、基率忽略与看不见的分母","description":"金融教科书与科普读物里，流传着一个叫作「巴尔的摩股市骗局」的经典思想实验。假设某位神秘的分析师想证明自己拥有预知未来的天赋，他并不需要真的会看盘。他只需要在第一周向六万四千名陌生人寄出预测信：一半写着某只股票下周会上涨，另一半写着下周会下跌。到了周末，不管股市怎么走，总有三万两千人亲眼见证他算准了。","inLanguage":"zh-CN","datePublished":"2026-12-25","dateModified":"2026-12-25","author":{"@type":"Organization","name":"轻书 · EasyBook"},"isPartOf":{"@type":"Book","name":"随机漫步的傻瓜"},"mainEntityOfPage":"https://easybook.zkf15138.workers.dev/%E9%9A%8F%E6%9C%BA%E6%BC%AB%E6%AD%A5%E7%9A%84%E5%82%BB%E7%93%9C/06%EF%BD%9C%E6%B2%89%E9%BB%98%E7%9A%84%E5%A2%93%E5%9C%B0%E6%9C%89%E5%A4%9A%E6%8B%A5%E6%8C%A4%EF%BC%9A%E6%95%B0%E6%8D%AE%E5%9B%9E%E6%B5%8B%E3%80%81%E5%9F%BA%E7%8E%87%E5%BF%BD%E7%95%A5%E4%B8%8E%E7%9C%8B%E4%B8%8D%E8%A7%81%E7%9A%84%E5%88%86%E6%AF%8D.html","image":"https://easybook.zkf15138.workers.dev/assets/og-cover.png","relatedLink":["https://easybook.zkf15138.workers.dev/%E9%9A%8F%E6%9C%BA%E6%BC%AB%E6%AD%A5%E7%9A%84%E5%82%BB%E7%93%9C/05%EF%BD%9C%E5%9C%A8%E5%91%BD%E8%BF%90%E6%8E%B7%E5%AE%8C%E9%AA%B0%E5%AD%90%E4%B9%8B%E5%89%8D%EF%BC%8C%E5%A6%82%E4%BD%95%E4%BD%93%E9%9D%A2%E5%9C%B0%E7%AB%99%E7%9D%80.html","https://easybook.zkf15138.workers.dev/%E9%9A%8F%E6%9C%BA%E6%BC%AB%E6%AD%A5%E7%9A%84%E5%82%BB%E7%93%9C/07%EF%BD%9C%E7%AE%97%E5%AF%B9%E5%B9%B3%E5%9D%87%E6%95%B0%E7%9A%84%E4%BA%BA%EF%BC%8C%E4%B8%BA%E4%BD%95%E8%BF%98%E6%98%AF%E7%A0%B4%E4%BA%A7%E4%BA%86%EF%BC%9A%E9%81%8D%E5%8E%86%E6%80%A7%E3%80%81%E5%87%AF%E5%88%A9%E6%B3%95%E5%88%99%E4%B8%8E%E6%96%AF%E5%A4%9A%E8%91%9B%E9%A3%8E%E9%99%A9%E7%BA%AA%E5%BE%8B.html"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"轻书","item":"https://easybook.zkf15138.workers.dev/"},{"@type":"ListItem","position":2,"name":"随机漫步的傻瓜","item":"https://easybook.zkf15138.workers.dev/%E9%9A%8F%E6%9C%BA%E6%BC%AB%E6%AD%A5%E7%9A%84%E5%82%BB%E7%93%9C/"},{"@type":"ListItem","position":3,"name":"沉默的墓地有多拥挤：数据回测、基率忽略与看不见的分母","item":"https://easybook.zkf15138.workers.dev/%E9%9A%8F%E6%9C%BA%E6%BC%AB%E6%AD%A5%E7%9A%84%E5%82%BB%E7%93%9C/06%EF%BD%9C%E6%B2%89%E9%BB%98%E7%9A%84%E5%A2%93%E5%9C%B0%E6%9C%89%E5%A4%9A%E6%8B%A5%E6%8C%A4%EF%BC%9A%E6%95%B0%E6%8D%AE%E5%9B%9E%E6%B5%8B%E3%80%81%E5%9F%BA%E7%8E%87%E5%BF%BD%E7%95%A5%E4%B8%8E%E7%9C%8B%E4%B8%8D%E8%A7%81%E7%9A%84%E5%88%86%E6%AF%8D.html"}]}]}</script>
+<!-- SEO-INJECT:END -->
+</head>
+<body>
+  <!-- Skip link for keyboard users -->
+  <a href="#main" class="skip-link">跳到正文</a>
+
+  <!-- Scroll progress -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- SVG icon sprite (Lucide-style) -->
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+    <symbol id="i-danger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></symbol>
+    <symbol id="i-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+    <symbol id="i-decision" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-tip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14a5 5 0 1 0-6.18 0 4 4 0 0 1 1.59 2h2.99a4 4 0 0 1 1.6-2Z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.68-.44-1.12a1.68 1.68 0 0 1 1.68-1.68h2.09A5.46 5.46 0 0 0 22 10.92C21.97 5.81 17.5 2 12 2z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+</svg>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <button class="icon-btn toc-mobile-trigger" id="toc-toggle" onclick="openToc()" aria-label="目录" title="目录">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+        <svg class="icon" viewBox="0 0 24 24" width="18" height="18" style="color:var(--accent)" aria-hidden="true"><use href="#i-book"/></svg>
+        <span>《随机漫步的傻瓜》</span>
+      </div>
+      <div class="topbar-actions">
+        <a class="icon-btn" href="https://github.com/davidzhanghui/easybook" target="_blank" rel="noopener" title="GitHub 仓库" aria-label="GitHub 仓库">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github"/></svg>
+        </a>
+
+        <button class="icon-btn" onclick="window.print()" title="打印 / 保存 PDF" aria-label="打印 / 保存 PDF">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-printer"/></svg>
+        </button>
+        <div class="theme-wrap">
+          <button class="icon-btn" id="theme-btn" onclick="toggleThemePop(event)" title="切换主题" aria-label="切换主题" aria-haspopup="true">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-palette"/></svg>
+          </button>
+          <div class="theme-pop" id="theme-pop" role="menu" aria-label="切换主题">
+            <p class="theme-group">浅色</p>
+            <button class="theme-item" data-t="light" onclick="setTheme('light')"><i style="background:#D97757"></i>暖阳 · 默认</button>
+            <button class="theme-item" data-t="moss" onclick="setTheme('moss')"><i style="background:#3d5c47"></i>墨绿</button>
+            <button class="theme-item" data-t="claret" onclick="setTheme('claret')"><i style="background:#8b3229"></i>酒红</button>
+            <button class="theme-item" data-t="indigo" onclick="setTheme('indigo')"><i style="background:#33506e"></i>藏蓝</button>
+            <button class="theme-item" data-t="umber" onclick="setTheme('umber')"><i style="background:#8a5a2b"></i>赭石</button>
+            <button class="theme-item" data-t="mulberry" onclick="setTheme('mulberry')"><i style="background:#6b4a72"></i>紫檀</button>
+            <button class="theme-item" data-t="graphite" onclick="setTheme('graphite')"><i style="background:#4a4a46"></i>松烟</button>
+            <button class="theme-item" data-t="teal" onclick="setTheme('teal')"><i style="background:#2f6367"></i>孔雀</button>
+            <p class="theme-group">深色</p>
+            <button class="theme-item" data-t="dark" onclick="setTheme('dark')"><i style="background:#E89572"></i>暗夜 · 默认</button>
+            <button class="theme-item" data-t="midnight" onclick="setTheme('midnight')"><i style="background:#a98a54"></i>夜读</button>
+            <button class="theme-item" data-t="dusk" onclick="setTheme('dusk')"><i style="background:#6f8fc4"></i>暮蓝</button>
+            <button class="theme-item" data-t="forest" onclick="setTheme('forest')"><i style="background:#7fa87f"></i>深林</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TOC drawer backdrop (mobile) -->
+  <div class="toc-backdrop" onclick="closeToc()" aria-hidden="true"></div>
+
+  <div class="layout">
+    <aside class="toc" id="toc" aria-label="目录">
+      <div class="toc-head">
+        <p class="toc-title">目录</p>
+        <button class="toc-close" onclick="closeToc()" aria-label="关闭">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </div>
+      <div class="doc-find-wrap" role="search">
+        <input id="doc-find-input" type="search" placeholder="搜索本篇正文…" autocomplete="off" aria-label="搜索正文… ( / )">
+        <span class="doc-find-count" id="doc-find-count"></span>
+        <button type="button" class="doc-find-btn" id="doc-find-prev" title="↑">↑</button>
+        <button type="button" class="doc-find-btn" id="doc-find-next" title="↓">↓</button>
+      </div>
+      <nav class="toc-nav" id="toc-nav">
+        <a href="#暗箱里的三十只种子基金与删档重来的历史" class="lvl-2">暗箱里的三十只种子基金，与删档重来的历史</a>
+        <a href="#当阴性结果锁进文件抽屉" class="lvl-2">当阴性结果锁进文件抽屉</a>
+        <a href="#百分之二的真相被大脑弄反的分母" class="lvl-2">百分之二的真相：被大脑弄反的分母</a>
+        <a href="#从金融数据库到文明史幸存的代价" class="lvl-2">从金融数据库到文明史：幸存的代价</a>
+        <a href="#走出墓地的三种工具与塔勒布没提的进步" class="lvl-2">走出墓地的三种工具，与塔勒布没提的进步</a>
+      </nav>
+    </aside>
+
+    <main class="content" id="main">
+      <header class="doc-header">
+              <a class="back-home" href="index.html">← 返回《随机漫步的傻瓜》系列目录</a>
+
+<span class="doc-eyebrow">《随机漫步的傻瓜》</span>
+        <h1 class="doc-title">沉默的墓地有多拥挤：数据回测、基率忽略与看不见的分母</h1>
+        <p class="doc-subtitle">当赢家站在数据库中央接受验尸时，真正决定结论真伪的，是那些被悄悄扫出表格之外的失败档案。</p>
+        <div class="doc-meta">
+          <span class="doc-meta-item">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg>
+            06｜沉默的墓地有多拥挤：数据回测、基率忽略与看不见的分母.md
+          </span>
+          <span class="doc-meta-item">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg>
+            更新于 2026-12-25
+          </span>
+          <span class="doc-meta-item">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg>
+            ~10 分钟阅读
+          </span>
+        </div>
+      </header>
+
+      <!-- CONTENT_START -->
+<p>金融教科书与科普读物里，流传着一个叫作「巴尔的摩股市骗局」的经典思想实验。假设某位神秘的分析师想证明自己拥有预知未来的天赋，他并不需要真的会看盘。他只需要在第一周向六万四千名陌生人寄出预测信：一半写着某只股票下周会上涨，另一半写着下周会下跌。到了周末，不管股市怎么走，总有三万两千人亲眼见证他算准了。</p>
+<p>第二周，他把猜错的那三万两千人彻底从通信录里删掉，只给剩下的人再寄出新一轮二选一预测。如此重复六周，名单从六万四千缩减到三万二、一万六、八千、四千、两千，最后还剩下一千人。在这一千位收信人眼里，这位素未谋面的分析师已经连续六周百分之百命中市场方向，简直是神仙下凡。此时分析师再寄出第七封信，开口推销自己的收费投资顾问服务，只要有十分之一的人掏钱，他就能轻松赚得盆满钵满。</p>
+<p>这个寓言听起来像廉价的骗局，可只要把信封换成基金业绩数据库、把邮递员换成学术期刊编辑部，同样的魔法每天都在西装革履的现代制度里堂而皇之地运转。如果说人们在日常直觉里容易只盯着胜利者欢呼，那么真正让人防不胜防的，是这种「看不见的墓地」如何经过数据清洗、研究筛选与概率错觉的层层加工，披上科学和客观的外衣。</p>
+<h2 id="暗箱里的三十只种子基金与删档重来的历史">暗箱里的三十只种子基金，与删档重来的历史</h2>
+<p>在真实的资管行业里，当然没人蠢到给六万四千人寄信。但一种合法却异曲同工的操作，曾长期藏在华尔街阴影里——经济学家伯顿·马尔基尔在《漫步华尔街》中批评过的「孵化基金」（Incubator Funds）。</p>
+<p>基金公司只需拨出少量自有资金，内部同时成立二三十只风格各异的小型试验基金，不对外宣传也不开放申购。三五年后，随机波动与风格轮动总会让一两只业绩耀眼夺目，其余则表现平庸或亏损。到了收割时刻，公司把输家悄悄清盘合并，只把幸存的「明星」推上海报，印上五年翻倍的曲线公开募资。</p>
+<p>投资者看到的是一份经过审计、精确无误的真实业绩，唯一被抹掉的，是那二十多只死在孵化器里的「分母」。监管机构后来收紧了孵化期业绩披露规则，但同类逻辑早就在量化回测、私募展示与各类「实盘晒单」里借尸还魂。</p>
+<p>金融学者斯蒂芬·布朗、威廉·戈茨曼、罗杰·伊博森与斯蒂芬·罗斯在 1992 年的研究中测算过共同基金数据库的「幸存者偏差」：如果只调取仍在运营的基金，忽略中途清盘或合并的失败者，行业平均年化收益率会凭空虚高一截，足以扭曲「主动基金能否跑赢指数」的结论。</p>
+<p>塔勒布在《随机漫步的傻瓜》中痛斥的正是这种被裁剪过的数据现实。无数「必胜法则」，不过是对筛掉死尸的历史进行过度拟合的产物——你手里握着的不是全样本真相，而是一本只录逃生者口述、撕掉沉船名单的残本。</p>
+<h2 id="当阴性结果锁进文件抽屉">当阴性结果锁进文件抽屉</h2>
+<p>走出交易大厅，推开大学实验室与医学期刊的玻璃门，这座沉默的墓地依然人满为患。</p>
+<p>1979 年，心理学家罗伯特·罗森塔尔给学术界一个顽固的病灶起了个生动的名字：「文件抽屉问题」（File Drawer Problem）。科研人员设计一项实验，检验某种新疗法或心理学效应是否有效。如果结果呈阳性、统计上「显著」，它就很容易通过审稿、登上期刊、被新闻媒体争相报道；如果结果毫无差异、证明「这招没用」，研究者往往兴致索然，顺手把草稿塞进办公桌最底层的抽屉里，再也不会有人知道它曾被做过。</p>
+<p>设想有二十个互不相干的研究团队，各自独立检验同一个其实毫无效果的假说，显著性门槛设在常见的百分之五。按照纯粹的随机概率，哪怕这个假说彻头彻尾是错的，平均也会有一个团队碰巧拿到「看起来显著」的阳性数据。如果另外十九个拿到阴性结果的团队都把论文锁进了抽屉，只有那一个幸运的团队成功发表，全世界读到的文献就成了「百分之百有效」的铁证。</p>
+<p>2005 年，流行病学家约翰·约阿尼迪斯在《公共科学图书馆·医学》上发表了那篇震动整个科学界的论文，标题直白得近乎冒犯——《为什么大多数已发表的研究发现都是错误的》。他从样本量偏小、效应量微弱、多重分析灵活性以及发表偏倚等数学结构出发，证明在许多热门但信噪比偏低的学科里，所谓「经过同行评审的阳性结论」极可能是沉默抽屉与随机波动合谋的产物。</p>
+<p>这与塔勒布在《随机漫步的傻瓜》里反复敲打的警惕不谋而合。他在书里嘲笑那些靠数据挖掘寻找神奇规律的交易员：只要你把同一组历史行情切得够碎、试过足够多的指标组合——比如星期二下雨时某国国债收益率与某个小众股指的相关性——你早晚能从纯噪音里淘出一套回测曲线漂亮得像教科书的「圣杯」。业内把这种手法戏称为「折磨数据，直到它招供」。数据当然会招供，只不过它吐出来的不是真理，而是你不断筛选后留下的巧合残渣。</p>
+<figure class="diagram">
+  <pre class="mermaid">
+flowchart TD
+    A["原始全样本池：所有基金、假说与历史尝试"] --> B["第一道过滤：现实淘汰（清盘、破产、停研）"]
+    B --> C["沉默墓地：失败样本从视野与数据库中消失"]
+    B --> D["第二道过滤：发表与宣传筛选（文件抽屉、孵化器）"]
+    D --> E["被丢弃的阴性结果与平庸战绩"]
+    D --> F["第三道过滤：多重检验与事后叙事放大"]
+    F --> G["公众最终看见的「显著规律」与明星曲线"]
+</pre>
+  <figcaption class="diagram-caption">示意图</figcaption>
+</figure>
+<h2 id="百分之二的真相被大脑弄反的分母">百分之二的真相：被大脑弄反的分母</h2>
+<p>为什么明知道世上存在清盘的基金和没发表的论文，人类在看到一个惊艳数字时，还是会本能地信以为真？</p>
+<p>除了信息传递本身会丢弃分母，另一个更隐蔽的帮凶藏在人类大脑的概率直觉里——心理学上称为「基率忽略」（Base Rate Neglect）。它跟塔勒布强调的沉默墓地互为表里：一个把分母从世界上抹掉，另一个则把依然摆在桌上的分母自动忽略。</p>
+<p>拿医院里的罕见病筛查算一笔最朴素的账。假设某种疾病在普通人群里的真实发病率只有千分之一。现在有一种检测手段，灵敏度百分之百——也就是说，只要真得了这种病，它一定会报阳性；但它的假阳性率是百分之五——也就是说，每检测一百名完全健康的人，大约有五个人会被误报为阳性。</p>
+<p>此刻，你随机走进医院做体检，化验单上赫然写着「阳性」。你真正患病的概率有多大？</p>
+<p>绝大多数人在没有动笔计算前，第一反应都是百分之九十五。这正是大脑犯下的致命错位：它把「在真患病的人中，检出阳性的比例」以及「健康人中不误报的比例」，直接混同成了「在所有阳性的人中，真患病的比例」。</p>
+<p>现在把那一千人的分母老老实实摆回桌上：一千个人里，平均只有一名真正的患者，检出阳性（一例真阳性）；剩下九百九十九名健康人里，按百分之五的误报率，会产生大约五十名假阳性。于是，拿到阳性报告的总人数大约是五十一人，其中真正生病的只有一人——实际患病概率只有约五十一分之一，即百分之一点九六，连百分之二都不到。</p>
+<p>一旦学会这样先把全人群摊在桌面上，再去看待各种惊人巧合，很多唬人的说法瞬间就会泄气。哪怕某个预言家或投资模型在单次判断里显得煞有介事，只要你问一句「在同样条件下盲猜却猜错的基数究竟有多大」，那个看似百分之九十五确信的结论，立刻就会缩水回百分之一的真实分量。塔勒布虽然很少在 2001 年的书里长篇大论地推导贝叶斯公式，但他在全书里反复逼迫读者做的，恰恰是同一件事：在鼓掌之前，先把失踪的九百九十九名健康人、那三十只夭折的种子基金和那十九篇锁进抽屉的论文重新数一遍。</p>
+<h2 id="从金融数据库到文明史幸存的代价">从金融数据库到文明史：幸存的代价</h2>
+<p>拉远镜头看，幸存者偏差不仅污染回测与文献，也改写了我们对历史的印象。我们翻开商业史或思想史，总觉得某个黄金时代遍地天才、孤注一掷者终成帝国；可古老城邦之所以只剩神庙与石柱，往往不是因为当年没有木造民居，而是民居早已被大火与岁月吞没。</p>
+<p>沉默的证据有一个残酷特性：毁灭得越彻底，留下的痕迹越少；越接近毁灭的高风险策略，短期越容易制造惊人「奇迹」，也越容易把多数同行抹除干净。甚至连幸存者自己的记忆都会被二次剪裁——侥幸穿过雷区的人晚年回望，往往真诚相信自己步步精密，却看不见前一步引爆地雷的同行。在随机性主导的高噪音领域里，照抄被幸存滤镜洗刷过的成功清单，你很难分清自己抄到的是护身符，还是幸运儿的鞋码。</p>
+<h2 id="走出墓地的三种工具与塔勒布没提的进步">走出墓地的三种工具，与塔勒布没提的进步</h2>
+<p>不过，读到这里也该给塔勒布踩一脚刹车。若把沉默墓地的阴影无限放大，滑向「一切回测皆垃圾、历史数据全无用」的虚无主义，同样懒惰。在《随机漫步的傻瓜》问世后的二十多年里，学界与金融工程界已建立起专门登记分母的防身工具：量化研究强制采用纳入已退市公司与清盘基金的「无幸存者偏差数据库」，并以「样本外检验」淘汰过拟合；医学与社科界面对复现危机，则推行「预注册」与「注册报告」，在实验开始前公开假说与方法，无论阴性阳性均予发表，堵死文件抽屉。</p>
+<p>塔勒布早年更偏爱凭借个体清醒与古典史观单打独斗，对学术共同体的自我纠错能力常报以讥讽。这是他的锋芒，也是盲区——真正让文明摆脱神庙把戏的，从来不是孤独哲人的冷笑，而是诚实记录失败、保留全部原始分母的笨拙制度。下次面对一份无懈可击的业绩曲线或科研标题，不必急着怀疑一切，只需先在心里问一句：为了生成眼前的数字，究竟有多少本同样认真的记录，被安安静静地留在桌面底下？</p>
+<nav class="eb-pager" aria-label="上下篇导航">
+  <div class="eb-pager-grid">
+    <a class="eb-pager-card is-prev" href="05｜在命运掷完骰子之前，如何体面地站着.html"><span class="eb-pager-dir">← 上一篇</span><span class="eb-pager-title">在命运掷完骰子之前，如何体面地站着</span></a>
+    <a class="eb-pager-card is-next" href="07｜算对平均数的人，为何还是破产了：遍历性、凯利法则与斯多葛风险纪律.html"><span class="eb-pager-dir">下一篇 →</span><span class="eb-pager-title">算对平均数的人，为何还是破产了：遍历性、凯利法则与斯多葛风险纪律</span></a>
+  </div>
+</nav>
+
+<!-- CONTENT_END -->
+
+      <footer class="doc-footer">
+        <span><a href="#top">↑ 回到顶部</a></span>
+        <span>来源: 06｜沉默的墓地有多拥挤：数据回测、基率忽略与看不见的分母.md</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="../assets/site.js"></script>
+<!-- MMD-ZOOM:START v5 -->
+  <link rel="stylesheet" href="../assets/mmd-tools.css">
+  <script src="../assets/mmd-tools.js"></script>
+<!-- MMD-ZOOM:END -->
+</body>
+</html>

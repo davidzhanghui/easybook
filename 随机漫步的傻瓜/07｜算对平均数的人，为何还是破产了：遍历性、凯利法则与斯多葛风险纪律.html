@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh" data-theme="light" style="--rec-label: '★ 推荐'">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function(){try{var t=localStorage.getItem('md2html-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();
+  </script>
+  <title>算对平均数的人，为何还是破产了：遍历性、凯利法则与斯多葛风险纪律</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<!-- SEO-INJECT:START -->
+  <meta name="description" content="我们来玩一个听上去像是白送钱的抛硬币游戏。">
+  <link rel="canonical" href="https://easybook.zkf15138.workers.dev/%E9%9A%8F%E6%9C%BA%E6%BC%AB%E6%AD%A5%E7%9A%84%E5%82%BB%E7%93%9C/07%EF%BD%9C%E7%AE%97%E5%AF%B9%E5%B9%B3%E5%9D%87%E6%95%B0%E7%9A%84%E4%BA%BA%EF%BC%8C%E4%B8%BA%E4%BD%95%E8%BF%98%E6%98%AF%E7%A0%B4%E4%BA%A7%E4%BA%86%EF%BC%9A%E9%81%8D%E5%8E%86%E6%80%A7%E3%80%81%E5%87%AF%E5%88%A9%E6%B3%95%E5%88%99%E4%B8%8E%E6%96%AF%E5%A4%9A%E8%91%9B%E9%A3%8E%E9%99%A9%E7%BA%AA%E5%BE%8B.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="轻书 · EasyBook">
+  <meta property="og:title" content="算对平均数的人，为何还是破产了：遍历性、凯利法则与斯多葛风险纪律">
+  <meta property="og:description" content="我们来玩一个听上去像是白送钱的抛硬币游戏。">
+  <meta property="og:url" content="https://easybook.zkf15138.workers.dev/%E9%9A%8F%E6%9C%BA%E6%BC%AB%E6%AD%A5%E7%9A%84%E5%82%BB%E7%93%9C/07%EF%BD%9C%E7%AE%97%E5%AF%B9%E5%B9%B3%E5%9D%87%E6%95%B0%E7%9A%84%E4%BA%BA%EF%BC%8C%E4%B8%BA%E4%BD%95%E8%BF%98%E6%98%AF%E7%A0%B4%E4%BA%A7%E4%BA%86%EF%BC%9A%E9%81%8D%E5%8E%86%E6%80%A7%E3%80%81%E5%87%AF%E5%88%A9%E6%B3%95%E5%88%99%E4%B8%8E%E6%96%AF%E5%A4%9A%E8%91%9B%E9%A3%8E%E9%99%A9%E7%BA%AA%E5%BE%8B.html">
+  <meta property="og:image" content="https://easybook.zkf15138.workers.dev/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="算对平均数的人，为何还是破产了：遍历性、凯利法则与斯多葛风险纪律">
+  <meta name="twitter:description" content="我们来玩一个听上去像是白送钱的抛硬币游戏。">
+  <meta name="twitter:image" content="https://easybook.zkf15138.workers.dev/assets/og-cover.png">
+  <meta property="article:published_time" content="2026-12-25">
+  <meta property="article:modified_time" content="2026-12-25">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"算对平均数的人，为何还是破产了：遍历性、凯利法则与斯多葛风险纪律","description":"我们来玩一个听上去像是白送钱的抛硬币游戏。","inLanguage":"zh-CN","datePublished":"2026-12-25","dateModified":"2026-12-25","author":{"@type":"Organization","name":"轻书 · EasyBook"},"isPartOf":{"@type":"Book","name":"随机漫步的傻瓜"},"mainEntityOfPage":"https://easybook.zkf15138.workers.dev/%E9%9A%8F%E6%9C%BA%E6%BC%AB%E6%AD%A5%E7%9A%84%E5%82%BB%E7%93%9C/07%EF%BD%9C%E7%AE%97%E5%AF%B9%E5%B9%B3%E5%9D%87%E6%95%B0%E7%9A%84%E4%BA%BA%EF%BC%8C%E4%B8%BA%E4%BD%95%E8%BF%98%E6%98%AF%E7%A0%B4%E4%BA%A7%E4%BA%86%EF%BC%9A%E9%81%8D%E5%8E%86%E6%80%A7%E3%80%81%E5%87%AF%E5%88%A9%E6%B3%95%E5%88%99%E4%B8%8E%E6%96%AF%E5%A4%9A%E8%91%9B%E9%A3%8E%E9%99%A9%E7%BA%AA%E5%BE%8B.html","image":"https://easybook.zkf15138.workers.dev/assets/og-cover.png","relatedLink":["https://easybook.zkf15138.workers.dev/%E9%9A%8F%E6%9C%BA%E6%BC%AB%E6%AD%A5%E7%9A%84%E5%82%BB%E7%93%9C/06%EF%BD%9C%E6%B2%89%E9%BB%98%E7%9A%84%E5%A2%93%E5%9C%B0%E6%9C%89%E5%A4%9A%E6%8B%A5%E6%8C%A4%EF%BC%9A%E6%95%B0%E6%8D%AE%E5%9B%9E%E6%B5%8B%E3%80%81%E5%9F%BA%E7%8E%87%E5%BF%BD%E7%95%A5%E4%B8%8E%E7%9C%8B%E4%B8%8D%E8%A7%81%E7%9A%84%E5%88%86%E6%AF%8D.html"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"轻书","item":"https://easybook.zkf15138.workers.dev/"},{"@type":"ListItem","position":2,"name":"随机漫步的傻瓜","item":"https://easybook.zkf15138.workers.dev/%E9%9A%8F%E6%9C%BA%E6%BC%AB%E6%AD%A5%E7%9A%84%E5%82%BB%E7%93%9C/"},{"@type":"ListItem","position":3,"name":"算对平均数的人，为何还是破产了：遍历性、凯利法则与斯多葛风险纪律","item":"https://easybook.zkf15138.workers.dev/%E9%9A%8F%E6%9C%BA%E6%BC%AB%E6%AD%A5%E7%9A%84%E5%82%BB%E7%93%9C/07%EF%BD%9C%E7%AE%97%E5%AF%B9%E5%B9%B3%E5%9D%87%E6%95%B0%E7%9A%84%E4%BA%BA%EF%BC%8C%E4%B8%BA%E4%BD%95%E8%BF%98%E6%98%AF%E7%A0%B4%E4%BA%A7%E4%BA%86%EF%BC%9A%E9%81%8D%E5%8E%86%E6%80%A7%E3%80%81%E5%87%AF%E5%88%A9%E6%B3%95%E5%88%99%E4%B8%8E%E6%96%AF%E5%A4%9A%E8%91%9B%E9%A3%8E%E9%99%A9%E7%BA%AA%E5%BE%8B.html"}]}]}</script>
+<!-- SEO-INJECT:END -->
+</head>
+<body>
+  <!-- Skip link for keyboard users -->
+  <a href="#main" class="skip-link">跳到正文</a>
+
+  <!-- Scroll progress -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- SVG icon sprite (Lucide-style) -->
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+    <symbol id="i-danger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></symbol>
+    <symbol id="i-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+    <symbol id="i-decision" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-tip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14a5 5 0 1 0-6.18 0 4 4 0 0 1 1.59 2h2.99a4 4 0 0 1 1.6-2Z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.68-.44-1.12a1.68 1.68 0 0 1 1.68-1.68h2.09A5.46 5.46 0 0 0 22 10.92C21.97 5.81 17.5 2 12 2z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+</svg>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <button class="icon-btn toc-mobile-trigger" id="toc-toggle" onclick="openToc()" aria-label="目录" title="目录">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+        <svg class="icon" viewBox="0 0 24 24" width="18" height="18" style="color:var(--accent)" aria-hidden="true"><use href="#i-book"/></svg>
+        <span>《随机漫步的傻瓜》</span>
+      </div>
+      <div class="topbar-actions">
+        <a class="icon-btn" href="https://github.com/davidzhanghui/easybook" target="_blank" rel="noopener" title="GitHub 仓库" aria-label="GitHub 仓库">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github"/></svg>
+        </a>
+
+        <button class="icon-btn" onclick="window.print()" title="打印 / 保存 PDF" aria-label="打印 / 保存 PDF">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-printer"/></svg>
+        </button>
+        <div class="theme-wrap">
+          <button class="icon-btn" id="theme-btn" onclick="toggleThemePop(event)" title="切换主题" aria-label="切换主题" aria-haspopup="true">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-palette"/></svg>
+          </button>
+          <div class="theme-pop" id="theme-pop" role="menu" aria-label="切换主题">
+            <p class="theme-group">浅色</p>
+            <button class="theme-item" data-t="light" onclick="setTheme('light')"><i style="background:#D97757"></i>暖阳 · 默认</button>
+            <button class="theme-item" data-t="moss" onclick="setTheme('moss')"><i style="background:#3d5c47"></i>墨绿</button>
+            <button class="theme-item" data-t="claret" onclick="setTheme('claret')"><i style="background:#8b3229"></i>酒红</button>
+            <button class="theme-item" data-t="indigo" onclick="setTheme('indigo')"><i style="background:#33506e"></i>藏蓝</button>
+            <button class="theme-item" data-t="umber" onclick="setTheme('umber')"><i style="background:#8a5a2b"></i>赭石</button>
+            <button class="theme-item" data-t="mulberry" onclick="setTheme('mulberry')"><i style="background:#6b4a72"></i>紫檀</button>
+            <button class="theme-item" data-t="graphite" onclick="setTheme('graphite')"><i style="background:#4a4a46"></i>松烟</button>
+            <button class="theme-item" data-t="teal" onclick="setTheme('teal')"><i style="background:#2f6367"></i>孔雀</button>
+            <p class="theme-group">深色</p>
+            <button class="theme-item" data-t="dark" onclick="setTheme('dark')"><i style="background:#E89572"></i>暗夜 · 默认</button>
+            <button class="theme-item" data-t="midnight" onclick="setTheme('midnight')"><i style="background:#a98a54"></i>夜读</button>
+            <button class="theme-item" data-t="dusk" onclick="setTheme('dusk')"><i style="background:#6f8fc4"></i>暮蓝</button>
+            <button class="theme-item" data-t="forest" onclick="setTheme('forest')"><i style="background:#7fa87f"></i>深林</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TOC drawer backdrop (mobile) -->
+  <div class="toc-backdrop" onclick="closeToc()" aria-hidden="true"></div>
+
+  <div class="layout">
+    <aside class="toc" id="toc" aria-label="目录">
+      <div class="toc-head">
+        <p class="toc-title">目录</p>
+        <button class="toc-close" onclick="closeToc()" aria-label="关闭">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </div>
+      <div class="doc-find-wrap" role="search">
+        <input id="doc-find-input" type="search" placeholder="搜索本篇正文…" autocomplete="off" aria-label="搜索正文… ( / )">
+        <span class="doc-find-count" id="doc-find-count"></span>
+        <button type="button" class="doc-find-btn" id="doc-find-prev" title="↑">↑</button>
+        <button type="button" class="doc-find-btn" id="doc-find-next" title="↓">↓</button>
+      </div>
+      <nav class="toc-nav" id="toc-nav">
+        <a href="#正面赚五十反面亏四十为什么平均值骗了你" class="lvl-2">正面赚五十，反面亏四十：为什么平均值骗了你</a>
+        <a href="#波动率如何偷偷啃光你的复利" class="lvl-2">波动率如何偷偷啃光你的复利</a>
+        <a href="#从贝尔实验室到二十一点赌桌凯利法则的克制" class="lvl-2">从贝尔实验室到二十一点赌桌：凯利法则的克制</a>
+        <a href="#斯多葛不是躺平哲学而是一套压力测试" class="lvl-2">斯多葛不是躺平哲学，而是一套压力测试</a>
+        <a href="#公式失效的地方才是纪律真正开始的地方" class="lvl-2">公式失效的地方，才是纪律真正开始的地方</a>
+      </nav>
+    </aside>
+
+    <main class="content" id="main">
+      <header class="doc-header">
+              <a class="back-home" href="index.html">← 返回《随机漫步的傻瓜》系列目录</a>
+
+<span class="doc-eyebrow">《随机漫步的傻瓜》</span>
+        <h1 class="doc-title">算对平均数的人，为何还是破产了：遍历性、凯利法则与斯多葛风险纪律</h1>
+        <p class="doc-subtitle">在一个连输一次就会出局的世界里，算术平均数只是海市蜃楼，真正决定命运的，是你能不能留在牌桌上熬过下一个冬天。</p>
+        <div class="doc-meta">
+          <span class="doc-meta-item">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg>
+            07｜算对平均数的人，为何还是破产了：遍历性、凯利法则与斯多葛风险纪律.md
+          </span>
+          <span class="doc-meta-item">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg>
+            更新于 2026-12-25
+          </span>
+          <span class="doc-meta-item">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg>
+            ~10 分钟阅读
+          </span>
+        </div>
+      </header>
+
+      <!-- CONTENT_START -->
+<p>我们来玩一个听上去像是白送钱的抛硬币游戏。</p>
+<p>桌上有一枚绝对公平的硬币，正反面概率各占百分之五十。你掏出全部身家开始下注：如果抛出正面，你的总资产立刻增加百分之五十；如果抛出反面，你的总资产减少百分之四十。</p>
+<p>请先凭直觉算一笔账：正面赚五十，反面亏四十，两边概率相等，平均每一轮的期望收益率应该是正的百分之五。如果有人给你这样的机会，你会不会立刻冲上桌，而且恨不得连玩一百轮？</p>
+<p>绝大多数读过初中概率课的人都会点头。可当你真把全部资产押上去，老老实实连玩一百轮后，结局会让你毛骨悚然。假设运气不偏不倚，一百轮里恰好出现五十次正面、五十次反面——因为乘法满足交换律，不管正反面怎么排列，最终资产倍率都是每次正面乘一点五、每次反面乘零点六。算下来，一正一反组合起来是零点九，五十组零点九连乘，你的初始本金最后只剩下大约百分之零点五二。也就是说，哪怕你精准命中了「不偏不倚」的公平运气，财富依然蒸发掉了百分之九十九点四以上。</p>
+<p>平均每一轮赚百分之五的游戏，怎么玩着玩着就把自己玩破产了？</p>
+<p>这个反直觉到令人窒息的悖论，正是物理学家奥利·彼得斯（Ole Peters）后来极力揭示的「非遍历性」（Non-ergodicity）陷阱。尽管 2001 年的《随机漫步的傻瓜》还没有正式启用这个物理学名词，但全书贯穿始终的灵魂——警惕爆仓、先活下来再谈赚钱、不把群体均值误当成个人命运——其实早早踩在了同一块滚烫的钢板上。</p>
+<h2 id="正面赚五十反面亏四十为什么平均值骗了你">正面赚五十，反面亏四十：为什么平均值骗了你</h2>
+<p>在物理学和概率论里，如果一个系统是「遍历的」，意味着你可以用一万个人同时各玩一次的平均结局（集合平均），去等同于一个人连续玩一万次的平均结局（时间平均）。</p>
+<p>日常生活里很多加法游戏确实满足遍历性。比如每抛一次硬币，赢了拿一百元现金，输了付八十元现金，无论输赢都不会影响下一轮的赌注规模，钱可以放进抽屉里独立计数。这时候，一万个人各玩一次的平均收益，和一个人连玩一万次的平均每轮收益，都是正的十元。</p>
+<p>可一旦进入真实的人生、投资、复利与创业世界，规则从「加法」变成了「乘法」，系统瞬间失去了遍历性。</p>
+<p>在刚才那个正面加五十、反面减四十的游戏里，如果你把一万个人请进大礼堂，每人发一百元同时只抛一次硬币，大概一半人变成一百五十元，一半人变成六十元，全礼堂的总财富确实增长了百分之五。假如你是那个站在讲台上的赌场老板，或是掌管着全部一万名玩家资金池的统计局局长，你会对这个结果满意得笑出声来。</p>
+<p>但如果你只是坐在台下的某一个具体个人，时间只为你自己流逝，你没办法把另外九千九百九十九个「平行世界的你」的利润分过来补仓。一旦你在某轮亏掉百分之四十，下一轮哪怕立刻赢回百分之五十，基数也已经变小了。在群体统计报表上闪闪发光的「期望收益率正百分之五」，对你这一条不可重来的人生时间线来说，根本不存在。</p>
+<p>塔勒布后来在《非对称风险》里借助彼得斯的研究，把这套机制推演到了极致的清醒：传统经济学教科书最爱犯的傲慢，就是把「集合平均」当成了理性人应该追求的目标。可真实世界里没有「平均的你」——只要你的命运路径存在一旦归零就彻底退场的边界，你真正要面对的不是期望值的虚荣，而是时间维度上的复利存活率。</p>
+<figure class="diagram">
+  <pre class="mermaid">
+flowchart LR
+    S["同一公平硬币游戏：正面 +50%，反面 -40%"] --> A["集合平均（100 人各玩 1 次）"]
+    S --> B["时间平均（1 人连玩 100 次）"]
+    A --> A1["约半数赚至 150，半数跌至 60"]
+    A1 --> A2["群体均值每轮 +5%（看似稳赚）"]
+    B --> B1["1.5 × 0.6 = 0.90（一赢一输净亏 10%）"]
+    B1 --> B2["50 正 50 反后仅剩本金 0.52%（接近归零）"]
+</pre>
+  <figcaption class="diagram-caption">示意图</figcaption>
+</figure>
+<h2 id="波动率如何偷偷啃光你的复利">波动率如何偷偷啃光你的复利</h2>
+<p>撕开遍历性的面纱，另一个隐蔽杀手随即浮现——「波动率拖累」（Volatility Drag）。许多人以为波动率只是让人心慌的心理不适，长期平均涨跌总能抵消。算术却毫不留情：今年涨百分之五十、明年跌百分之五十，算术平均为零，真实净值却变成一点五乘零点五，即零点七五，平白蒸发四分之一。跌得越深，回本的台阶越陡：亏百分之二十需涨二十五，亏百分之五十需翻倍，若亏百分之八十，则要抓住百分之四百的涨幅才能回到起点。</p>
+<p>数学上有个冷峻的近似关系：连续复利的世界里，长期复合增长率约等于算术平均收益率减去方差的一半。只要剧烈波动存在，它就像看不见的白蚁，每天啃食本金基数。这也解释了为什么「大起大落却均值不错」的激进策略，十年后常被「平淡而严控回撤」的笨拙策略甩在身后——前者的收益耗散在折返损耗里，后者却保住了复利的完整底盘。在《随机漫步的傻瓜》里，塔勒布嘲弄高杠杆狂赚又连本带利还回去的聪明人，背后正是这道冷酷的乘法算术。</p>
+<h2 id="从贝尔实验室到二十一点赌桌凯利法则的克制">从贝尔实验室到二十一点赌桌：凯利法则的克制</h2>
+<p>既然全押会死在时间线里，那是不是干脆躲进被窝、一分钱风险也不承担？显然也不是。真正的问题从来不是「要不要下注」，而是<strong>「当你手握真实优势时，究竟该押上几成筹码？」</strong></p>
+<p>1956 年，贝尔实验室的物理学家约翰·拉里·凯利（John Larry Kelly Jr.）原本在研究长途电话线的噪音干扰与信息传输速率。他灵光一闪，发现把香农的信息论搬进重复赌局里，竟然能精确求出一个既不轻易破产、又能让长期财富复利增速达到最大的下注比例。这套后来震惊华尔街的公式，叫作「凯利法则」（Kelly Criterion）。</p>
+<p>对于一个赔率一比一、胜率已知为百分之六十、败率百分之四十的有利硬币游戏，凯利公式给出的答案出乎许多赌徒的意料：你既不该梭哈百分之百，也不该豪气地押一半，最优下注比例竟然只有<strong>百分之二十</strong>。</p>
+<p>用数字验证一遍，这套克制的威力令人拍案。如果我们把每轮的长期复合增长率算出来：
+- 当你贪婪地押上百分之百，只要碰上那百分之四十的反面，一次就清盘归零。
+- 当你自以为稳妥地押上百分之五十，因为剧烈的波动率拖累，你的长期复合收益率竟然变成了<strong>负的百分之三点三</strong>——明明手握六成胜率的印钞机，却硬生生把自己玩成了长期亏钱的倒霉蛋。
+- 当你押上百分之四十（双倍凯利），长期复合增长率已经跌落到零点九九七六左右，等于白忙一场还要承受惊涛骇浪。
+- 只有精确克制在百分之二十的凯利比例时，每一轮的长期复合增长率才达到峰值，约正百分之二点零三。</p>
+<p>更妙的是「半凯利」（Half-Kelly）的奇迹。如果你胆子再小一点，只押凯利建议比例的一半——也就是百分之十——算下来的复合增长率大约是正百分之一点五二。你只放弃了大约四分之一的理论最高增速，却把账户的剧烈震荡幅度硬生生砍掉了一半。</p>
+<p>这绝不是纸面上的学术玩具。数学教授爱德华·索普（Edward Thorp）在读到凯利论文后，先是在 1962 年写下《击败庄家》，用这套资金管理纪律横扫拉斯维加斯的二十一点赌桌；随后又把它带进华尔街，创立了普林斯顿—纽波特合伙公司。在 1969 年至 1988 年近二十年的运营期里，这只量化先驱基金创下了极罕见的稳健复利纪录，甚至在 1987 年黑色星期一的股灾之年依然全身而退。索普毕生反复强调的第一条军规不是「怎么找到更大的优势」，而是「永远避免过度下注」——因为一旦越过凯利峰值向右滑去，风险呈陡崖式飙升，回报却掉头向下。</p>
+<h2 id="斯多葛不是躺平哲学而是一套压力测试">斯多葛不是躺平哲学，而是一套压力测试</h2>
+<p>既然数学算得如此清楚，为何仍有无数聪明人管不住手，一再越过安全边界？因为算式写在草稿纸上，扣动扳机的却是灵长类大脑。</p>
+<p>这正是塔勒布在《随机漫步的傻瓜》结尾请回斯多葛学派的深意。它绝非鸡汤里「看开点、别计较」的躺平安慰剂；翻开爱比克泰德的语录或马可·奥勒留的《沉思录》，它骨子里是一套冷峻、近乎工程化的<strong>日常风险操练法</strong>。</p>
+<p>爱比克泰德最锋利的刀刃是「控制二分法」：世间万物只分完全由你掌控的（判断、克制、纪律与下注比例），以及不由你掌控的（市场涨跌、对手出牌与灾祸降临）。焦虑与报复性加仓的病根，多源于强行控制第二类事物，却丢掉了第一类。斯多葛派还倡导「逆境预演」（Premeditatio Malorum）——在重大决策前，冷静具体地想象最坏局面：若投资腰斩、突然裁员、现金流断裂，我能撑多久？这与现代心理学家加里·克莱因倡导的「事前验尸」（Premortem）异曲同工：项目启动前先假定两年后彻底失败，再倒推死因。当你在账本与头脑里提前经历过风暴，现实的坏天气就很难逼你去赌俄罗斯轮盘。</p>
+<p>落回生活配置，这套纪律朴素极了：把生存底盘（应急现金、健康、信用与独立谋生手艺）锁在「绝不爆仓」的保险柜里，只用输得起的时间与小额筹码去探索上限敞开的机会。</p>
+<h2 id="公式失效的地方才是纪律真正开始的地方">公式失效的地方，才是纪律真正开始的地方</h2>
+<p>凯利法则与斯多葛纪律都需要一道冷静的安全阀。前面六成胜率的硬币之所以能算出精确的百分之二十，是因为我们开了上帝视角；现实里，真实胜率与极端肥尾的最大跌幅往往不可知。把充满误差的猜测代进公式，很可能自以为稳健地押在「全凯利」，实际早已滑进致命的「过度下注」悬崖。这也是为什么塔勒布始终警惕机械套用凯利公式，索普也极力主张半凯利甚至更低的保守缩水——参数可能失真时，厚实的安全垫比精妙的公式更能救命。</p>
+<p>斯多葛主义也有边界。若把「预演最坏」与「控制欲望」推到极致，人很容易为了绝对避免回撤，拒绝深厚的情感连接与合理的职业冒险，把自己活成一座零波动的堡垒。它确实不会破产，却也错过了生命中需要冒一点险才能绽放的红利。</p>
+<p>成熟的风险纪律像老航海家看待大海：敬畏暗礁与风暴，绝不超载，备足救生艇；但风向合适时，依然拉起帆索驶向未知。算清乘法与平均数的裂痕，知道何时收回一半筹码，预演过风暴却保持挺拔站姿——公式失效时，这几条朴素纪律才是握在手里的罗盘。</p>
+<nav class="eb-pager" aria-label="上下篇导航">
+  <div class="eb-pager-grid">
+    <a class="eb-pager-card is-prev" href="06｜沉默的墓地有多拥挤：数据回测、基率忽略与看不见的分母.html"><span class="eb-pager-dir">← 上一篇</span><span class="eb-pager-title">沉默的墓地有多拥挤：数据回测、基率忽略与看不见的分母</span></a>
+    <a class="eb-pager-card is-next" href="index.html"><span class="eb-pager-dir">本系列已读完 →</span><span class="eb-pager-title">返回本系列导读页</span></a>
+  </div>
+</nav>
+
+<!-- CONTENT_END -->
+
+      <footer class="doc-footer">
+        <span><a href="#top">↑ 回到顶部</a></span>
+        <span>来源: 07｜算对平均数的人，为何还是破产了：遍历性、凯利法则与斯多葛风险纪律.md</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="../assets/site.js"></script>
+<!-- MMD-ZOOM:START v5 -->
+  <link rel="stylesheet" href="../assets/mmd-tools.css">
+  <script src="../assets/mmd-tools.js"></script>
+<!-- MMD-ZOOM:END -->
+</body>
+</html>

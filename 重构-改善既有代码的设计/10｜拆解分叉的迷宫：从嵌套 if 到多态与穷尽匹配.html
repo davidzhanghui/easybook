@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh" data-theme="light" style="--rec-label: '★ 推荐'">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function(){try{var t=localStorage.getItem('md2html-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();
+  </script>
+  <title>拆解分叉的迷宫：从嵌套 if 到多态与穷尽匹配</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<!-- SEO-INJECT:START -->
+  <meta name="description" content="每个人都在老项目里撞见过那种让人窒息的函数。它往往开头很温柔，第一层 if 校验航线，缩进四格；第二层 if 查天气与季风，再缩进四格；第三层查船长历史航次，第四层判断有没有返航备选港，第五层里还藏着一个 else 套着另一段三元表达式。整个函数从屏幕左侧一路向右凸出一座尖峰，行话叫「箭头型代码」…">
+  <link rel="canonical" href="https://easybook.zkf15138.workers.dev/%E9%87%8D%E6%9E%84-%E6%94%B9%E5%96%84%E6%97%A2%E6%9C%89%E4%BB%A3%E7%A0%81%E7%9A%84%E8%AE%BE%E8%AE%A1/10%EF%BD%9C%E6%8B%86%E8%A7%A3%E5%88%86%E5%8F%89%E7%9A%84%E8%BF%B7%E5%AE%AB%EF%BC%9A%E4%BB%8E%E5%B5%8C%E5%A5%97%20if%20%E5%88%B0%E5%A4%9A%E6%80%81%E4%B8%8E%E7%A9%B7%E5%B0%BD%E5%8C%B9%E9%85%8D.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="轻书 · EasyBook">
+  <meta property="og:title" content="拆解分叉的迷宫：从嵌套 if 到多态与穷尽匹配">
+  <meta property="og:description" content="每个人都在老项目里撞见过那种让人窒息的函数。它往往开头很温柔，第一层 if 校验航线，缩进四格；第二层 if 查天气与季风，再缩进四格；第三层查船长历史航次，第四层判断有没有返航备选港，第五层里还藏着一个 else 套着另一段三元表达式。整个函数从屏幕左侧一路向右凸出一座尖峰，行话叫「箭头型代码」…">
+  <meta property="og:url" content="https://easybook.zkf15138.workers.dev/%E9%87%8D%E6%9E%84-%E6%94%B9%E5%96%84%E6%97%A2%E6%9C%89%E4%BB%A3%E7%A0%81%E7%9A%84%E8%AE%BE%E8%AE%A1/10%EF%BD%9C%E6%8B%86%E8%A7%A3%E5%88%86%E5%8F%89%E7%9A%84%E8%BF%B7%E5%AE%AB%EF%BC%9A%E4%BB%8E%E5%B5%8C%E5%A5%97%20if%20%E5%88%B0%E5%A4%9A%E6%80%81%E4%B8%8E%E7%A9%B7%E5%B0%BD%E5%8C%B9%E9%85%8D.html">
+  <meta property="og:image" content="https://easybook.zkf15138.workers.dev/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="拆解分叉的迷宫：从嵌套 if 到多态与穷尽匹配">
+  <meta name="twitter:description" content="每个人都在老项目里撞见过那种让人窒息的函数。它往往开头很温柔，第一层 if 校验航线，缩进四格；第二层 if 查天气与季风，再缩进四格；第三层查船长历史航次，第四层判断有没有返航备选港，第五层里还藏着一个 else 套着另一段三元表达式。整个函数从屏幕左侧一路向右凸出一座尖峰，行话叫「箭头型代码」…">
+  <meta name="twitter:image" content="https://easybook.zkf15138.workers.dev/assets/og-cover.png">
+  <meta property="article:published_time" content="2026-12-25">
+  <meta property="article:modified_time" content="2026-12-25">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"拆解分叉的迷宫：从嵌套 if 到多态与穷尽匹配","description":"每个人都在老项目里撞见过那种让人窒息的函数。它往往开头很温柔，第一层 if 校验航线，缩进四格；第二层 if 查天气与季风，再缩进四格；第三层查船长历史航次，第四层判断有没有返航备选港，第五层里还藏着一个 else 套着另一段三元表达式。整个函数从屏幕左侧一路向右凸出一座尖峰，行话叫「箭头型代码」…","inLanguage":"zh-CN","datePublished":"2026-12-25","dateModified":"2026-12-25","author":{"@type":"Organization","name":"轻书 · EasyBook"},"isPartOf":{"@type":"Book","name":"重构-改善既有代码的设计"},"mainEntityOfPage":"https://easybook.zkf15138.workers.dev/%E9%87%8D%E6%9E%84-%E6%94%B9%E5%96%84%E6%97%A2%E6%9C%89%E4%BB%A3%E7%A0%81%E7%9A%84%E8%AE%BE%E8%AE%A1/10%EF%BD%9C%E6%8B%86%E8%A7%A3%E5%88%86%E5%8F%89%E7%9A%84%E8%BF%B7%E5%AE%AB%EF%BC%9A%E4%BB%8E%E5%B5%8C%E5%A5%97%20if%20%E5%88%B0%E5%A4%9A%E6%80%81%E4%B8%8E%E7%A9%B7%E5%B0%BD%E5%8C%B9%E9%85%8D.html","image":"https://easybook.zkf15138.workers.dev/assets/og-cover.png","relatedLink":["https://easybook.zkf15138.workers.dev/%E9%87%8D%E6%9E%84-%E6%94%B9%E5%96%84%E6%97%A2%E6%9C%89%E4%BB%A3%E7%A0%81%E7%9A%84%E8%AE%BE%E8%AE%A1/09%EF%BD%9C%E6%94%B6%E6%8B%BE%E6%95%A3%E8%90%BD%E7%9A%84%E9%9B%B6%E4%BB%B6%EF%BC%9A%E6%95%B0%E6%8D%AE%E6%B3%A5%E5%9B%A2%E3%80%81%E6%90%AC%E7%A7%BB%E8%81%8C%E8%B4%A3%E4%B8%8E%E5%AF%B9%E8%B1%A1%E8%BE%B9%E7%95%8C.html","https://easybook.zkf15138.workers.dev/%E9%87%8D%E6%9E%84-%E6%94%B9%E5%96%84%E6%97%A2%E6%9C%89%E4%BB%A3%E7%A0%81%E7%9A%84%E8%AE%BE%E8%AE%A1/11%EF%BD%9C%E9%9B%95%E7%90%A2%E8%BE%B9%E7%95%8C%E4%B8%8E%E9%AA%A8%E6%9E%B6%EF%BC%9AAPI%20%E9%87%8D%E6%9E%84%E4%B8%8E%E3%80%8C%E7%BB%84%E5%90%88%E4%BC%98%E4%BA%8E%E7%BB%A7%E6%89%BF%E3%80%8D%E7%9A%84%E6%92%A4%E9%80%80%E8%B7%AF%E7%BA%BF.html"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"轻书","item":"https://easybook.zkf15138.workers.dev/"},{"@type":"ListItem","position":2,"name":"重构-改善既有代码的设计","item":"https://easybook.zkf15138.workers.dev/%E9%87%8D%E6%9E%84-%E6%94%B9%E5%96%84%E6%97%A2%E6%9C%89%E4%BB%A3%E7%A0%81%E7%9A%84%E8%AE%BE%E8%AE%A1/"},{"@type":"ListItem","position":3,"name":"拆解分叉的迷宫：从嵌套 if 到多态与穷尽匹配","item":"https://easybook.zkf15138.workers.dev/%E9%87%8D%E6%9E%84-%E6%94%B9%E5%96%84%E6%97%A2%E6%9C%89%E4%BB%A3%E7%A0%81%E7%9A%84%E8%AE%BE%E8%AE%A1/10%EF%BD%9C%E6%8B%86%E8%A7%A3%E5%88%86%E5%8F%89%E7%9A%84%E8%BF%B7%E5%AE%AB%EF%BC%9A%E4%BB%8E%E5%B5%8C%E5%A5%97%20if%20%E5%88%B0%E5%A4%9A%E6%80%81%E4%B8%8E%E7%A9%B7%E5%B0%BD%E5%8C%B9%E9%85%8D.html"}]}]}</script>
+<!-- SEO-INJECT:END -->
+</head>
+<body>
+  <!-- Skip link for keyboard users -->
+  <a href="#main" class="skip-link">跳到正文</a>
+
+  <!-- Scroll progress -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- SVG icon sprite (Lucide-style) -->
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+    <symbol id="i-danger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></symbol>
+    <symbol id="i-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+    <symbol id="i-decision" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-tip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14a5 5 0 1 0-6.18 0 4 4 0 0 1 1.59 2h2.99a4 4 0 0 1 1.6-2Z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.68-.44-1.12a1.68 1.68 0 0 1 1.68-1.68h2.09A5.46 5.46 0 0 0 22 10.92C21.97 5.81 17.5 2 12 2z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+</svg>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <button class="icon-btn toc-mobile-trigger" id="toc-toggle" onclick="openToc()" aria-label="目录" title="目录">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+        <svg class="icon" viewBox="0 0 24 24" width="18" height="18" style="color:var(--accent)" aria-hidden="true"><use href="#i-book"/></svg>
+        <span>《重构-改善既有代码的设计》</span>
+      </div>
+      <div class="topbar-actions">
+        <a class="icon-btn" href="https://github.com/davidzhanghui/easybook" target="_blank" rel="noopener" title="GitHub 仓库" aria-label="GitHub 仓库">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github"/></svg>
+        </a>
+
+        <button class="icon-btn" onclick="window.print()" title="打印 / 保存 PDF" aria-label="打印 / 保存 PDF">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-printer"/></svg>
+        </button>
+        <div class="theme-wrap">
+          <button class="icon-btn" id="theme-btn" onclick="toggleThemePop(event)" title="切换主题" aria-label="切换主题" aria-haspopup="true">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-palette"/></svg>
+          </button>
+          <div class="theme-pop" id="theme-pop" role="menu" aria-label="切换主题">
+            <p class="theme-group">浅色</p>
+            <button class="theme-item" data-t="light" onclick="setTheme('light')"><i style="background:#D97757"></i>暖阳 · 默认</button>
+            <button class="theme-item" data-t="moss" onclick="setTheme('moss')"><i style="background:#3d5c47"></i>墨绿</button>
+            <button class="theme-item" data-t="claret" onclick="setTheme('claret')"><i style="background:#8b3229"></i>酒红</button>
+            <button class="theme-item" data-t="indigo" onclick="setTheme('indigo')"><i style="background:#33506e"></i>藏蓝</button>
+            <button class="theme-item" data-t="umber" onclick="setTheme('umber')"><i style="background:#8a5a2b"></i>赭石</button>
+            <button class="theme-item" data-t="mulberry" onclick="setTheme('mulberry')"><i style="background:#6b4a72"></i>紫檀</button>
+            <button class="theme-item" data-t="graphite" onclick="setTheme('graphite')"><i style="background:#4a4a46"></i>松烟</button>
+            <button class="theme-item" data-t="teal" onclick="setTheme('teal')"><i style="background:#2f6367"></i>孔雀</button>
+            <p class="theme-group">深色</p>
+            <button class="theme-item" data-t="dark" onclick="setTheme('dark')"><i style="background:#E89572"></i>暗夜 · 默认</button>
+            <button class="theme-item" data-t="midnight" onclick="setTheme('midnight')"><i style="background:#a98a54"></i>夜读</button>
+            <button class="theme-item" data-t="dusk" onclick="setTheme('dusk')"><i style="background:#6f8fc4"></i>暮蓝</button>
+            <button class="theme-item" data-t="forest" onclick="setTheme('forest')"><i style="background:#7fa87f"></i>深林</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TOC drawer backdrop (mobile) -->
+  <div class="toc-backdrop" onclick="closeToc()" aria-hidden="true"></div>
+
+  <div class="layout">
+    <aside class="toc" id="toc" aria-label="目录">
+      <div class="toc-head">
+        <p class="toc-title">目录</p>
+        <button class="toc-close" onclick="closeToc()" aria-label="关闭">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </div>
+      <div class="doc-find-wrap" role="search">
+        <input id="doc-find-input" type="search" placeholder="搜索本篇正文…" autocomplete="off" aria-label="搜索正文… ( / )">
+        <span class="doc-find-count" id="doc-find-count"></span>
+        <button type="button" class="doc-find-btn" id="doc-find-prev" title="↑">↑</button>
+        <button type="button" class="doc-find-btn" id="doc-find-next" title="↓">↓</button>
+      </div>
+      <nav class="toc-nav" id="toc-nav">
+        <a href="#四组块的天花板与箭头型代码的窒息感" class="lvl-2">四组块的天花板与箭头型代码的窒息感</a>
+        <a href="#抚平迷宫的第一轮清障" class="lvl-2">抚平迷宫的第一轮清障</a>
+        <a href="#给缺席发一张正式工牌" class="lvl-2">给「缺席」发一张正式工牌</a>
+        <a href="#把中国航线从特例里请上舞台" class="lvl-2">把「中国航线」从特例里请上舞台</a>
+        <a href="#表达问题1999-年的答案与今天的十字路口" class="lvl-2">表达问题：1999 年的答案与今天的十字路口</a>
+      </nav>
+    </aside>
+
+    <main class="content" id="main">
+      <header class="doc-header">
+              <a class="back-home" href="index.html">← 返回《重构-改善既有代码的设计》系列目录</a>
+
+<span class="doc-eyebrow">《重构-改善既有代码的设计》</span>
+        <h1 class="doc-title">拆解分叉的迷宫：从嵌套 if 到多态与穷尽匹配</h1>
+        <p class="doc-subtitle">深嵌套的分支之所以让人心累，不只是行数太长，而是它悄悄挤爆了人脑一次只能兜住的记忆槽位。</p>
+        <div class="doc-meta">
+          <span class="doc-meta-item">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg>
+            10｜拆解分叉的迷宫：从嵌套 if 到多态与穷尽匹配.md
+          </span>
+          <span class="doc-meta-item">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg>
+            更新于 2026-12-25
+          </span>
+          <span class="doc-meta-item">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg>
+            ~12 分钟阅读
+          </span>
+        </div>
+      </header>
+
+      <!-- CONTENT_START -->
+<p>每个人都在老项目里撞见过那种让人窒息的函数。它往往开头很温柔，第一层 <code>if</code> 校验航线，缩进四格；第二层 <code>if</code> 查天气与季风，再缩进四格；第三层查船长历史航次，第四层判断有没有返航备选港，第五层里还藏着一个 <code>else</code> 套着另一段三元表达式。整个函数从屏幕左侧一路向右凸出一座尖峰，行话叫「箭头型代码」。你把滚动条拉到底部，连那个孤独的大括号究竟配的是哪一层的 <code>if</code>，都要拿鼠标悬停半天才能认清。</p>
+<p>有意思的是，如果把这种代码跑给编译器看，机器一丁点也不觉得它复杂。CPU 执行分支跳转快如闪电，内存里存十层嵌套也毫不费力。真正被箭头型代码击穿的，是坐在屏幕前面那颗碳基大脑的带宽。</p>
+<h2 id="四组块的天花板与箭头型代码的窒息感">四组块的天花板与箭头型代码的窒息感</h2>
+<p>1976 年，软件工程师托马斯·麦凯布（Thomas McCabe）提出了一个影响半个世纪的度量指标——圈复杂度（Cyclomatic Complexity）。它算的不是代码有多长，而是一个函数里到底有多少条线性独立的执行路径。每多一个 <code>if</code>、<code>while</code> 或 <code>&amp;&amp;</code>，测试想走全它就多一条路，大脑想在心里推演它也多一条分叉。</p>
+<p>比指标更残酷的，是认知心理学划出的生理底线。1956 年心理学家乔治·米勒（George Miller）曾提出著名的「神奇数字 7±2」，认为人脑短期记忆大概能同时装下七个左右的组块。到了 2001 年，纳尔逊·考恩（Nelson Cowan）在更严格的实验条件下修正了这个数字——真正不被反复复述辅助的工作记忆容量，其实只有可怜的 <strong>4 个组块</strong>左右。</p>
+<p>把这两个研究叠在一起看，箭头型代码的杀伤力就再明白不过了。当你读到第四层嵌套的那个 <code>else</code> 时，你的大脑必须同时悬着三个还没结束的前置条件：「当前是在中国航线」「但历史航行次数不足四次」「且此刻不是在雨季窗口内」，还要顺手腾出最后一个槽位去理解眼前这一行究竟想加三分还是减两分。四张纸条刚贴满额头，旁边要是再插进来一个布尔控制旗标 <code>let riskAdjusted = false</code>，整颗大脑当场溢出。你不是变笨了，也不是没睡好，你是实实在在地撞上了人类硬件的物理上限。</p>
+<p>所以，重构条件逻辑从来不是为了追求视觉上的整齐强迫症，它干的是一件极其人道的活：<strong>把大脑一次必须同时记住的组块数，从七八个压回到一两个</strong>。</p>
+<h2 id="抚平迷宫的第一轮清障">抚平迷宫的第一轮清障</h2>
+<p>马丁·福勒在《重构》第二版第十章里，用了一个很有古典航海味道的例子来演示整套拆解过程——航程风险评级系统。系统吃进一条航程 <code>voyage</code> 和船长的过往航行记录 <code>history</code>，依次算出航线风险 <code>voyageRisk</code>、船长历史风险 <code>captainHistoryRisk</code> 和航程利润因子 <code>voyageProfitFactor</code>，最后把三个数字合成一个综合评级：<code>A</code>（推荐）或 <code>B</code>（审慎）。</p>
+<p>如果不做任何整理，这三个计算函数很容易长成一团缠绕的藤蔓：普通航线的长度超过 4 加一分，超过 8 再按段加分，如果目的地刚好在中国或东印度海域再加四分；船长历史记录少于五条加五分，有亏损记录再加分，如果既是跑过中国线的老船长又有特殊长度规则，中间还要来回扣分和补偿。</p>
+<p>抚平这座迷宫的第一轮清障，靠的是四把不改变任何架构的朴素刷子：</p>
+<p>第一把叫「分解条件表达式」（Decompose Conditional）。复杂的布尔条件和长长的分支体最喜欢把人脑的槽位占满，只要把 <code>if (voyage.length &gt; 8 &amp;&amp; history.length &gt; 5 &amp;&amp; ...)</code> 提炼成一个诚实可读的布尔函数，把分支里的算账公式也提炼成带意图的名字，主干函数立刻从「算术草稿纸」变回「业务摘要」。读者第一遍扫过去，只用关心「如果是夏季航线，就按夏季规则计费」，至于夏季究竟从几月算到几月，需要时再点进去看。</p>
+<p>第二把叫「合并条件表达式」（Consolidate Conditional Expression）。当一连串互不相邻的 <code>if</code> 分支，绕了一圈最后全返回同一个结果——比如「没定目的地」「运力为空」「航线已停摆」统统返回风险封顶值——就把它们收拢进一个叫 <code>isIneligibleForVoyage</code> 的统一判断里。这不只减少了行数，更是把散落的现象拼回了同一个业务概念。</p>
+<p>第三把最解气，叫「以卫语句取代嵌套条件表达式」（Replace Nested Conditional with Guard Clauses）。很多箭头型代码之所以一路向右飙，是因为作者总想死守一条陈旧的教科书规矩：「每个函数只能有一个 <code>return</code> 出口」。结果正常主流程被硬生生埋进了四层 <code>if...else</code> 的最深处。卫语句的逻辑恰恰相反：把所有异常、特殊、提前收工的边缘情况放在函数开头，满足就立刻 <code>return</code> 走人，把它们像路边小枝一样干净利落地修剪掉。等走到最后一行主流程时，你心里踏实极了——前面那些倒霉情况全都已经排除了，眼前只剩一条坦荡直路。</p>
+<p>第四把叫「以 <code>break</code> 语句取代控制标记」（Replace Control Flag with Break）。在遍历历史航次数组时，老式代码总爱在循环外头挂一个 <code>let found = false</code>，里面找到目标航线后把旗标拨成 <code>true</code>，再靠一堆 <code>!found</code> 支撑着慢吞吞跑完循环。直接 <code>break</code> 或提前 <code>return</code>，那根平白多占一个记忆槽位的旗标瞬间就没了存在的理由。</p>
+<h2 id="给缺席发一张正式工牌">给「缺席」发一张正式工牌</h2>
+<p>清障完明显的嵌套，代码里往往还藏着一种更顽固、像牛皮癣一样的条件碎片：无处不在的空值判断。</p>
+<p>在航运或物流业务里，难免遇到「这条航程还没指派船长」「这个港口暂时没有历史记录」的残缺数据。只要有一处允许返回 <code>null</code> 或 <code>undefined</code>，下游十几个调用点就会像条件反射一样长出同款防线：<code>if (captain === null) return 'unknown';</code>、<code>const risk = captain ? captain.risk : 5;</code>。这种防线最折磨人的地方在于它永远写不全——九个地方防住了，第十个地方忘写了一行，线上照样在凌晨三点炸出空指针异常。</p>
+<p>1996 年，鲍比·伍尔夫（Bobby Woolf）在设计模式社区里写下了著名的「空对象模式」（Null Object Pattern）。福勒在《重构》第二版里把它进一步泛化，改叫「引入特例」（Introduce Special Case）——因为需要特殊对待的往往不只是 <code>null</code>，还可能是字符串 <code>unknown</code>、占位负数 <code>-1</code> 或者注销状态。</p>
+<p>做法出奇地温柔：与其让十几个调用方各自判断「眼前这位船长是不是空的」，不如专门定义一个叫 <code>UnknownCaptain</code> 的特例对象，让它安安静静地回答同一套接口——问名字，它答「待指派」；问风险基线，它直接返回默认的高风险值；让它记录备忘，它什么也不做。原本散落在整个代码库里的十几个判空分支，一下子坍缩成入口处唯一的一次分流：只要拿到对象，后面的代码再也不用战战兢兢地问「你在不在」。</p>
+<p>不过，特例对象也有一道必须警惕的暗门：<strong>静默兜底会把真正的故障吞掉</strong>。在财务结算、安全鉴权或核心调度里，如果上游明明是因为数据库查询超时才传了个空值下来，特例对象却贴心地微笑着返回「未知客户、默认零欠款」，那它不是在消除复杂度，而是在帮一场线上灾难打掩护。特例只该用来表达业务上<strong>合法存在的缺席</strong>（比如新船尚未分配船长），绝不该用来吞没技术故障。</p>
+<h2 id="把中国航线从特例里请上舞台">把「中国航线」从特例里请上舞台</h2>
+<p>回到那个航海风险评级案例，做完卫语句和分解之后，最棘手的疙瘩终于浮出水面了。</p>
+<p>业务规则里有一条让人坐立不安的特殊航线：目的地是 <code>china</code>，且船长历史记录里确实跑过中国航线。只要撞上这个组合，整套评分公式在<strong>三个完全不同的地方</strong>都要分叉——<code>captainHistoryRisk</code> 里要少加一点基础风险，<code>voyageProfitFactor</code> 里要额外加利好系数，连航程长度的惩罚阈值都得重写一遍。</p>
+<p>如果继续用 <code>if</code> 应付，每次多一条类似「北极冰海航线」「远洋海峡航线」的新规则，你都得捏着鼻子在这三个函数里同时插进新的判断分支，旧的普通评级逻辑和新的特例规则很快会绞成一团无法拆开的毛线。</p>
+<p>这就是福勒在第十章拿来压轴的「以多态取代条件表达式」（Replace Conditional with Polymorphism）。他干脆把计算过程装进一个 <code>Rating</code> 基础评级类里，里面装着绝大多数普通航线适用的标准公式；再专门派生出一个 <code>ExperiencedChinaRating</code> 子类，只覆写那三个与众不同的方法，最后在入口处留一个极短的工厂函数决定实例化哪一个。</p>
+<p>动作完成后再回头看代码，原本散落在各处的 <code>hasChina</code> 特例判断消失得干干净净。想读懂普通航线怎么评级，你再也不用跳着躲开满屏与中国航线相关的注释；想核对有经验的中国航线到底多给了哪些优惠，所有差异规规矩矩地排在同一个十几行的子类里，一眼就能看完。</p>
+<h2 id="表达问题1999-年的答案与今天的十字路口">表达问题：1999 年的答案与今天的十字路口</h2>
+<p>把《重构》第十章读到这里，很多人会心满意足地合上书，以为「用多态消灭所有 <code>if/switch</code>」就是放之四海皆准的真理。但如果我们把时间拨到今天，就必须请出 1998 年编程语言学者菲利普·瓦德勒（Philip Wadler）提出的那道著名难题——<strong>表达问题</strong>（Expression Problem）。</p>
+<p>瓦德勒指出，任何一个由「数据类型」和「针对这些数据的操作」组成的二维表格，都藏着一道鱼与熊掌难以兼得的取舍：当你既想以后方便地<strong>新增数据类型</strong>，又想方便地<strong>新增操作</strong>，同时还不修改既有代码、不放弃静态类型安全，传统范式总得在其中一个方向上吃亏。</p>
+<p>面向对象多态赢在<strong>纵向扩展</strong>——加新类型极其顺手。回到航海评级案例，假如公司明年要扩充十种特殊航线，你只需新增十个 <code>Rating</code> 子类，原来的代码一行不用动；可如果你要给所有航线统一新增一个「碳排放估算」操作，就得把基类和这十个子类挨个翻开各补一个方法，分散在十几个文件里。</p>
+<p>而现代主流语言早已给了另一翼同样锋利的武器：TypeScript 的辨识联合类型（Discriminated Union）、Rust 的 <code>enum</code> 配合穷尽模式匹配（Exhaustive Match）、Java 现代版的 <code>sealed class</code>。它们赢在<strong>横向扩展</strong>——加新操作极其顺手，把所有变体的逻辑集中写在一个 <code>match</code> 或 <code>switch</code> 块里，一屏就能横向对比全部差异。更妙的是编译器站在你身后当守门员：如果明天你往枚举里新加了一种「北极航线」，编译器会当场把全仓库所有还没处理这个新变体的 <code>match</code> 分支统统标红，彻底杜绝了 1999 年那种「漏改一处 <code>switch</code> 线上炸雷」的历史噩梦。</p>
+<p>看清了表达问题，再回望《重构》第十章，眼神就通透多了。1999 年的 Java 既没有和类型，也没有穷尽检查，面向对象多态几乎是当时唯一能把分支变化关进笼子的体面办法。今天手握更丰富的语言工具，工程选择早已不再是「多态一定高于 <code>if/switch</code>」，而是诚实地问自己两个问题：未来一年，是<strong>新业务变体</strong>来得更勤，还是<strong>针对已有变体的新计算、新导出</strong>来得更勤？变体常变、行为稳定，就用多态把差异按类型隔开；变体有限、操作常增，就请出封闭的和类型与穷尽匹配，把变化安心地交给编译器去盯着。</p>
+<p>说到底，拆解分叉的迷宫，从来不是把 <code>if</code> 藏得越深越高级，而是让每一处真正的业务分叉都站在阳光底下——既不超出人脑那四个脆弱的记忆槽位，也不让任何一条新需求悄悄溜过检查。</p>
+<nav class="eb-pager" aria-label="上下篇导航">
+  <div class="eb-pager-grid">
+    <a class="eb-pager-card is-prev" href="09｜收拾散落的零件：数据泥团、搬移职责与对象边界.html"><span class="eb-pager-dir">← 上一篇</span><span class="eb-pager-title">收拾散落的零件：数据泥团、搬移职责与对象边界</span></a>
+    <a class="eb-pager-card is-next" href="11｜雕琢边界与骨架：API 重构与「组合优于继承」的撤退路线.html"><span class="eb-pager-dir">下一篇 →</span><span class="eb-pager-title">雕琢边界与骨架：API 重构与「组合优于继承」的撤退路线</span></a>
+  </div>
+</nav>
+
+<!-- CONTENT_END -->
+
+      <footer class="doc-footer">
+        <span><a href="#top">↑ 回到顶部</a></span>
+        <span>来源: 10｜拆解分叉的迷宫：从嵌套 if 到多态与穷尽匹配.md</span>
+      </footer>
+    </main>
+  </div>
+
+  
+  <script src="../assets/site.js"></script>
+</body>
+</html>

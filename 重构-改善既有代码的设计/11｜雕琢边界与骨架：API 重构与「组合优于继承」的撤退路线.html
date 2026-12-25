@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh" data-theme="light" style="--rec-label: '★ 推荐'">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function(){try{var t=localStorage.getItem('md2html-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();
+  </script>
+  <title>雕琢边界与骨架：API 重构与「组合优于继承」的撤退路线</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<!-- SEO-INJECT:START -->
+  <meta name="description" content="几年前调试过一场让人啼笑皆非的线上告警丢失案。同事在排查某批支付超时消息时，为了看清内存队列里还积压着什么，顺手在调试器的监视窗口里加了一条表达式 alertQueue.getNextAlert()。一分钟后他惊讶地发现，原本明明排着五条高优先级告警，等业务消费者线程真正跑起来时，居然只收到了四条…">
+  <link rel="canonical" href="https://easybook.zkf15138.workers.dev/%E9%87%8D%E6%9E%84-%E6%94%B9%E5%96%84%E6%97%A2%E6%9C%89%E4%BB%A3%E7%A0%81%E7%9A%84%E8%AE%BE%E8%AE%A1/11%EF%BD%9C%E9%9B%95%E7%90%A2%E8%BE%B9%E7%95%8C%E4%B8%8E%E9%AA%A8%E6%9E%B6%EF%BC%9AAPI%20%E9%87%8D%E6%9E%84%E4%B8%8E%E3%80%8C%E7%BB%84%E5%90%88%E4%BC%98%E4%BA%8E%E7%BB%A7%E6%89%BF%E3%80%8D%E7%9A%84%E6%92%A4%E9%80%80%E8%B7%AF%E7%BA%BF.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="轻书 · EasyBook">
+  <meta property="og:title" content="雕琢边界与骨架：API 重构与「组合优于继承」的撤退路线">
+  <meta property="og:description" content="几年前调试过一场让人啼笑皆非的线上告警丢失案。同事在排查某批支付超时消息时，为了看清内存队列里还积压着什么，顺手在调试器的监视窗口里加了一条表达式 alertQueue.getNextAlert()。一分钟后他惊讶地发现，原本明明排着五条高优先级告警，等业务消费者线程真正跑起来时，居然只收到了四条…">
+  <meta property="og:url" content="https://easybook.zkf15138.workers.dev/%E9%87%8D%E6%9E%84-%E6%94%B9%E5%96%84%E6%97%A2%E6%9C%89%E4%BB%A3%E7%A0%81%E7%9A%84%E8%AE%BE%E8%AE%A1/11%EF%BD%9C%E9%9B%95%E7%90%A2%E8%BE%B9%E7%95%8C%E4%B8%8E%E9%AA%A8%E6%9E%B6%EF%BC%9AAPI%20%E9%87%8D%E6%9E%84%E4%B8%8E%E3%80%8C%E7%BB%84%E5%90%88%E4%BC%98%E4%BA%8E%E7%BB%A7%E6%89%BF%E3%80%8D%E7%9A%84%E6%92%A4%E9%80%80%E8%B7%AF%E7%BA%BF.html">
+  <meta property="og:image" content="https://easybook.zkf15138.workers.dev/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="雕琢边界与骨架：API 重构与「组合优于继承」的撤退路线">
+  <meta name="twitter:description" content="几年前调试过一场让人啼笑皆非的线上告警丢失案。同事在排查某批支付超时消息时，为了看清内存队列里还积压着什么，顺手在调试器的监视窗口里加了一条表达式 alertQueue.getNextAlert()。一分钟后他惊讶地发现，原本明明排着五条高优先级告警，等业务消费者线程真正跑起来时，居然只收到了四条…">
+  <meta name="twitter:image" content="https://easybook.zkf15138.workers.dev/assets/og-cover.png">
+  <meta property="article:published_time" content="2026-12-25">
+  <meta property="article:modified_time" content="2026-12-25">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"雕琢边界与骨架：API 重构与「组合优于继承」的撤退路线","description":"几年前调试过一场让人啼笑皆非的线上告警丢失案。同事在排查某批支付超时消息时，为了看清内存队列里还积压着什么，顺手在调试器的监视窗口里加了一条表达式 alertQueue.getNextAlert()。一分钟后他惊讶地发现，原本明明排着五条高优先级告警，等业务消费者线程真正跑起来时，居然只收到了四条…","inLanguage":"zh-CN","datePublished":"2026-12-25","dateModified":"2026-12-25","author":{"@type":"Organization","name":"轻书 · EasyBook"},"isPartOf":{"@type":"Book","name":"重构-改善既有代码的设计"},"mainEntityOfPage":"https://easybook.zkf15138.workers.dev/%E9%87%8D%E6%9E%84-%E6%94%B9%E5%96%84%E6%97%A2%E6%9C%89%E4%BB%A3%E7%A0%81%E7%9A%84%E8%AE%BE%E8%AE%A1/11%EF%BD%9C%E9%9B%95%E7%90%A2%E8%BE%B9%E7%95%8C%E4%B8%8E%E9%AA%A8%E6%9E%B6%EF%BC%9AAPI%20%E9%87%8D%E6%9E%84%E4%B8%8E%E3%80%8C%E7%BB%84%E5%90%88%E4%BC%98%E4%BA%8E%E7%BB%A7%E6%89%BF%E3%80%8D%E7%9A%84%E6%92%A4%E9%80%80%E8%B7%AF%E7%BA%BF.html","image":"https://easybook.zkf15138.workers.dev/assets/og-cover.png","relatedLink":["https://easybook.zkf15138.workers.dev/%E9%87%8D%E6%9E%84-%E6%94%B9%E5%96%84%E6%97%A2%E6%9C%89%E4%BB%A3%E7%A0%81%E7%9A%84%E8%AE%BE%E8%AE%A1/10%EF%BD%9C%E6%8B%86%E8%A7%A3%E5%88%86%E5%8F%89%E7%9A%84%E8%BF%B7%E5%AE%AB%EF%BC%9A%E4%BB%8E%E5%B5%8C%E5%A5%97%20if%20%E5%88%B0%E5%A4%9A%E6%80%81%E4%B8%8E%E7%A9%B7%E5%B0%BD%E5%8C%B9%E9%85%8D.html","https://easybook.zkf15138.workers.dev/%E9%87%8D%E6%9E%84-%E6%94%B9%E5%96%84%E6%97%A2%E6%9C%89%E4%BB%A3%E7%A0%81%E7%9A%84%E8%AE%BE%E8%AE%A1/12%EF%BD%9C%E6%8A%8A%E4%B8%AA%E4%BA%BA%E6%89%8B%E8%89%BA%E5%8F%98%E6%88%90%E5%9B%A2%E9%98%9F%E8%82%8C%E8%82%89%E8%AE%B0%E5%BF%86%EF%BC%9A%E6%BC%94%E8%BF%9B%E5%BC%8F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%95%BF%E6%9C%9F%E6%B2%BB%E7%90%86.html"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"轻书","item":"https://easybook.zkf15138.workers.dev/"},{"@type":"ListItem","position":2,"name":"重构-改善既有代码的设计","item":"https://easybook.zkf15138.workers.dev/%E9%87%8D%E6%9E%84-%E6%94%B9%E5%96%84%E6%97%A2%E6%9C%89%E4%BB%A3%E7%A0%81%E7%9A%84%E8%AE%BE%E8%AE%A1/"},{"@type":"ListItem","position":3,"name":"雕琢边界与骨架：API 重构与「组合优于继承」的撤退路线","item":"https://easybook.zkf15138.workers.dev/%E9%87%8D%E6%9E%84-%E6%94%B9%E5%96%84%E6%97%A2%E6%9C%89%E4%BB%A3%E7%A0%81%E7%9A%84%E8%AE%BE%E8%AE%A1/11%EF%BD%9C%E9%9B%95%E7%90%A2%E8%BE%B9%E7%95%8C%E4%B8%8E%E9%AA%A8%E6%9E%B6%EF%BC%9AAPI%20%E9%87%8D%E6%9E%84%E4%B8%8E%E3%80%8C%E7%BB%84%E5%90%88%E4%BC%98%E4%BA%8E%E7%BB%A7%E6%89%BF%E3%80%8D%E7%9A%84%E6%92%A4%E9%80%80%E8%B7%AF%E7%BA%BF.html"}]}]}</script>
+<!-- SEO-INJECT:END -->
+</head>
+<body>
+  <!-- Skip link for keyboard users -->
+  <a href="#main" class="skip-link">跳到正文</a>
+
+  <!-- Scroll progress -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- SVG icon sprite (Lucide-style) -->
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+    <symbol id="i-danger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></symbol>
+    <symbol id="i-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+    <symbol id="i-decision" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-tip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14a5 5 0 1 0-6.18 0 4 4 0 0 1 1.59 2h2.99a4 4 0 0 1 1.6-2Z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.68-.44-1.12a1.68 1.68 0 0 1 1.68-1.68h2.09A5.46 5.46 0 0 0 22 10.92C21.97 5.81 17.5 2 12 2z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+</svg>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <button class="icon-btn toc-mobile-trigger" id="toc-toggle" onclick="openToc()" aria-label="目录" title="目录">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+        <svg class="icon" viewBox="0 0 24 24" width="18" height="18" style="color:var(--accent)" aria-hidden="true"><use href="#i-book"/></svg>
+        <span>《重构-改善既有代码的设计》</span>
+      </div>
+      <div class="topbar-actions">
+        <a class="icon-btn" href="https://github.com/davidzhanghui/easybook" target="_blank" rel="noopener" title="GitHub 仓库" aria-label="GitHub 仓库">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github"/></svg>
+        </a>
+
+        <button class="icon-btn" onclick="window.print()" title="打印 / 保存 PDF" aria-label="打印 / 保存 PDF">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-printer"/></svg>
+        </button>
+        <div class="theme-wrap">
+          <button class="icon-btn" id="theme-btn" onclick="toggleThemePop(event)" title="切换主题" aria-label="切换主题" aria-haspopup="true">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-palette"/></svg>
+          </button>
+          <div class="theme-pop" id="theme-pop" role="menu" aria-label="切换主题">
+            <p class="theme-group">浅色</p>
+            <button class="theme-item" data-t="light" onclick="setTheme('light')"><i style="background:#D97757"></i>暖阳 · 默认</button>
+            <button class="theme-item" data-t="moss" onclick="setTheme('moss')"><i style="background:#3d5c47"></i>墨绿</button>
+            <button class="theme-item" data-t="claret" onclick="setTheme('claret')"><i style="background:#8b3229"></i>酒红</button>
+            <button class="theme-item" data-t="indigo" onclick="setTheme('indigo')"><i style="background:#33506e"></i>藏蓝</button>
+            <button class="theme-item" data-t="umber" onclick="setTheme('umber')"><i style="background:#8a5a2b"></i>赭石</button>
+            <button class="theme-item" data-t="mulberry" onclick="setTheme('mulberry')"><i style="background:#6b4a72"></i>紫檀</button>
+            <button class="theme-item" data-t="graphite" onclick="setTheme('graphite')"><i style="background:#4a4a46"></i>松烟</button>
+            <button class="theme-item" data-t="teal" onclick="setTheme('teal')"><i style="background:#2f6367"></i>孔雀</button>
+            <p class="theme-group">深色</p>
+            <button class="theme-item" data-t="dark" onclick="setTheme('dark')"><i style="background:#E89572"></i>暗夜 · 默认</button>
+            <button class="theme-item" data-t="midnight" onclick="setTheme('midnight')"><i style="background:#a98a54"></i>夜读</button>
+            <button class="theme-item" data-t="dusk" onclick="setTheme('dusk')"><i style="background:#6f8fc4"></i>暮蓝</button>
+            <button class="theme-item" data-t="forest" onclick="setTheme('forest')"><i style="background:#7fa87f"></i>深林</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TOC drawer backdrop (mobile) -->
+  <div class="toc-backdrop" onclick="closeToc()" aria-hidden="true"></div>
+
+  <div class="layout">
+    <aside class="toc" id="toc" aria-label="目录">
+      <div class="toc-head">
+        <p class="toc-title">目录</p>
+        <button class="toc-close" onclick="closeToc()" aria-label="关闭">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </div>
+      <div class="doc-find-wrap" role="search">
+        <input id="doc-find-input" type="search" placeholder="搜索本篇正文…" autocomplete="off" aria-label="搜索正文… ( / )">
+        <span class="doc-find-count" id="doc-find-count"></span>
+        <button type="button" class="doc-find-btn" id="doc-find-prev" title="↑">↑</button>
+        <button type="button" class="doc-find-btn" id="doc-find-next" title="↓">↓</button>
+      </div>
+      <nav class="toc-nav" id="toc-nav">
+        <a href="#偷改世界的查询函数命令查询分离" class="lvl-2">偷改世界的「查询」函数：命令—查询分离</a>
+        <a href="#治愈布尔盲症与参数签名的人体工学" class="lvl-2">治愈布尔盲症与参数签名的人体工学</a>
+        <a href="#一条被供上神坛却总被无视的旧训" class="lvl-2">一条被供上神坛却总被无视的旧训</a>
+        <a href="#不掀翻调用方的继承撤退阶梯" class="lvl-2">不掀翻调用方的继承撤退阶梯</a>
+        <a href="#委托不是免费午餐" class="lvl-2">委托不是免费午餐</a>
+      </nav>
+    </aside>
+
+    <main class="content" id="main">
+      <header class="doc-header">
+              <a class="back-home" href="index.html">← 返回《重构-改善既有代码的设计》系列目录</a>
+
+<span class="doc-eyebrow">《重构-改善既有代码的设计》</span>
+        <h1 class="doc-title">雕琢边界与骨架：API 重构与「组合优于继承」的撤退路线</h1>
+        <p class="doc-subtitle">好的接口像趁手的工具，闭着眼摸上去就知道怎么使劲；好的类骨架则留好了撤退阶梯，哪怕最初选错了路也能体面转弯。</p>
+        <div class="doc-meta">
+          <span class="doc-meta-item">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg>
+            11｜雕琢边界与骨架：API 重构与「组合优于继承」的撤退路线.md
+          </span>
+          <span class="doc-meta-item">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg>
+            更新于 2026-12-25
+          </span>
+          <span class="doc-meta-item">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg>
+            ~14 分钟阅读
+          </span>
+        </div>
+      </header>
+
+      <!-- CONTENT_START -->
+<p>几年前调试过一场让人啼笑皆非的线上告警丢失案。同事在排查某批支付超时消息时，为了看清内存队列里还积压着什么，顺手在调试器的监视窗口里加了一条表达式 <code>alertQueue.getNextAlert()</code>。一分钟后他惊讶地发现，原本明明排着五条高优先级告警，等业务消费者线程真正跑起来时，居然只收到了四条。谁能想到，一个名字里大摇大摆写着 <code>get</code> 的方法，竟然在返回队头元素的同时，顺手把这条告警从队列里删掉了。</p>
+<p>这就是 API 边界最隐蔽的伤人方式。很多工程师在学完函数提炼和条件拆解之后，总以为代码里最难啃的骨头已经啃完了，常顺手翻过《重构》靠后的第十一章和第十二章——觉得「重构 API」和「处理继承关系」不过是边角料。可一旦系统真正开始长大、跨模块调用多起来，恰恰是这些接口契约的暗坑和僵硬的继承树，最容易把整个代码库锁死在原地。</p>
+<h2 id="偷改世界的查询函数命令查询分离">偷改世界的「查询」函数：命令—查询分离</h2>
+<p>刚才那场告警乌龙，踩中的正是伯特兰·迈耶（Bertrand Meyer）在 1988 年《面向对象软件构造》里立下的那条金科玉律——<strong>命令—查询分离原则</strong>（Command-Query Separation，简称 CQS）。</p>
+<p>规则简单得近乎冷酷：每一个方法要么是一条只管修改状态、不返回业务值的<strong>命令</strong>（Command），要么是一个只管回答问题、绝不产生可观察副作用的<strong>查询</strong>（Query），绝不能脚踩两只船。</p>
+<p>《重构》第十一章对应的手法就叫「将查询函数和修改函数分离」（Separate Query from Modifier）。把 <code>getNextAlert()</code> 劈成 <code>peekNextAlert()</code>（随时调用十遍也不影响世界）和 <code>popAlert()</code> 或 <code>acknowledgeAlert()</code>（明确宣告我要改动队列）。只要守住这一条，你在调试器里查看状态、在单元测试里反复断言、在日志里多打印一行上下文，心里的恐惧立刻消散一半——因为你笃定「看一眼」这件事本身绝不会把现场看坏。</p>
+<p>当然，工程世界里几乎没有绝对不破例的铁律。多线程并发队列里的 <code>take()</code>、数据库的原子自增取号、或者 <code>map.pop()</code> 这类「读出并移除」必须不可分割的原子操作，硬拆成先查再删反倒会引出竞态条件。遇到这类场景，老实保留原子操作，但务必给它起一个<strong>藏不住副作用的诚实名字</strong>（比如 <code>claimNextAlert</code> 而不是 <code>getNextAlert</code>），别拿无害的动词替危险的动作打掩护。</p>
+<h2 id="治愈布尔盲症与参数签名的人体工学">治愈布尔盲症与参数签名的人体工学</h2>
+<p>拆开了命令与查询，再看一眼参数签名里那些让人抓狂的小习惯。</p>
+<p>编程语言学者罗伯特·哈珀（Robert Harper）曾经造过一个极传神的词，叫<strong>布尔盲症</strong>（Boolean Blindness）。你打开调用方代码，迎面撞见这么一行：<code>createShipment(order, true, false)</code>。除非把鼠标悬停进定义跳转查看，神仙也猜不出前一个 <code>true</code> 是「加急派送」还是「需要签收」，后一个 <code>false</code> 是「拒绝保价」还是「禁止合单」。在布尔值背后，原本鲜活的业务意图被压缩成了一颗光秃秃的真假开关，读代码的人只能盲猜。</p>
+<p>《重构》给的解法叫「移除标记参数」（Remove Flag Argument）——直接拆成 <code>createExpressShipment(order)</code> 与 <code>createStandardShipment(order)</code>，或者当选项真的组合繁多时，改用带明确键名的配置对象。别小看这一刀，它让每一次调用点都自己开口说话，再也不用靠 IDE 的行内提示拐杖走路。</p>
+<p>围绕函数签名的「人体工学」，第十一章还藏着一组讲究分寸的微调：
+- <strong>保持对象完整</strong>（Preserve Whole Object）：如果你每次调用计费函数都要从 <code>order</code> 里抠出 <code>order.startDate</code>、<code>order.endDate</code>、<code>order.tier</code> 三个字段一一递过去，不如直接把整张 <code>order</code> 递进去——前提是计费函数本来就合理地认识订单概念，别为了省两个参数制造出不该有的跨层依赖。
+- <strong>函数参数化</strong>（Parameterize Function）：两个方法长得几乎一模一样，唯一区别是一个写死了打九折、另一个写死了打八五折，合并成一个接受 <code>discountRate</code> 参数的函数，比留着两份克隆稳妥得多。
+- <strong>参数与查询的双向拉锯</strong>：书里罕见地同时收录了「以查询取代参数」（Replace Parameter with Query）和「以参数取代查询」（Replace Query with Parameter）这一对互逆动作。函数自己能轻松拿到某项上下文且不会引入多余耦合时，省掉参数让调用更轻盈；反过来，如果想让函数变得更纯、更容易单独测试、不再偷偷去摸全局时钟或外部配置，就把那个隐式依赖拽出来变成显式参数。
+- <strong>以工厂函数取代构造函数</strong>（Replace Constructor with Factory Function）：传统构造函数的名字永远被类名绑死，也没法根据入参返回不同子类型或复用已有实例。套一层 <code>createRefundOrder(...)</code>、<code>fromLegacyRecord(...)</code> 这样的工厂函数，名字自由了，表达力也瞬间舒展。</p>
+<p>至于错误边界的拿捏，第十一章同样给出了一对极有见地的平衡：「以异常取代错误码」（Replace Error Code with Exception）和「以预检取代异常」（Replace Exception with Precheck）。那些真正破坏前提假设、调用方压根没法当场消化的故障（比如账本数据库失联），用异常一路冒上去比逼着每一层写 <code>if (code === -1)</code> 干净得多；可如果是完全可预见的业务边界（比如检查库存够不够、判断用户输入的日期格式对不对），提前用一条清爽的 <code>if</code> 预检挡回去，远比动辄抛出再捕获异常诚实，也别拿异常机制当跨层跳转的 <code>goto</code> 来使。</p>
+<h2 id="一条被供上神坛却总被无视的旧训">一条被供上神坛却总被无视的旧训</h2>
+<p>把视野从单个接口再往后拉一步，就撞上了面向对象历史里最著名的那句「正确的废话」。</p>
+<p>早在 1994 年，四人帮（GoF）就在《设计模式》开篇写下了那句响亮的训诫：<strong>优先使用对象组合，而非类继承</strong>。三十年过去了，为什么无数代码库里依然躺着五六层高、动一下就哗啦啦掉砖头的继承金字塔？原因很庸俗——写下 <code>class VipOrder extends Order</code> 只要敲九个字母，当场就能白嫖父类两百行现成方法，爽感来得太快；而搭建组合槽位，你得先想清楚接口、持有一根委托引用、还要写几行转发代码，手冷得像在冬天搬砖。</p>
+<p>继承的账单总是在半年后才悄悄寄来。1986 年，艾伦·斯奈德（Alan Snyder）就警告过软件工程界所谓的<strong>脆弱基类问题</strong>（Fragile Base Class Problem）：父类和子类之间的白盒继承关系，实际上悄悄戳穿了封装这层纸。你在父类里看似无害地调换了两个内部方法的调用次序，原本以为只是内部重构，结果某个远在天边的子类恰恰覆写了其中一个方法，当场在生产环境引爆连环故障。</p>
+<p>最经典的翻车样本，莫过于约书亚·布洛赫（Joshua Bloch）在《Effective Java》第十八条里举过的 <code>InstrumentedHashSet</code>。一位开发者想统计一个 <code>HashSet</code> 一共被塞进去过多少元素，于是兴冲冲地继承了 <code>HashSet</code>，加了个 <code>addCount</code> 计数器，同时覆写了 <code>add()</code> 和 <code>addAll()</code>：在 <code>add()</code> 里计数器加一并调父类 <code>add()</code>，在 <code>addAll(c)</code> 里计数器加上集合长度并调父类 <code>addAll(c)</code>。结果往里塞三个元素，计数器冷冷地返回了 <strong>6</strong>——因为 <code>HashSet</code> 父类自身的 <code>addAll()</code> 内部正循环调用着 <code>add()</code>，而被覆写后的动态分发又把它引回了子类的 <code>add()</code>，平白多算了一遍。</p>
+<p>更尴尬的是，这个「内部自调用」细节本来属于父类的私有实现，父类随时有权在下一个版本里改掉它。一旦子类依赖了这根暗线，你就既不敢改父类，也不敢升依赖，整个骨架被死死焊在水泥里。</p>
+<figure class="diagram">
+  <pre class="mermaid">
+flowchart TD
+    A["多层脆弱继承树：白盒耦合与动态切换困难"] --> B["整理错位成员"]
+    B --> C["Pull Up Field / Method 与 Push Down Field / Method"]
+    C --> D["压平冗余中间层"]
+    D --> E["Collapse Hierarchy：合并无实质差异的子类或父类"]
+    E --> F{"语义是否仍严格单一且稳定？"}
+    F -- "是：浅层稳定分类" --> G["保留简洁继承（必要时 Replace Type Code with Subclasses）"]
+    F -- "否：多维正交变化 / 误用实现复用 / 运行期切换身份" --> H["引入可插拔委托槽位"]
+    H --> I["Replace Subclass with Delegate（行为可动态插拔）"]
+    H --> J["Replace Superclass with Delegate（切断错误血缘，仅保留协作）"]
+    I --> K["组合优于继承的松耦合骨架"]
+    J --> K
+</pre>
+  <figcaption class="diagram-caption">示意图</figcaption>
+</figure>
+<h2 id="不掀翻调用方的继承撤退阶梯">不掀翻调用方的继承撤退阶梯</h2>
+<p>真正棘手的往往不是「知道该用组合」，而是面对一棵已经长了五年的老继承树，怎么在不掀翻几十个调用方的前提下安全撤退？《重构》第十二章恰恰就是这样一条不慌不忙的撤退阶梯。</p>
+<p>第一步是归拢错位成员。用「字段上移」（Pull Up Field）、「函数上移」（Pull Up Method）把几个兄弟子类里长得一模一样的逻辑抽回公共位置；反过来，用「字段下移」「函数下移」（Push Down）把只对某一个子类有意义、却误挂在父类上污染所有人的成员请回真正的使用者家里。</p>
+<p>第二步是修剪多余层级。整理完上下关系后，常常会突然发现某个中间层子类或父类已经变成空壳，除了多占一层继承深度毫无价值。此时果断动用「折叠继承体系」（Collapse Hierarchy），把上下两层合二为一。偶尔也会反过来遇到一处纯粹的类型码字段，确实需要用浅层多态解开——这时「以子类取代类型码」（Replace Type Code with Subclasses）依然顺手好用。</p>
+<p>第三步，就是第二版里最重磅、也最体现福勒二十年进化功力的两招：<strong>以委托取代子类</strong>（Replace Subclass with Delegate）与<strong>以委托取代超类</strong>（Replace Superclass with Delegate）。</p>
+<p>想象一个电商或票务系统，最初只有 <code>Booking</code> 和继承自它的 <code>PremiumBooking</code>。后来业务提了个让人头疼的新要求：普通订单在下单后也能随时付费升级成尊享订单，而且未来还可能叠加「跨区改签」「团体保险」两三种互不相关的权益维度。单继承瞬间就卡死了——对象生下来就换不了父类，也同时继承不了四个正交子类。</p>
+<p>用「以委托取代子类」撤退，步骤安静得出奇：先给 <code>Booking</code> 造一个 <code>premiumDelegate</code> 的委托槽位字段；把原来覆写在 <code>PremiumBooking</code> 里的方法一个一个搬进委托对象里，原父类方法改写为「如果委托存在就交给它算，否则走默认」；等所有行为都搬迁完毕、测试一路绿灯，再把调用方从创建子类平滑切换到「创建基础对象并挂上委托」，最后体面删掉整个子类。整个过程里，外面甚至不知道内部已经从血缘关系换成了插拔插件。</p>
+<p>「以委托取代超类」干的则是另一种拨乱反正。典型反例就是经典的「栈继承了列表」——明明栈只允许压栈和弹栈，却因为贪图复用 <code>ArrayList</code> 的底层数组，平白把 <code>insertAt(3)</code>、<code>removeRandom()</code> 这堆会破坏栈语义的方法全部暴露给了外界。切断这根名不副实的父子关系，让栈改为在内部<strong>持有一个</strong>私有的列表字段，只转发自己真正需要的那三四个操作，虚假的血缘当场变成干净的协作。</p>
+<h2 id="委托不是免费午餐">委托不是免费午餐</h2>
+<p>话说到这里，照例得给狂热的「反继承派」踩一脚刹车。</p>
+<p>把所有继承一律视为原罪、逢类必抽委托接口，同样会制造另一种噩梦。当你的领域里确实存在一个语义极其稳定、严格满足「是一种」、深度只有两层且不会在运行期变身的分类体系——比如刚刚谈过的几种稳定评级策略，或者受语言类型系统约束的密封层次——直接用简洁的继承或接口实现，往往比堆叠一层委托对象、一串转发样板代码和五个注入构造器要清爽得多。</p>
+<p>接口的雕琢和骨架的演进，追求的从来不是某一张漂亮的设计图，而是<strong>让每一次决定都保持可撤退的余地</strong>。命令与查询各管一摊、参数名自己开口说话、浅层结构不急着堆砌抽象，等到变化维度真的开始互相打架的那一天，你手里有现成的梯子可以一阶一阶安全走下来——而不是站在五层楼高的摇晃代码脚手架上，只能绝望地喊一句「推倒重写吧」。</p>
+<nav class="eb-pager" aria-label="上下篇导航">
+  <div class="eb-pager-grid">
+    <a class="eb-pager-card is-prev" href="10｜拆解分叉的迷宫：从嵌套 if 到多态与穷尽匹配.html"><span class="eb-pager-dir">← 上一篇</span><span class="eb-pager-title">拆解分叉的迷宫：从嵌套 if 到多态与穷尽匹配</span></a>
+    <a class="eb-pager-card is-next" href="12｜把个人手艺变成团队肌肉记忆：演进式架构与长期治理.html"><span class="eb-pager-dir">下一篇 →</span><span class="eb-pager-title">把个人手艺变成团队肌肉记忆：演进式架构与长期治理</span></a>
+  </div>
+</nav>
+
+<!-- CONTENT_END -->
+
+      <footer class="doc-footer">
+        <span><a href="#top">↑ 回到顶部</a></span>
+        <span>来源: 11｜雕琢边界与骨架：API 重构与「组合优于继承」的撤退路线.md</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="../assets/site.js"></script>
+<!-- MMD-ZOOM:START v5 -->
+  <link rel="stylesheet" href="../assets/mmd-tools.css">
+  <script src="../assets/mmd-tools.js"></script>
+<!-- MMD-ZOOM:END -->
+</body>
+</html>

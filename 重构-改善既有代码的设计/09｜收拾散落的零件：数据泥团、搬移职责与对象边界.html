@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh" data-theme="light" style="--rec-label: '★ 推荐'">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function(){try{var t=localStorage.getItem('md2html-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();
+  </script>
+  <title>收拾散落的零件：数据泥团、搬移职责与对象边界</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<!-- SEO-INJECT:START -->
+  <meta name="description" content="几年前我参与过一个仓储履约系统的体检。翻开最核心的入库、拣货、运费估算和跨仓调拨四个服务，几乎每一个公开方法的签名都像复制粘贴出来的长火车：(sku, warehouseId, zone, lengthMm, widthMm, heightMm, weightGrams, fragile…">
+  <link rel="canonical" href="https://easybook.zkf15138.workers.dev/%E9%87%8D%E6%9E%84-%E6%94%B9%E5%96%84%E6%97%A2%E6%9C%89%E4%BB%A3%E7%A0%81%E7%9A%84%E8%AE%BE%E8%AE%A1/09%EF%BD%9C%E6%94%B6%E6%8B%BE%E6%95%A3%E8%90%BD%E7%9A%84%E9%9B%B6%E4%BB%B6%EF%BC%9A%E6%95%B0%E6%8D%AE%E6%B3%A5%E5%9B%A2%E3%80%81%E6%90%AC%E7%A7%BB%E8%81%8C%E8%B4%A3%E4%B8%8E%E5%AF%B9%E8%B1%A1%E8%BE%B9%E7%95%8C.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="轻书 · EasyBook">
+  <meta property="og:title" content="收拾散落的零件：数据泥团、搬移职责与对象边界">
+  <meta property="og:description" content="几年前我参与过一个仓储履约系统的体检。翻开最核心的入库、拣货、运费估算和跨仓调拨四个服务，几乎每一个公开方法的签名都像复制粘贴出来的长火车：(sku, warehouseId, zone, lengthMm, widthMm, heightMm, weightGrams, fragile…">
+  <meta property="og:url" content="https://easybook.zkf15138.workers.dev/%E9%87%8D%E6%9E%84-%E6%94%B9%E5%96%84%E6%97%A2%E6%9C%89%E4%BB%A3%E7%A0%81%E7%9A%84%E8%AE%BE%E8%AE%A1/09%EF%BD%9C%E6%94%B6%E6%8B%BE%E6%95%A3%E8%90%BD%E7%9A%84%E9%9B%B6%E4%BB%B6%EF%BC%9A%E6%95%B0%E6%8D%AE%E6%B3%A5%E5%9B%A2%E3%80%81%E6%90%AC%E7%A7%BB%E8%81%8C%E8%B4%A3%E4%B8%8E%E5%AF%B9%E8%B1%A1%E8%BE%B9%E7%95%8C.html">
+  <meta property="og:image" content="https://easybook.zkf15138.workers.dev/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="收拾散落的零件：数据泥团、搬移职责与对象边界">
+  <meta name="twitter:description" content="几年前我参与过一个仓储履约系统的体检。翻开最核心的入库、拣货、运费估算和跨仓调拨四个服务，几乎每一个公开方法的签名都像复制粘贴出来的长火车：(sku, warehouseId, zone, lengthMm, widthMm, heightMm, weightGrams, fragile…">
+  <meta name="twitter:image" content="https://easybook.zkf15138.workers.dev/assets/og-cover.png">
+  <meta property="article:published_time" content="2026-12-25">
+  <meta property="article:modified_time" content="2026-12-25">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"收拾散落的零件：数据泥团、搬移职责与对象边界","description":"几年前我参与过一个仓储履约系统的体检。翻开最核心的入库、拣货、运费估算和跨仓调拨四个服务，几乎每一个公开方法的签名都像复制粘贴出来的长火车：(sku, warehouseId, zone, lengthMm, widthMm, heightMm, weightGrams, fragile…","inLanguage":"zh-CN","datePublished":"2026-12-25","dateModified":"2026-12-25","author":{"@type":"Organization","name":"轻书 · EasyBook"},"isPartOf":{"@type":"Book","name":"重构-改善既有代码的设计"},"mainEntityOfPage":"https://easybook.zkf15138.workers.dev/%E9%87%8D%E6%9E%84-%E6%94%B9%E5%96%84%E6%97%A2%E6%9C%89%E4%BB%A3%E7%A0%81%E7%9A%84%E8%AE%BE%E8%AE%A1/09%EF%BD%9C%E6%94%B6%E6%8B%BE%E6%95%A3%E8%90%BD%E7%9A%84%E9%9B%B6%E4%BB%B6%EF%BC%9A%E6%95%B0%E6%8D%AE%E6%B3%A5%E5%9B%A2%E3%80%81%E6%90%AC%E7%A7%BB%E8%81%8C%E8%B4%A3%E4%B8%8E%E5%AF%B9%E8%B1%A1%E8%BE%B9%E7%95%8C.html","image":"https://easybook.zkf15138.workers.dev/assets/og-cover.png","relatedLink":["https://easybook.zkf15138.workers.dev/%E9%87%8D%E6%9E%84-%E6%94%B9%E5%96%84%E6%97%A2%E6%9C%89%E4%BB%A3%E7%A0%81%E7%9A%84%E8%AE%BE%E8%AE%A1/08%EF%BD%9C%E6%89%8B%E8%89%BA%E4%BA%BA%E7%9A%84%E5%9F%BA%E6%9C%AC%E5%8A%9F%EF%BC%9A%E6%8F%90%E7%82%BC%E3%80%81%E5%86%85%E8%81%94%E4%B8%8E%E5%91%BD%E5%90%8D%E7%9A%84%E5%8F%AF%E9%80%86%E8%88%9E%E6%AD%A5.html","https://easybook.zkf15138.workers.dev/%E9%87%8D%E6%9E%84-%E6%94%B9%E5%96%84%E6%97%A2%E6%9C%89%E4%BB%A3%E7%A0%81%E7%9A%84%E8%AE%BE%E8%AE%A1/10%EF%BD%9C%E6%8B%86%E8%A7%A3%E5%88%86%E5%8F%89%E7%9A%84%E8%BF%B7%E5%AE%AB%EF%BC%9A%E4%BB%8E%E5%B5%8C%E5%A5%97%20if%20%E5%88%B0%E5%A4%9A%E6%80%81%E4%B8%8E%E7%A9%B7%E5%B0%BD%E5%8C%B9%E9%85%8D.html"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"轻书","item":"https://easybook.zkf15138.workers.dev/"},{"@type":"ListItem","position":2,"name":"重构-改善既有代码的设计","item":"https://easybook.zkf15138.workers.dev/%E9%87%8D%E6%9E%84-%E6%94%B9%E5%96%84%E6%97%A2%E6%9C%89%E4%BB%A3%E7%A0%81%E7%9A%84%E8%AE%BE%E8%AE%A1/"},{"@type":"ListItem","position":3,"name":"收拾散落的零件：数据泥团、搬移职责与对象边界","item":"https://easybook.zkf15138.workers.dev/%E9%87%8D%E6%9E%84-%E6%94%B9%E5%96%84%E6%97%A2%E6%9C%89%E4%BB%A3%E7%A0%81%E7%9A%84%E8%AE%BE%E8%AE%A1/09%EF%BD%9C%E6%94%B6%E6%8B%BE%E6%95%A3%E8%90%BD%E7%9A%84%E9%9B%B6%E4%BB%B6%EF%BC%9A%E6%95%B0%E6%8D%AE%E6%B3%A5%E5%9B%A2%E3%80%81%E6%90%AC%E7%A7%BB%E8%81%8C%E8%B4%A3%E4%B8%8E%E5%AF%B9%E8%B1%A1%E8%BE%B9%E7%95%8C.html"}]}]}</script>
+<!-- SEO-INJECT:END -->
+</head>
+<body>
+  <!-- Skip link for keyboard users -->
+  <a href="#main" class="skip-link">跳到正文</a>
+
+  <!-- Scroll progress -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- SVG icon sprite (Lucide-style) -->
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+    <symbol id="i-danger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></symbol>
+    <symbol id="i-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+    <symbol id="i-decision" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-tip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14a5 5 0 1 0-6.18 0 4 4 0 0 1 1.59 2h2.99a4 4 0 0 1 1.6-2Z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.68-.44-1.12a1.68 1.68 0 0 1 1.68-1.68h2.09A5.46 5.46 0 0 0 22 10.92C21.97 5.81 17.5 2 12 2z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+</svg>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <button class="icon-btn toc-mobile-trigger" id="toc-toggle" onclick="openToc()" aria-label="目录" title="目录">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+        <svg class="icon" viewBox="0 0 24 24" width="18" height="18" style="color:var(--accent)" aria-hidden="true"><use href="#i-book"/></svg>
+        <span>《重构-改善既有代码的设计》</span>
+      </div>
+      <div class="topbar-actions">
+        <a class="icon-btn" href="https://github.com/davidzhanghui/easybook" target="_blank" rel="noopener" title="GitHub 仓库" aria-label="GitHub 仓库">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github"/></svg>
+        </a>
+
+        <button class="icon-btn" onclick="window.print()" title="打印 / 保存 PDF" aria-label="打印 / 保存 PDF">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-printer"/></svg>
+        </button>
+        <div class="theme-wrap">
+          <button class="icon-btn" id="theme-btn" onclick="toggleThemePop(event)" title="切换主题" aria-label="切换主题" aria-haspopup="true">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-palette"/></svg>
+          </button>
+          <div class="theme-pop" id="theme-pop" role="menu" aria-label="切换主题">
+            <p class="theme-group">浅色</p>
+            <button class="theme-item" data-t="light" onclick="setTheme('light')"><i style="background:#D97757"></i>暖阳 · 默认</button>
+            <button class="theme-item" data-t="moss" onclick="setTheme('moss')"><i style="background:#3d5c47"></i>墨绿</button>
+            <button class="theme-item" data-t="claret" onclick="setTheme('claret')"><i style="background:#8b3229"></i>酒红</button>
+            <button class="theme-item" data-t="indigo" onclick="setTheme('indigo')"><i style="background:#33506e"></i>藏蓝</button>
+            <button class="theme-item" data-t="umber" onclick="setTheme('umber')"><i style="background:#8a5a2b"></i>赭石</button>
+            <button class="theme-item" data-t="mulberry" onclick="setTheme('mulberry')"><i style="background:#6b4a72"></i>紫檀</button>
+            <button class="theme-item" data-t="graphite" onclick="setTheme('graphite')"><i style="background:#4a4a46"></i>松烟</button>
+            <button class="theme-item" data-t="teal" onclick="setTheme('teal')"><i style="background:#2f6367"></i>孔雀</button>
+            <p class="theme-group">深色</p>
+            <button class="theme-item" data-t="dark" onclick="setTheme('dark')"><i style="background:#E89572"></i>暗夜 · 默认</button>
+            <button class="theme-item" data-t="midnight" onclick="setTheme('midnight')"><i style="background:#a98a54"></i>夜读</button>
+            <button class="theme-item" data-t="dusk" onclick="setTheme('dusk')"><i style="background:#6f8fc4"></i>暮蓝</button>
+            <button class="theme-item" data-t="forest" onclick="setTheme('forest')"><i style="background:#7fa87f"></i>深林</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TOC drawer backdrop (mobile) -->
+  <div class="toc-backdrop" onclick="closeToc()" aria-hidden="true"></div>
+
+  <div class="layout">
+    <aside class="toc" id="toc" aria-label="目录">
+      <div class="toc-head">
+        <p class="toc-title">目录</p>
+        <button class="toc-close" onclick="closeToc()" aria-label="关闭">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </div>
+      <div class="doc-find-wrap" role="search">
+        <input id="doc-find-input" type="search" placeholder="搜索本篇正文…" autocomplete="off" aria-label="搜索正文… ( / )">
+        <span class="doc-find-count" id="doc-find-count"></span>
+        <button type="button" class="doc-find-btn" id="doc-find-prev" title="↑">↑</button>
+        <button type="button" class="doc-find-btn" id="doc-find-next" title="↓">↓</button>
+      </div>
+      <nav class="toc-nav" id="toc-nav">
+        <a href="#给流浪的字段发一张身份证" class="lvl-2">给流浪的字段发一张身份证</a>
+        <a href="#封住那张被六只手伸进来的裸字典" class="lvl-2">封住那张被六只手伸进来的裸字典</a>
+        <a href="#两种收拾桌面的手艺面向对象与数据管道" class="lvl-2">两种收拾桌面的手艺：面向对象与数据管道</a>
+        <a href="#搬家拆屋与边界的钟摆" class="lvl-2">搬家、拆屋与边界的钟摆</a>
+        <a href="#值对象并非越多越好边界也怕画成铁幕" class="lvl-2">值对象并非越多越好，边界也怕画成铁幕</a>
+      </nav>
+    </aside>
+
+    <main class="content" id="main">
+      <header class="doc-header">
+              <a class="back-home" href="index.html">← 返回《重构-改善既有代码的设计》系列目录</a>
+
+<span class="doc-eyebrow">《重构-改善既有代码的设计》</span>
+        <h1 class="doc-title">收拾散落的零件：数据泥团、搬移职责与对象边界</h1>
+        <p class="doc-subtitle">当一组字段总在函数签名间结伴流浪，说明领域里早已诞生了一个概念，只是还没人肯给它发一张身份证。</p>
+        <div class="doc-meta">
+          <span class="doc-meta-item">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg>
+            09｜收拾散落的零件：数据泥团、搬移职责与对象边界.md
+          </span>
+          <span class="doc-meta-item">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg>
+            更新于 2026-12-25
+          </span>
+          <span class="doc-meta-item">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg>
+            ~14 分钟阅读
+          </span>
+        </div>
+      </header>
+
+      <!-- CONTENT_START -->
+<p>几年前我参与过一个仓储履约系统的体检。翻开最核心的入库、拣货、运费估算和跨仓调拨四个服务，几乎每一个公开方法的签名都像复制粘贴出来的长火车：<code>(sku, warehouseId, zone, lengthMm, widthMm, heightMm, weightGrams, fragile, ...)</code>。长、宽、高、重、易碎这几个参数从接口层一路滚到算费层，中间经过七八个函数，谁也不敢少传一个，也谁都不敢调换顺序——两个星期前刚有新人把宽和高传反，系统没报错，只默默把整批货物的抛重算偏了一截。</p>
+<p>比参数长火车更让人头皮发麻的，是一张放在共享上下文里的裸露库存字典 <code>stockMap</code>。它原本只打算存一份 <code>sku -&gt; availableQty</code> 的临时快照，半年过去，竟有六个业务模块直接伸手进去做 <code>stockMap[sku] -= qty</code>。锁在哪一层加、能不能减到负数、要不要同步记一笔预占流水，全看当时写代码那位同事的心情。至于那个号称「调度中枢」的 <code>WarehouseDispatcher</code> 类，更是把拣货路径规划、体积重折算、承运商分区费率表和库存扣减全塞进同一个文件里，谁提需求都得先排队改它。</p>
+<p>这就是代码里最常见、却也最容易被放过的一类混乱：零件散落了一地。函数本身也许不算长，单个变量名也还看得懂，可数据没有边界，职责没有归属，系统每往前走一步，都要花双倍的力气在满屋子零件里找配套的螺丝。</p>
+<h2 id="给流浪的字段发一张身份证">给流浪的字段发一张身份证</h2>
+<p>解决「数据泥团」（Data Clumps）最顺手的一步，是《重构》里叫作「引入参数对象」（Introduce Parameter Object）的手法。把永远成群结队出现的 <code>lengthMm</code>、<code>widthMm</code>、<code>heightMm</code> 和 <code>weightGrams</code> 打包进一个 <code>ParcelDimensions</code> 结构，把总在一块儿出现的起止时间、货位坐标各自收拢成有名字的整体。</p>
+<p>这一步初看只是缩短了参数列表，省了几次敲键盘的力气。真正的化学反应发生在打包之后：一旦概念有了实体名字，原本散落在七八处、重复编写的「校验长宽高必须大于零」「计算体积重」「判断是否超出快递柜限制」这些逻辑，突然有了名正言顺的落脚点。把这些行为顺手挪进新对象，或者把原本只用裸整数、裸字符串表示的重量、货币、仓库编码换成专用类型——也就是「以对象取代基本类型」（Replace Primitive with Object）——流浪的数据终于站住了脚跟。</p>
+<p>这一思想的源头其实比《重构》还要早几年。马丁·福勒在 1996 年的《分析模式》（Analysis Patterns）里，就专门梳理过 <code>Range</code>（区间）与 <code>Money</code>（货币）这类基础建模单元：金额从来不是一个孤零零的浮点数，它必须绑定币种和舍入规则；区间从来不是两个互不相干的日期字段，它天生带着「起止是否闭合」「两个区间有没有重叠」这些不变量。后来埃里克·埃文斯（Eric Evans）在《领域驱动设计》里把它正式命名为<strong>值对象</strong>（Value Object），立下了三条硬规矩：没有独立身份、按字段值判断相等、创建之后尽量不可变。</p>
+<p>给仓库包裹装上 <code>ParcelDimensions</code> 和 <code>Money</code> 这样的值对象后，很多让人神经紧绷的防御代码会自然蒸发。你再也不用担心下游某个函数偷偷把包裹重量改写成负数，也不用猜那个叫 <code>fee</code> 的数字究竟是分还是元。值对象把原本靠人肉记在脑子里的隐式约定，焊死在了构造边界上。</p>
+<h2 id="封住那张被六只手伸进来的裸字典">封住那张被六只手伸进来的裸字典</h2>
+<p>比流浪参数更凶险的，是没有任何门禁的共享可变状态。那个被六个模块直接改写的 <code>stockMap</code>，正是《重构》第二版里被单独拉出来示众的坏味道——可变数据与裸露记录。</p>
+<p>很多人收拾这类问题时，习惯先去全局搜索所有读写点，然后挨个打补丁加校验。这样做治标不治本，因为只要那张字典还赤裸裸地暴露在外部视野里，下个月第七个模块依然会顺手绕过你的校验。福勒给的药方极其果断，三层护栏一步步往里收紧：</p>
+<p>第一层是「封装变量」（Encapsulate Variable）。先把裸露的全局字典或共享引用藏到读取函数与修改函数后面，让直接赋值的旧路径彻底断绝。就算暂时还不改数据结构，只要所有进出都经过一个窄门，你就立刻获得了观测日志、加断点、插断言的能力。</p>
+<p>第二层是「封装记录」（Encapsulate Record）。把随意塞键值、字段名拼错了编译器都不吭声的裸字典或松散结构体，升级成字段明确、边界受控的对象。一旦记录拥有了真实类型，<code>qty</code> 被意外写成字符串、字段 <code>reserved</code> 被拼成 <code>resreved</code> 这类低级事故就当场暴露。</p>
+<p>第三层最容易被忽略，叫「封装集合」（Encapsulate Collection）。不少工程师以为只要把 <code>stockMap</code> 改成私有字段，再提供个 <code>getStocks()</code> 返回它，就算封装完毕了。其实门锁只关了一半——调用方拿到那个 <code>Map</code> 或数组引用后，依然可以大摇大摆地调用 <code>.set()</code>、<code>.delete()</code> 或 <code>.push()</code>，在主人毫不知情的情况下改空账本。真正的集合封装，要么返回不可变视图或浅拷贝快照，要么只向外暴露 <code>allocate(sku, qty)</code>、<code>release(sku, qty)</code>、<code>freeze(sku, qty)</code> 这类带有业务语义的动词方法。</p>
+<p>当六只乱伸的手被统一拦在仓库账本的柜台外面，修改库存不再是一次随意的内存覆盖，而变成了一次必须交代原因、遵守不变量、可以留痕审计的领域操作。</p>
+<figure class="diagram">
+  <pre class="mermaid">
+flowchart TD
+    A["混乱起点：流浪参数泥团 + 六处直改裸库存 Map + 混杂上帝类"] --> B["收拢数据边界"]
+    B --> C["Introduce Parameter Object / Replace Primitive with Object"]
+    B --> D["Encapsulate Variable / Record / Collection"]
+    C --> E["值对象与受控账本雏形"]
+    D --> E
+    E --> F{"按变更性质与生命周期分流"}
+    F -- "需长期维护不变量与状态跃迁" --> G["Combine Functions into Class + Move Function / Extract Class"]
+    F -- "一次性汇总、算账与报表导出" --> H["Combine Functions into Transform + Split Loop / Pipeline"]
+    G --> I["调整委派深度"]
+    H --> I
+    I --> J["Hide Delegate 与 Remove Middle Man 动态平衡"]
+    J --> K["边界清晰、职责归位、可演进的模块结构"]
+</pre>
+  <figcaption class="diagram-caption">示意图</figcaption>
+</figure>
+<h2 id="两种收拾桌面的手艺面向对象与数据管道">两种收拾桌面的手艺：面向对象与数据管道</h2>
+<p>到了《重构》第二版，福勒做了一个极具时代感、也常被老读者忽略的调整：面对一堆围着同一份核心数据转圈圈的函数，他不再只有「捏成一个类」这一条独木桥，而是并排给出了两套截然不同的手法——「函数组合成类」（Combine Functions into Class）与「函数组合成变换」（Combine Functions into Transform）。</p>
+<p>这两招在仓库系统里刚好各司其职。</p>
+<p>库存账本 <code>InventoryLedger</code> 属于典型的「有生命、守规矩」的对象。它需要维护「可用库存 + 预占库存 = 物理总库存」这样的长期不变量，每次调拨、盘亏、拣货都会推动它的状态往前迁移，而且多个调用方在不同时间点会反复操作同一份账本。把分配、释放、补货、查询这些函数收进一个类里，再配合清晰的私有字段，就能让规则和状态死死绑在一起。</p>
+<p>但到了波次拣货汇总、运费试算和日报表导出的场景，强行建一堆类往往反而显得臃肿。这一类逻辑的本质是一次性的加工流水线：吃进一批原始包裹快照，补充体积重，匹配承运商分区，折算阶梯折扣，吐出一份富化后的结算明细。此时用「函数组合成变换」更痛快——写一个只读的变换函数 <code>enrichShipmentBatch(rawBatch)</code>，把派生字段一次性算干净放进新对象，严禁中途修改入参。</p>
+<p>顺手再接上「拆分循环」（Split Loop）与「以管道取代循环」（Replace Loop with Pipeline），变化尤其明显。过去 <code>WarehouseDispatcher</code> 里常见一段四十行的巨型 <code>for</code> 循环，一趟遍历同时过滤异常单、按仓库分组、累加总重量、拼装拣货路线文本。把它拆成两三个短小精悍的循环，再把游标与临时累加器换成 <code>filter</code>、<code>map</code>、<code>reduce</code> 组成的清晰管道，数据的流向就像工厂的透明传送带一样一览无余。</p>
+<p>这里有个必须守住的前提：只要输入数据在管道走完之前保持不可变，函数组合成变换就能干净利落；可一旦有人拿到富化后的结果对象又偷偷去改它的原始重量字段，算出来的派生运费就会立刻和原始字段打架，变成幽灵般的脏数据。所以选类还是选管道，问的不是你更喜欢面向对象还是函数式，而是问：<strong>这份数据算出之后，还会不会被继续改写？</strong> 会，就用类守住大门；不会，就用变换管道轻装上阵。</p>
+<h2 id="搬家拆屋与边界的钟摆">搬家、拆屋与边界的钟摆</h2>
+<p>数据安顿好了，接下来该收拾那个既算路线又算运费的上帝类 <code>WarehouseDispatcher</code>。</p>
+<p>核心动作其实就三步：搬家、拆屋、收空壳。「搬移函数」（Move Function）和「搬移字段」（Move Field）专门用来纠正投错胎的职责——体积重明明只依赖包裹自身的尺寸和重量，就该搬回 <code>Parcel</code>；跨区费率查表只依赖始发仓、目的邮编与承运商价目表，就该搬进 <code>ZoneRateTable</code>。搬着搬着，原本挤在一起的字段和函数会自然聚成几个互不相干的小团伙，这时再动用「提炼类」（Extract Class），把拣货路径规划 <code>PickRoutePlanner</code> 和承运计费 <code>CarrierRatingService</code> 正式拆成两间独立的屋子。反过来，如果之前拆得太猛，多出某个只有两行代码、连自己存在的理由都讲不清楚的小助手类，就果断用「内联类」（Inline Class）把它拆回来。</p>
+<p>真正的分寸感，考验在模块边界上那一对永远在来回摆动的手法：<strong>隐藏委托关系</strong>（Hide Delegate）与<strong>移除中间人</strong>（Remove Middle Man）。</p>
+<p>如果你在业务代码里到处看见这样的链式掏兜：<code>parcel.assignedWave().pickZone().rack().defaultCarrier().code()</code>，这就是典型的「过度暴露」。调用方被迫把整个仓库的内部拓扑背了一遍，明天只要货架结构调整一层，外围十几个文件就得跟着一起崩。这时候该动用「隐藏委托关系」，让 <code>parcel</code> 自己对外提供一个 <code>carrierCode()</code>，把内部连线藏到幕后。</p>
+<p>可如果你走过了头，每当下游要多查一个属性，你就在门面类里老老实实加一行只做原样转发的胶水方法，半年之后，<code>WarehouseDispatcher</code> 会慢慢长出三十个除了 <code>return this.routePlanner.xxx()</code> 什么也没干的空壳函数。这时钟摆就该往回荡——动用「移除中间人」，让调用方直接去和真正干活的协作者打交道。福勒最可贵的地方就在这儿：他从不把某一条法则供上神坛当死规矩，而是把一对互为反义词的手法并排摊在桌上，提醒工程师边界从来不是一劳永逸画出来的，而是跟着系统的真实变化幅度一点点微调出来的。</p>
+<h2 id="值对象并非越多越好边界也怕画成铁幕">值对象并非越多越好，边界也怕画成铁幕</h2>
+<p>把整套收拾零件的手法讲透之后，也得按住那些容易用力过猛的手。</p>
+<p>读完《领域驱动设计》和《重构》数据章的工程师，最容易染上一种「包装狂热症」：看见任何字符串都要包成 <code>NoteText</code>，看见任何数据库查出来的只读记录都要套上三层私有字段和工厂方法，仿佛写一段直接读写字段的平实代码就会跌份。我在一次数据同步服务评审里见过更离谱的设计——为了把十万条仓库流水从消息队列写进分析宽表，团队层层构建了八个值对象、四层 DTO 转换器和两个中间适配器，光装箱拆箱就吃掉了一半 CPU，真正的核心业务规则其实只有五行过滤条件。</p>
+<p>贫血模型固然讨厌——它把规则拆散到满地服务类里，让对象沦为没有规矩的塑料袋；可过度充血同样让人窒息——在纯数据搬运、ETL 批处理、报表聚合或者简单的配置映射层里，给本就没有复杂不变量的数据硬套厚重的行为外壳，纯属自己给自己加戏。</p>
+<p>真正清醒的收拾手艺，讲的是<strong>按痛点立边界</strong>。哪一组参数已经开始在三个以上接口里结伴流浪并引发传错事故，哪一张共享字典已经开始被多处随意写坏，哪个上帝类已经让不同团队的每次需求都挤在同一处撞车，就在那里竖起值对象、收拢集合、划清类与管道的分工。至于那些只在模块内部流转一次、生命周期不超过二十行的安分零件，让它们继续保持朴素的数据形态，反而更清爽，也更诚实。</p>
+<nav class="eb-pager" aria-label="上下篇导航">
+  <div class="eb-pager-grid">
+    <a class="eb-pager-card is-prev" href="08｜手艺人的基本功：提炼、内联与命名的可逆舞步.html"><span class="eb-pager-dir">← 上一篇</span><span class="eb-pager-title">手艺人的基本功：提炼、内联与命名的可逆舞步</span></a>
+    <a class="eb-pager-card is-next" href="10｜拆解分叉的迷宫：从嵌套 if 到多态与穷尽匹配.html"><span class="eb-pager-dir">下一篇 →</span><span class="eb-pager-title">拆解分叉的迷宫：从嵌套 if 到多态与穷尽匹配</span></a>
+  </div>
+</nav>
+
+<!-- CONTENT_END -->
+
+      <footer class="doc-footer">
+        <span><a href="#top">↑ 回到顶部</a></span>
+        <span>来源: 09｜收拾散落的零件：数据泥团、搬移职责与对象边界.md</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="../assets/site.js"></script>
+<!-- MMD-ZOOM:START v5 -->
+  <link rel="stylesheet" href="../assets/mmd-tools.css">
+  <script src="../assets/mmd-tools.js"></script>
+<!-- MMD-ZOOM:END -->
+</body>
+</html>

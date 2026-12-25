@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh" data-theme="light" style="--rec-label: '★ 推荐'">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function(){try{var t=localStorage.getItem('md2html-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();
+  </script>
+  <title>贝叶斯定理的直觉课：用概率更新取代非黑即白的断言</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<!-- SEO-INJECT:START -->
+  <meta name="description" content="十八世纪中叶，英格兰牧师托马斯·贝叶斯死后留下一叠未竟手稿。友人理查德·普莱斯整理时，发现里面藏着一个精巧的思维实验，并于一七六三年递交皇家学会宣读。">
+  <link rel="canonical" href="https://easybook.zkf15138.workers.dev/%E4%BF%A1%E5%8F%B7%E4%B8%8E%E5%99%AA%E5%A3%B0/07%EF%BD%9C%E8%B4%9D%E5%8F%B6%E6%96%AF%E5%AE%9A%E7%90%86%E7%9A%84%E7%9B%B4%E8%A7%89%E8%AF%BE%EF%BC%9A%E7%94%A8%E6%A6%82%E7%8E%87%E6%9B%B4%E6%96%B0%E5%8F%96%E4%BB%A3%E9%9D%9E%E9%BB%91%E5%8D%B3%E7%99%BD%E7%9A%84%E6%96%AD%E8%A8%80.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="轻书 · EasyBook">
+  <meta property="og:title" content="贝叶斯定理的直觉课：用概率更新取代非黑即白的断言">
+  <meta property="og:description" content="十八世纪中叶，英格兰牧师托马斯·贝叶斯死后留下一叠未竟手稿。友人理查德·普莱斯整理时，发现里面藏着一个精巧的思维实验，并于一七六三年递交皇家学会宣读。">
+  <meta property="og:url" content="https://easybook.zkf15138.workers.dev/%E4%BF%A1%E5%8F%B7%E4%B8%8E%E5%99%AA%E5%A3%B0/07%EF%BD%9C%E8%B4%9D%E5%8F%B6%E6%96%AF%E5%AE%9A%E7%90%86%E7%9A%84%E7%9B%B4%E8%A7%89%E8%AF%BE%EF%BC%9A%E7%94%A8%E6%A6%82%E7%8E%87%E6%9B%B4%E6%96%B0%E5%8F%96%E4%BB%A3%E9%9D%9E%E9%BB%91%E5%8D%B3%E7%99%BD%E7%9A%84%E6%96%AD%E8%A8%80.html">
+  <meta property="og:image" content="https://easybook.zkf15138.workers.dev/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="贝叶斯定理的直觉课：用概率更新取代非黑即白的断言">
+  <meta name="twitter:description" content="十八世纪中叶，英格兰牧师托马斯·贝叶斯死后留下一叠未竟手稿。友人理查德·普莱斯整理时，发现里面藏着一个精巧的思维实验，并于一七六三年递交皇家学会宣读。">
+  <meta name="twitter:image" content="https://easybook.zkf15138.workers.dev/assets/og-cover.png">
+  <meta property="article:published_time" content="2026-12-25">
+  <meta property="article:modified_time" content="2026-12-25">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"贝叶斯定理的直觉课：用概率更新取代非黑即白的断言","description":"十八世纪中叶，英格兰牧师托马斯·贝叶斯死后留下一叠未竟手稿。友人理查德·普莱斯整理时，发现里面藏着一个精巧的思维实验，并于一七六三年递交皇家学会宣读。","inLanguage":"zh-CN","datePublished":"2026-12-25","dateModified":"2026-12-25","author":{"@type":"Organization","name":"轻书 · EasyBook"},"isPartOf":{"@type":"Book","name":"信号与噪声"},"mainEntityOfPage":"https://easybook.zkf15138.workers.dev/%E4%BF%A1%E5%8F%B7%E4%B8%8E%E5%99%AA%E5%A3%B0/07%EF%BD%9C%E8%B4%9D%E5%8F%B6%E6%96%AF%E5%AE%9A%E7%90%86%E7%9A%84%E7%9B%B4%E8%A7%89%E8%AF%BE%EF%BC%9A%E7%94%A8%E6%A6%82%E7%8E%87%E6%9B%B4%E6%96%B0%E5%8F%96%E4%BB%A3%E9%9D%9E%E9%BB%91%E5%8D%B3%E7%99%BD%E7%9A%84%E6%96%AD%E8%A8%80.html","image":"https://easybook.zkf15138.workers.dev/assets/og-cover.png","relatedLink":["https://easybook.zkf15138.workers.dev/%E4%BF%A1%E5%8F%B7%E4%B8%8E%E5%99%AA%E5%A3%B0/06%EF%BD%9C%E9%80%89%E6%83%85%E6%B0%91%E8%B0%83%E4%B8%8EFiveThirtyEight%EF%BC%9A%E6%80%8E%E6%A0%B7%E4%BB%8E%E3%80%8C%E8%B5%9B%E9%A9%AC%E5%BC%8F%E3%80%8D%E5%96%A7%E5%9A%A3%E9%87%8C%E6%8C%A4%E5%87%BA%E4%BF%A1%E5%8F%B7.html","https://easybook.zkf15138.workers.dev/%E4%BF%A1%E5%8F%B7%E4%B8%8E%E5%99%AA%E5%A3%B0/08%EF%BD%9C%E6%89%91%E5%85%8B%E6%A1%8C%E4%B8%8A%E7%9A%84%E6%9C%9F%E6%9C%9B%E5%80%BC%E4%B8%8E%E6%83%85%E7%BB%AA%E7%BA%AA%E5%BE%8B%EF%BC%9A%E8%BF%90%E6%B0%94%E7%A2%BE%E5%8E%8B%E5%AE%9E%E5%8A%9B%E6%97%B6%E5%A6%82%E4%BD%95%E6%B4%BB%E4%B8%8B%E6%9D%A5.html"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"轻书","item":"https://easybook.zkf15138.workers.dev/"},{"@type":"ListItem","position":2,"name":"信号与噪声","item":"https://easybook.zkf15138.workers.dev/%E4%BF%A1%E5%8F%B7%E4%B8%8E%E5%99%AA%E5%A3%B0/"},{"@type":"ListItem","position":3,"name":"贝叶斯定理的直觉课：用概率更新取代非黑即白的断言","item":"https://easybook.zkf15138.workers.dev/%E4%BF%A1%E5%8F%B7%E4%B8%8E%E5%99%AA%E5%A3%B0/07%EF%BD%9C%E8%B4%9D%E5%8F%B6%E6%96%AF%E5%AE%9A%E7%90%86%E7%9A%84%E7%9B%B4%E8%A7%89%E8%AF%BE%EF%BC%9A%E7%94%A8%E6%A6%82%E7%8E%87%E6%9B%B4%E6%96%B0%E5%8F%96%E4%BB%A3%E9%9D%9E%E9%BB%91%E5%8D%B3%E7%99%BD%E7%9A%84%E6%96%AD%E8%A8%80.html"}]}]}</script>
+<!-- SEO-INJECT:END -->
+</head>
+<body>
+  <!-- Skip link for keyboard users -->
+  <a href="#main" class="skip-link">跳到正文</a>
+
+  <!-- Scroll progress -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- SVG icon sprite (Lucide-style) -->
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+    <symbol id="i-danger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></symbol>
+    <symbol id="i-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+    <symbol id="i-decision" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-tip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14a5 5 0 1 0-6.18 0 4 4 0 0 1 1.59 2h2.99a4 4 0 0 1 1.6-2Z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.68-.44-1.12a1.68 1.68 0 0 1 1.68-1.68h2.09A5.46 5.46 0 0 0 22 10.92C21.97 5.81 17.5 2 12 2z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+</svg>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <button class="icon-btn toc-mobile-trigger" id="toc-toggle" onclick="openToc()" aria-label="目录" title="目录">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+        <svg class="icon" viewBox="0 0 24 24" width="18" height="18" style="color:var(--accent)" aria-hidden="true"><use href="#i-book"/></svg>
+        <span>《信号与噪声》</span>
+      </div>
+      <div class="topbar-actions">
+        <a class="icon-btn" href="https://github.com/davidzhanghui/easybook" target="_blank" rel="noopener" title="GitHub 仓库" aria-label="GitHub 仓库">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github"/></svg>
+        </a>
+
+        <button class="icon-btn" onclick="window.print()" title="打印 / 保存 PDF" aria-label="打印 / 保存 PDF">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-printer"/></svg>
+        </button>
+        <div class="theme-wrap">
+          <button class="icon-btn" id="theme-btn" onclick="toggleThemePop(event)" title="切换主题" aria-label="切换主题" aria-haspopup="true">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-palette"/></svg>
+          </button>
+          <div class="theme-pop" id="theme-pop" role="menu" aria-label="切换主题">
+            <p class="theme-group">浅色</p>
+            <button class="theme-item" data-t="light" onclick="setTheme('light')"><i style="background:#D97757"></i>暖阳 · 默认</button>
+            <button class="theme-item" data-t="moss" onclick="setTheme('moss')"><i style="background:#3d5c47"></i>墨绿</button>
+            <button class="theme-item" data-t="claret" onclick="setTheme('claret')"><i style="background:#8b3229"></i>酒红</button>
+            <button class="theme-item" data-t="indigo" onclick="setTheme('indigo')"><i style="background:#33506e"></i>藏蓝</button>
+            <button class="theme-item" data-t="umber" onclick="setTheme('umber')"><i style="background:#8a5a2b"></i>赭石</button>
+            <button class="theme-item" data-t="mulberry" onclick="setTheme('mulberry')"><i style="background:#6b4a72"></i>紫檀</button>
+            <button class="theme-item" data-t="graphite" onclick="setTheme('graphite')"><i style="background:#4a4a46"></i>松烟</button>
+            <button class="theme-item" data-t="teal" onclick="setTheme('teal')"><i style="background:#2f6367"></i>孔雀</button>
+            <p class="theme-group">深色</p>
+            <button class="theme-item" data-t="dark" onclick="setTheme('dark')"><i style="background:#E89572"></i>暗夜 · 默认</button>
+            <button class="theme-item" data-t="midnight" onclick="setTheme('midnight')"><i style="background:#a98a54"></i>夜读</button>
+            <button class="theme-item" data-t="dusk" onclick="setTheme('dusk')"><i style="background:#6f8fc4"></i>暮蓝</button>
+            <button class="theme-item" data-t="forest" onclick="setTheme('forest')"><i style="background:#7fa87f"></i>深林</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TOC drawer backdrop (mobile) -->
+  <div class="toc-backdrop" onclick="closeToc()" aria-hidden="true"></div>
+
+  <div class="layout">
+    <aside class="toc" id="toc" aria-label="目录">
+      <div class="toc-head">
+        <p class="toc-title">目录</p>
+        <button class="toc-close" onclick="closeToc()" aria-label="关闭">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </div>
+      <div class="doc-find-wrap" role="search">
+        <input id="doc-find-input" type="search" placeholder="搜索本篇正文…" autocomplete="off" aria-label="搜索正文… ( / )">
+        <span class="doc-find-count" id="doc-find-count"></span>
+        <button type="button" class="doc-find-btn" id="doc-find-prev" title="↑">↑</button>
+        <button type="button" class="doc-find-btn" id="doc-find-next" title="↓">↓</button>
+      </div>
+      <nav class="toc-nav" id="toc-nav">
+        <a href="#牧师遗稿里的台球桌" class="lvl-2">牧师遗稿里的台球桌</a>
+        <a href="#两条让直觉当场失灵的算术题" class="lvl-2">两条让直觉当场失灵的算术题</a>
+        <a href="#密码机与垃圾邮件箱" class="lvl-2">密码机与垃圾邮件箱</a>
+        <a href="#与波普尔的温柔争执" class="lvl-2">与波普尔的温柔争执</a>
+        <a href="#大脑的懒惰与信息流的狂热" class="lvl-2">大脑的懒惰与信息流的狂热</a>
+      </nav>
+    </aside>
+
+    <main class="content" id="main">
+      <header class="doc-header">
+              <a class="back-home" href="index.html">← 返回《信号与噪声》系列目录</a>
+
+<span class="doc-eyebrow">《信号与噪声》</span>
+        <h1 class="doc-title">贝叶斯定理的直觉课：用概率更新取代非黑即白的断言</h1>
+        <p class="doc-subtitle">面对一条炸裂的新消息，真正决定真相落点的，往往不是它听上去有多耸动，而是你在看见它之前原本相信什么。</p>
+        <div class="doc-meta">
+          <span class="doc-meta-item">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg>
+            07｜贝叶斯定理的直觉课：用概率更新取代非黑即白的断言.md
+          </span>
+          <span class="doc-meta-item">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg>
+            更新于 2026-12-25
+          </span>
+          <span class="doc-meta-item">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg>
+            ~8 分钟阅读
+          </span>
+        </div>
+      </header>
+
+      <!-- CONTENT_START -->
+<h2 id="牧师遗稿里的台球桌">牧师遗稿里的台球桌</h2>
+<p>十八世纪中叶，英格兰牧师托马斯·贝叶斯死后留下一叠未竟手稿。友人理查德·普莱斯整理时，发现里面藏着一个精巧的思维实验，并于一七六三年递交皇家学会宣读。</p>
+<p>想象你背对台球桌站立。助手先滚出一颗白球停在未知位置，随后不断随机投下红球，每次只报出它停在白球左边还是右边。起初白球落在桌面任何一寸的概率都均等；可随着红球增多，只要「左侧」比例持续偏高，你就会把估计位置一点点右移，且愈发笃定。这套由初始信念出发、靠新证据连续修正概率的方法，后来被拉普拉斯赋予严密公式，推广到推算太阳明天升起的概率等经典问题。</p>
+<p>然而进入二十世纪，统计界掀起了针对「主观先验」的长期围剿。费舍尔、内曼与皮尔逊等频率学派确立正统：在他们看来，科学只能谈论无限重复试验的长期频率，岂能把研究者的「初始猜测」塞进公式？于是显著性检验与「p 值」成了学术通行证，贝叶斯却大半个世纪被视为异端。直到信息爆炸暴露出机械检验的脆弱，西尔弗才在《信号与噪声》里重拾这把钥匙：新证据并非孤立判官，它只是原有判断的一个乘数。</p>
+<h2 id="两条让直觉当场失灵的算术题">两条让直觉当场失灵的算术题</h2>
+<p>为什么人类如此需要这门直觉课？因为我们的大脑天生迷恋眼前最鲜活的画面，一见到惊悚的新线索，就会本能地把过去的常态抛到九霄云外。</p>
+<p>西尔弗在书里抛出了一个略显尴尬的生活切片：出差回家推开门，衣柜地上竟躺着一条陌生的异性内裤。怒火冲顶时，直觉多半尖叫「铁定出轨了」。可若搬出贝叶斯的天平：假如推门前，你基于过往认知估计背叛的基础先验只有百分之四；真出轨时留下内裤的可能为百分之五十，清白时因洗衣混装或乌龙意外出现的可能为百分之五。算一算两端权重——有罪世界里是百分之四乘百分之五十，即百分之二；清白世界里是百分之九十六乘百分之五，即百分之四点八。两边相较，真相落点竟只在百分之二十九上下。证据确实危险，把怀疑放大了七倍多，却远未到百分百铁证。</p>
+<p>同样的认知陷阱，在关乎生死的医学诊室里显得更加冷酷。假设一位四十多岁、平时没有任何症状的女性去做常规乳腺癌钼靶筛查，结果居然亮起了「阳性」红灯。倘若你问街上的普通人甚至不少临床医生「她真的患癌的概率有多大」，绝大多数人会脱口而出七成或八成——因为他们心里记得「钼靶检测的准确率大约有百分之七十五」。</p>
+<p>可是他们漏掉了整道题里最沉重的一块压舱石：四十多岁无症状女性的真实患癌基础比率，大约只有百分之一点四。让我们直接请出一千名女性在眼前站队：</p>
+<figure class="diagram">
+  <pre class="mermaid">
+flowchart TD
+    A["1000 名接受常规筛查的四十多岁女性"] --> B["约 14 人真实患癌（先验 1.4%）"]
+    A --> C["约 986 人实际健康（先验 98.6%）"]
+    B --> B1["约 10.5 人检出阳性（敏感度 75%）"]
+    B --> B2["约 3.5 人漏检呈阴性"]
+    C --> C1["约 98.6 人误报阳性（假阳性率 10%）"]
+    C --> C2["约 887.4 人正常呈阴性"]
+    B1 & C1 --> D["合计约 109 名阳性报告者"]
+    D --> E["真正患癌概率仅约 9.6%（10.5 / 109.1）"]
+</pre>
+  <figcaption class="diagram-caption">示意图</figcaption>
+</figure>
+<p>看清这张树状流向后，悚然一惊的往往不只是患者。虽然阳性结果确实把患癌风险从百分之一点四抬高到了将近十分之一，但由于健康人群实在太庞大，哪怕只是百分之十的假阳性误报，攒起来的人数也几乎是真患者的十倍。如果医生只盯着机器的灵敏度，却把基础比率抛在脑后，就会亲手制造出无数个令人窒息的不眠之夜。</p>
+<p>丹尼尔·卡尼曼在《思考，快与慢》里把这种毛病命名为「基础比率忽视」。我们之所以反复中招，恰恰因为大脑的系统一最擅长编织刺激的故事，却极不擅长安静地清点分母。</p>
+<h2 id="密码机与垃圾邮件箱">密码机与垃圾邮件箱</h2>
+<p>如果说上述两个例子听上去还只是纸面上的思维操练，那么二十世纪最隐秘的一场战争与今天每个人每天都会点开的收件箱，则直接证明了贝叶斯更新在真实战场上的威力。</p>
+<p>二战期间，英国布莱切利园的图灵与同事们破解德军恩尼格玛密码机时，穷举排列无异于天方夜谭。他们实质上运用了一套与贝叶斯因子一致的推理：先给当日转子设定赋予初始可能性，再把电文里反复出现的天气套话与固定敬语当作新证据，每吻合一次便按比例调高该设定胜算，迅速筛掉绝大部分不可能分支，硬生生揭开了大西洋潜艇通信。</p>
+<p>半个多世纪后，同一套哲学住进了电子邮箱。早期的垃圾邮件过滤死板地拉黑敏感词，结果医生谈论药品的正常邮件常被误杀。贝叶斯过滤器却只统计每个词在正常信与垃圾信里的历史频率：「免费」「中奖」「立即转账」几个弱证据各自叠加似然权重，便把垃圾信精准送出收件箱；一旦你点下「这不是垃圾邮件」，算法又立刻把纠正喂回底盘更新先验。它不假装全知，只求每一次敲门后比昨天少错一寸。</p>
+<h2 id="与波普尔的温柔争执">与波普尔的温柔争执</h2>
+<p>把目光抬高到科学哲学层面，贝叶斯思维还与另一座二十世纪的巨人正面相逢——卡尔·波普尔的证伪主义。</p>
+<p>波普尔认为，科学之所以区别于占星术和伪科学，核心在于它敢于把脖子伸在断头台上，做出可以被实验推翻的断言：只要找到一只黑天鹅，「所有天鹅都是白的」这句话就立刻破产。这套划界标准听上去痛快利落，在教材里闪闪发光。</p>
+<p>可真走进充满测量误差、试剂污染与统计波动的现实实验室里，波普尔的铁律却常常失灵。假如某个刚毕业的研究生跑出一条与爱因斯坦相对论矛盾的数据，科学界会立刻撕毁百年物理学大厦吗？当然不会。所有人都会先问：「你的传感器校准了吗？是不是算错了单位？」反过来，如果一个被反复验证了一百次的假说出现了一次反常读数，非黑即白的证伪主义会让人陷入两难：要么强行宣告理论死刑，要么在事后不断打补丁自圆其说。</p>
+<p>贝叶斯框架提供了一种更贴近真实科研的解法。它并不否定「证据能够推翻理论」，但它拒绝把复杂的认知世界压扁成「真」与「假」两个开关。一次与既有理论剧烈冲突且可重复的实验，确实会给原有的高先验打上一记狠狠的折扣；但如果旧理论过去积累了海量坚实证据，单凭一纸孤证还不足以当场宣判死刑——我们需要的是更强的重复证据，直到后验概率一步步滑向坍塌。科学进步很少像戏剧里那样在一秒之内翻天覆地，它更像一台永不停转的校准仪，在无数次微调中缓缓远离谬误。</p>
+<h2 id="大脑的懒惰与信息流的狂热">大脑的懒惰与信息流的狂热</h2>
+<p>那么，贝叶斯定理真的就是人类理性的终极蓝图吗？过去二十年里，后世学者与现实互联网给了它两盆清醒的冷水。</p>
+<p>第一盆来自认知科学界对「贝叶斯大脑」假说的争论。一派认为人类感知底层就在近似执行先验与感官的贝叶斯融合；另一派却指出，生物大脑缺乏实时维护庞大概率分布的能耗预算，面对复杂社会判断依然依赖粗暴捷径。即便把基础比率教给受过高等教育的人，只要换个鲜活的故事外衣，忽视依旧顽固重演。</p>
+<p>第二盆冷水浇在公共舆论场上。贝叶斯最可贵的美德，是鼓励你随新证据改变主意、坦然使用「七成把握」的灰度语言。而社交媒体恰恰相反：算法奖励极化，阵营奖赏不眨眼的忠诚。在这里，八成概率被顺手偷换成百分百真理，承认自己只是修正假设的人反遭「骑墙」「叛变」的嘲讽。越是喧嚣，这堂课越反潮流——真正的聪明从不是永远押中第一局，而是每次亮出底牌后，都愿意承认：世界变了一点，答案也该跟着挪一寸。</p>
+<nav class="eb-pager" aria-label="上下篇导航">
+  <div class="eb-pager-grid">
+    <a class="eb-pager-card is-prev" href="06｜选情民调与FiveThirtyEight：怎样从「赛马式」喧嚣里挤出信号.html"><span class="eb-pager-dir">← 上一篇</span><span class="eb-pager-title">选情民调与FiveThirtyEight：怎样从「赛马式」喧嚣里挤出信号</span></a>
+    <a class="eb-pager-card is-next" href="08｜扑克桌上的期望值与情绪纪律：运气碾压实力时如何活下来.html"><span class="eb-pager-dir">下一篇 →</span><span class="eb-pager-title">扑克桌上的期望值与情绪纪律：运气碾压实力时如何活下来</span></a>
+  </div>
+</nav>
+
+<!-- CONTENT_END -->
+
+      <footer class="doc-footer">
+        <span><a href="#top">↑ 回到顶部</a></span>
+        <span>来源: 07｜贝叶斯定理的直觉课：用概率更新取代非黑即白的断言.md</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="../assets/site.js"></script>
+<!-- MMD-ZOOM:START v5 -->
+  <link rel="stylesheet" href="../assets/mmd-tools.css">
+  <script src="../assets/mmd-tools.js"></script>
+<!-- MMD-ZOOM:END -->
+</body>
+</html>
